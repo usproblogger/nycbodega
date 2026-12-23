@@ -130,6 +130,7 @@
     const aw = areaWhere(area, 'georeference', 'zipcode');
     if (aw) where += ' AND ' + aw;
     if (area.name) where += ` AND (upper(owner_name) like ${likeTerm(area.name)} OR upper(trade_name) like ${likeTerm(area.name)})`;
+    if (area.county) where += ` AND county=${sqlStr(area.county)}`;
     if (area.owner) where += ` AND owner_name=${sqlStr(area.owner)}`;
     if (area.street) where += ` AND street=${sqlStr(area.street)}`;
     return soql(C.INSPECTIONS_URL, {
@@ -298,6 +299,8 @@
     q = (q || '').trim();
     if (!q) return null;
     if (/^\d{5}$/.test(q)) return { zip: q, label: 'ZIP ' + q };
+    const B = { queens: 'Queens', brooklyn: 'Kings', bronx: 'Bronx', 'the bronx': 'Bronx', manhattan: 'New York', 'staten island': 'Richmond' };
+    if (B[q.toLowerCase()]) return { county: B[q.toLowerCase()], label: titleCase(q) + ' (whole borough)' };
     const n = NEIGHBORHOODS[q.toLowerCase()];
     if (n) return { zip: n, label: titleCase(q) + ' (ZIP ' + n + ')' };
     return { name: q, label: '“' + q + '”' };

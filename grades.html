@@ -7,6 +7,7 @@
 <meta name="description" content="Latest NY State food safety inspection grade, date and deficiencies for NYC bodegas and food stores.">
 <meta name="theme-color" content="#c8372d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥪</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,7 +21,7 @@
     <button type="button" class="secondary" id="nearMe" data-i18n="f.near">📍 Near me</button>
   </form>
   <div class="pill-row small"><span class="muted" data-i18n="f.try">Try:</span>
-    <a href="?q=11221" class="pill">11221</a><a href="?q=East%20Harlem" class="pill">East Harlem</a><a href="?q=Jackson%20Heights" class="pill">Jackson Heights</a><a href="?q=Fordham" class="pill">Fordham</a></div>
+    <a href="?q=11221" class="pill">11221</a><a href="?q=East%20Harlem" class="pill">East Harlem</a><a href="?q=Jackson%20Heights" class="pill">Jackson Heights</a><a href="?q=Fordham" class="pill">Fordham</a><a href="?q=Queens" class="pill">Queens</a></div>
   <div class="toggles">
     <label><span data-i18n="f.grade">Grade:</span> <select id="gradeFilter"><option value="">All</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
     <label>Sort: <select id="sort"><option value="name">Name</option><option value="date">Most recent inspection</option><option value="grade">Grade (A first)</option><option value="worst">Grade (C first)</option></select></label>
@@ -31,6 +32,7 @@
   <ul class="list" id="results"></ul>
   <p class="source" id="src"></p>
 </main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
 <script src="js/cheese.js"></script>

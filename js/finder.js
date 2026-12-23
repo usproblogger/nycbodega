@@ -87,7 +87,7 @@
     const a = N.parseQuery(q);
     if (!a) return;
     history.replaceState(null, '', '?q=' + encodeURIComponent(q));
-    run(a.zip ? { zip: a.zip } : { name: a.name }, a.label, null);
+    run(a.zip ? { zip: a.zip } : { name: a.name || q }, a.label, null);
   }
 
   $('searchForm').addEventListener('submit', e => { e.preventDefault(); search($('q').value); });

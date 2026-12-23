@@ -22,9 +22,22 @@
       <div class="small"><b>Inspection on ${esc(N.fmtDate(e.latest.date))}, grade ${esc(e.latest.grade)}</b></div>${N.deficiencyList(e)}
       ${past ? `<div class="small" style="margin-top:8px">Earlier inspections on file:</div><div class="pill-row">${past}</div>` : ''}
       <p class="small muted">Operator: ${esc(N.titleCase(e.owner))}</p>
+      <p class="small"><b>📍 ${esc(addr)}</b></p>
+      <div class="mini-map" style="height:200px;border-radius:12px;margin:6px 0" hidden></div>
+      <div class="pill-row"><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ', ' + addr)}">Open in Google Maps</a>
+      <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}">Directions</a></div>
       <div class="cheese-meter" hidden></div></div></details>`;
     const det = el.querySelector('details');
-    det.addEventListener('toggle', () => { if (det.open) CheeseMeter.render(det.querySelector('.cheese-meter'), { name, address: addr, coords: e.coords }); });
+    det.addEventListener('toggle', () => {
+      if (!det.open) return;
+      CheeseMeter.render(det.querySelector('.cheese-meter'), { name, address: addr, coords: e.coords });
+      const mEl = det.querySelector('.mini-map');
+      if (e.coords && !mEl.dataset.done) {
+        mEl.hidden = false; mEl.dataset.done = '1';
+        const m = N.makeMap(mEl, e.coords, 17);
+        if (m) { N.gradeMarker(e.coords, e).addTo(m).bindPopup(esc(name)); setTimeout(() => m.invalidateSize(), 50); }
+      }
+    });
     return el;
   }
 
@@ -63,7 +76,7 @@
   function search(q) {
     const a = N.parseQuery(q); if (!a) return;
     history.replaceState(null, '', '?q=' + encodeURIComponent(q));
-    run(a.zip ? { zip: a.zip } : { name: a.name }, a.label, null);
+    run(a.zip ? { zip: a.zip } : a.county ? { county: a.county } : { name: a.name }, a.label, null);
   }
   $('searchForm').addEventListener('submit', e => { e.preventDefault(); search($('q').value); });
   ['gradeFilter', 'sort', 'bodegaOnly'].forEach(id => $(id).addEventListener('change', render));
