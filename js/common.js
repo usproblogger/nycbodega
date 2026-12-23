@@ -7,7 +7,7 @@
   const STRINGS = {
     en: {
       'nav.home': 'Home', 'nav.finder': 'Finder', 'nav.grades': 'Grades', 'nav.today': 'Bodega of the Day',
-      'nav.late': 'Open Late', 'nav.owners': 'For owners',
+      'nav.late': 'Open Late', 'nav.owners': 'For owners', 'nav.stock': 'What to Stock',
       'footer.sources': 'Data: NY State Dept. of Agriculture & Markets (Retail Food Stores; Food Safety Inspections) via data.ny.gov · Weather: Open-Meteo · Maps & hours: © OpenStreetMap contributors',
       'footer.indep': 'Independent site, not affiliated with NY State or any bodega group.',
       'footer.copy': '© 2026 NYC Bodega',
@@ -18,7 +18,7 @@
     },
     es: {
       'nav.home': 'Inicio', 'nav.finder': 'Buscador', 'nav.grades': 'Inspecciones', 'nav.today': 'Bodega del Día',
-      'nav.late': 'Abierto tarde', 'nav.owners': 'Para dueños',
+      'nav.late': 'Abierto tarde', 'nav.owners': 'Para dueños', 'nav.stock': 'Qué vender',
       'footer.sources': 'Datos: Departamento de Agricultura y Mercados del Estado de NY (tiendas de alimentos; inspecciones) vía data.ny.gov · Clima: Open-Meteo · Mapas y horarios: © colaboradores de OpenStreetMap',
       'footer.indep': 'Sitio independiente, sin afiliación con el Estado de NY ni con ningún grupo de bodegas.',
       'footer.copy': '© 2026 NYC Bodega',
@@ -49,7 +49,7 @@
   /* ---------------- layout ---------------- */
   function renderChrome(active) {
     const nav = [['index.html', 'nav.home', 'home'], ['finder.html', 'nav.finder', 'finder'], ['grades.html', 'nav.grades', 'grades'],
-      ['today.html', 'nav.today', 'today'], ['late.html', 'nav.late', 'late'], ['owners.html', 'nav.owners', 'owners']];
+      ['today.html', 'nav.today', 'today'], ['late.html', 'nav.late', 'late'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock']];
     const header = document.createElement('header');
     header.className = 'site-header';
     header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">🥪</span> NYC Bodega</a>' +

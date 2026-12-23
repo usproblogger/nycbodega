@@ -30,6 +30,7 @@
     'o.ctaTitle': '¿Quiere esto para su bodega?',
     'o.ctaText': 'Menú, tablero de ofertas, horario, insignia de inspección, tarjeta de lealtad, pedidos de catering, en inglés y español, en su propia dirección web. Los datos de contacto para inscribirse se publicarán aquí pronto.',
     'o.ctaPh': '[Espacio reservado: aquí va el formulario o correo de contacto]',
+    'o.stockTitle': '📦 ¿Qué debería vender?', 'o.stockText': 'Nuestra guía gratuita muestra qué tienen las bodegas de NYC, qué compran más los clientes, qué no encuentran y una lista con las reglas de surtido de SNAP y WIC.', 'o.stockBtn': 'Leer la guía Qué vender',
     // dynamic
     'd.openNow': 'Abierto ahora', 'd.closedNow': 'Cerrado ahora', 'd.until': 'hasta', 'd.opens': 'abre a las', 'd.holidayToday': 'Hoy rige el horario festivo',
     'd.closed': 'Cerrado', 'd.punchFree': '¡Tarjeta llena! Su próximo café es gratis (demo).', 'd.punchCount': 'sellos de 10',

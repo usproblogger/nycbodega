@@ -128,3 +128,18 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .cta { background: var(--mustard); border-radius: var(--radius); padding: 18px; }
 .leaflet-popup-content { font-size: .9rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* what to stock guide */
+.stock .stats { margin: 4px 0 14px; }
+.stock sup a { text-decoration: none; font-size: .75em; }
+.bars { display: grid; gap: 8px; margin: 10px 0; }
+.bar { display: grid; grid-template-columns: 1fr 44px; grid-template-areas: "label pct" "track track"; gap: 2px 8px; font-size: .88rem; }
+.bar span { grid-area: label; }
+.bar b { grid-area: pct; text-align: right; }
+.bar i { grid-area: track; display: block; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--awning) var(--w), #efe8da var(--w)); }
+.checklist { padding-left: 22px; margin: 0; }
+.checklist li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: .93rem; }
+.checklist li.done { background: #e3f5ea; border-color: #b6e2c6; }
+.checklist input { width: 18px; height: 18px; vertical-align: -3px; margin-right: 4px; }
+.sources li { margin-bottom: 6px; scroll-margin-top: 120px; }
+.sources li:target { background: #fff8e0; }
