@@ -5,7 +5,7 @@
  * If you add a key, it is visible to anyone who views the page source, so in
  * Google Cloud Console restrict it to:
  *   - Application restriction: HTTP referrers -> https://www.nycbodega.com/*  and  https://nycbodega.com/*
- *   - API restriction: Places API (New) only
+ *   - API restriction: Places API (New) + Street View Static API only
  *   - A daily quota cap
  */
 const GOOGLE_PLACES_KEY = '';

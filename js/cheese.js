@@ -67,5 +67,23 @@
     }
   }
 
-  window.CheeseMeter = { enabled, render };
+
+  /* Place links: Google Maps page, Directions, Street View (keyless links),
+     plus a Street View photo when GOOGLE_PLACES_KEY is set (needs Street View Static API on that key). */
+  function placeLinks(name, address, coords) {
+    const enc = encodeURIComponent;
+    const q = enc(name + ', ' + address);
+    const sv = coords ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${coords[0]},${coords[1]}` : `https://www.google.com/maps/search/?api=1&query=${q}`;
+    let img = '';
+    if (enabled() && coords) {
+      const src = `https://maps.googleapis.com/maps/api/streetview?size=600x300&location=${coords[0]},${coords[1]}&fov=80&source=outdoor&key=${enc(GOOGLE_PLACES_KEY)}`;
+      img = `<a href="${sv}" target="_blank" rel="noopener"><img class="sv-photo" src="${src}" alt="Street View of ${name.replace(/"/g, '')}" loading="lazy" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:6px 0" onerror="this.parentNode.remove()"></a>`;
+    }
+    return `${img}<div class="pill-row">
+      <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">📍 Google Maps page</a>
+      <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${enc(address)}">🧭 Directions</a>
+      <a class="pill" target="_blank" rel="noopener" href="${sv}">👀 Street View</a></div>`;
+  }
+
+  window.CheeseMeter = { enabled, render, placeLinks };
 })();

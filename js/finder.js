@@ -25,7 +25,7 @@
       <div class="body">
         ${g ? `<div class="small"><b>Latest inspection (${esc(N.fmtDate(g.latest.date))}):</b></div>${N.deficiencyList(g)}` : `<p class="small muted">${esc(N.t('grade.none'))}.</p>`}
         <p class="small muted">Licensed as ${esc(N.titleCase(st.entity_name))}${st.square_footage ? ` · ${Number(st.square_footage).toLocaleString()} sq ft` : ''} · License ${esc(st.license_number)}</p>
-        <a class="small" href="${dirs}" target="_blank" rel="noopener">Directions (OpenStreetMap)</a>
+        ${CheeseMeter.placeLinks(name, addr, st._coords)}
         <div class="cheese-meter" hidden></div>
       </div></details>`;
     const det = li.querySelector('details');

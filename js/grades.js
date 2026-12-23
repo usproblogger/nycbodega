@@ -24,8 +24,7 @@
       <p class="small muted">Operator: ${esc(N.titleCase(e.owner))}</p>
       <p class="small"><b>📍 ${esc(addr)}</b></p>
       <div class="mini-map" style="height:200px;border-radius:12px;margin:6px 0" hidden></div>
-      <div class="pill-row"><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ', ' + addr)}">Open in Google Maps</a>
-      <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}">Directions</a></div>
+      ${CheeseMeter.placeLinks(name, addr, e.coords)}
       <div class="cheese-meter" hidden></div></div></details>`;
     const det = el.querySelector('details');
     det.addEventListener('toggle', () => {

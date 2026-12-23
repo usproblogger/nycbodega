@@ -59,6 +59,7 @@
       if (est.coords) { const map = N.makeMap($('map'), est.coords, 16); if (map) N.gradeMarker(est.coords, est).addTo(map).bindPopup(`<b>${esc(name)}</b><br>${esc(addr)}`); }
       else $('map').hidden = true;
       CheeseMeter.render($('fCheese'), { name, address: addr, coords: est.coords });
+      $('fCheese').insertAdjacentHTML('beforebegin', CheeseMeter.placeLinks(name, addr, est.coords));
       const key = today + '.' + N.normName(est.owner).replace(/\s/g, '_');
       ['voteYes', 'voteNo'].forEach(id => $(id).addEventListener('click', () => { localStorage.setItem('nycb.cat.' + key, id === 'voteYes' ? 'yes' : 'no'); votes(key); }));
       votes(key);
