@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For bodega owners: sample store site · NYC Bodega</title>
+<meta name="description" content="A demo website for a single NYC bodega: menu, ordering, deals, hours, live inspection grade, services, loyalty card, catering, hiring and more. Sample only.">
+<meta name="theme-color" content="#1f6f43">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥪</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="demo-banner"><b data-i18n="o.demoTag">DEMO</b> · <span data-i18n="o.demoText">This is a sample website for a fictional store, “Esquina Deli (sample)”. Menu, prices, phone numbers and reviews are made up to show what a bodega's own site could include. Use the language button at the top to switch English / Español.</span></div>
+
+  <section class="tpl-hero">
+    <p class="small" style="margin:0" data-i18n="o.kicker">Your corner store since 1998 · sample</p>
+    <h1>Esquina Deli <span class="badge demo">SAMPLE</span></h1>
+    <p style="margin:.3em 0" data-i18n="o.tagline">Hot sandwiches, cold drinks, coffee all day. 123 Sample Ave, New York, NY.</p>
+    <div id="openNow"></div>
+    <div class="order-btns">
+      <a class="btn" href="tel:+12125550123" data-i18n="o.call">📞 Call</a>
+      <a class="btn" href="https://wa.me/12125550123" target="_blank" rel="noopener" data-i18n="o.whatsapp">💬 WhatsApp</a>
+      <a class="btn placeholder" href="#order-note" data-i18n="o.doordash">DoorDash (placeholder)</a>
+      <a class="btn placeholder" href="#order-note" data-i18n="o.ubereats">Uber Eats (placeholder)</a>
+    </div>
+    <p class="small" id="order-note" style="margin-bottom:0" data-i18n="o.orderNote">Phone and WhatsApp numbers are fictional 555 numbers. Delivery buttons link to the store's own DoorDash / Uber Eats pages once the owner adds them.</p>
+  </section>
+
+  <nav class="tpl-nav" aria-label="Store sections">
+    <a href="#menu" class="pill" data-i18n="o.nMenu">Menu</a><a href="#deals" class="pill" data-i18n="o.nDeals">Deals</a><a href="#hours" class="pill" data-i18n="o.nHours">Hours</a>
+    <a href="#grade" class="pill" data-i18n="o.nGrade">Grade</a><a href="#services" class="pill" data-i18n="o.nServices">Services</a><a href="#board" class="pill" data-i18n="o.nBoard">Board</a>
+    <a href="#cat" class="pill" data-i18n="o.nCat">Store cat</a><a href="#loyalty" class="pill" data-i18n="o.nLoyalty">Punch card</a><a href="#catering" class="pill" data-i18n="o.nCatering">Catering</a>
+    <a href="#hiring" class="pill" data-i18n="o.nHiring">Hiring</a><a href="#reviews" class="pill" data-i18n="o.nReviews">Reviews</a>
+  </nav>
+
+  <div class="grid two">
+    <section class="card tpl-section" id="menu"><h2 data-i18n="o.menuTitle">🥪 Deli menu</h2><div id="menuList"></div><p class="small muted" data-i18n="o.menuNote">Sample prices. Owners edit their own menu.</p></section>
+    <div>
+      <section class="deals tpl-section" id="deals"><h2 style="color:#fff" data-i18n="o.dealsTitle">📣 Today's deals</h2><ul id="dealsList"></ul></section>
+      <section class="card tpl-section" id="hours" style="margin-top:14px"><h2 data-i18n="o.hoursTitle">🕑 Hours</h2><table class="hours" id="hoursTable"></table>
+        <h3 data-i18n="o.holidayTitle">Holiday hours</h3><table class="hours" id="holidayTable"></table></section>
+    </div>
+  </div>
+
+  <section class="card tpl-section" id="grade" style="margin-top:14px">
+    <h2 data-i18n="o.gradeTitle">✅ Our inspection grade</h2>
+    <p class="small"><span class="badge demo">DEMO</span> <span data-i18n="o.gradeDemo">This live badge shows a real NYC store's latest NY State grade (Gourmet Ave X Deli &amp; Grill, Brooklyn) to show how it works. On a real site it shows the owner's own store.</span></p>
+    <div id="gradeBadge" aria-live="polite">…</div>
+    <p class="source" data-i18n="o.gradeSrc">Source: NY State Dept. of Agriculture &amp; Markets, Food Safety Inspections, loaded live from data.ny.gov.</p>
+  </section>
+
+  <section class="tpl-section" id="services" style="margin-top:14px"><h2 data-i18n="o.servicesTitle">🧾 Services</h2><div class="grid three" id="servicesList"></div></section>
+
+  <div class="grid two" style="margin-top:14px">
+    <section class="card tpl-section" id="board"><h2 data-i18n="o.boardTitle">📌 Neighborhood board</h2><ul id="boardList"></ul><p class="small muted" data-i18n="o.boardNote">Sample notices. Owners post and remove notices for their block.</p></section>
+    <section class="card tpl-section" id="cat"><h2 data-i18n="o.catTitle">🐈 Meet Mango, head of security</h2><div class="cat-art" aria-hidden="true">🐈‍⬛</div>
+      <p data-i18n="o.catText">Mango has run night shift since 2021. Likes: the bread shelf, chin scratches, the warm spot on top of the fridge. Dislikes: dogs, Mondays. Please don't feed Mango chips.</p><p class="small muted" data-i18n="o.catNote">Sample cat. Your store's cat gets a page like this.</p></section>
+  </div>
+
+  <section class="card tpl-section" id="loyalty" style="margin-top:14px">
+    <h2 data-i18n="o.loyaltyTitle">☕ Coffee punch card</h2>
+    <p><span class="badge demo">DEMO</span> <span data-i18n="o.loyaltyText">Buy 9 coffees, the 10th is on us. In this demo, punches are saved only in this browser.</span></p>
+    <div class="punch" id="punch"></div>
+    <p id="punchMsg" class="small" aria-live="polite"></p>
+    <button type="button" id="punchBtn" data-i18n="o.punchBtn">Add a punch (demo)</button>
+    <button type="button" class="secondary" id="punchReset" data-i18n="o.punchReset">Reset</button>
+  </section>
+
+  <section class="card tpl-section" id="catering" style="margin-top:14px">
+    <h2 data-i18n="o.cateringTitle">🎉 Catering &amp; party trays</h2>
+    <p class="small muted" data-i18n="o.cateringNote">Sends an email request to the store. In this sample it goes to the placeholder your-email@example.com; owners set their own address.</p>
+    <form id="cateringForm" class="grid two">
+      <label class="field"><span data-i18n="o.fName">Name</span><input name="name" required autocomplete="name"></label>
+      <label class="field"><span data-i18n="o.fPhone">Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="field"><span data-i18n="o.fDate">Date needed</span><input name="date" type="date" required></label>
+      <label class="field"><span data-i18n="o.fPeople">How many people</span><input name="people" type="number" min="1" value="20"></label>
+      <label class="field"><span data-i18n="o.fTray">Tray</span><select name="tray" id="traySelect"></select></label>
+      <label class="field"><span data-i18n="o.fNotes">Notes</span><textarea name="notes" rows="2"></textarea></label>
+      <div><button type="submit" data-i18n="o.fSend">Send request</button></div>
+    </form>
+  </section>
+
+  <div class="grid two" style="margin-top:14px">
+    <section class="card tpl-section" id="hiring"><h2 data-i18n="o.hiringTitle">🙋 We're hiring</h2><ul id="jobsList"></ul>
+      <p class="small" data-i18n="o.hiringApply">Apply in person at the counter, or email your-email@example.com (placeholder).</p></section>
+    <section class="card tpl-section" id="reviews"><h2 data-i18n="o.reviewsTitle">⭐ Reviews</h2>
+      <p class="small"><span class="badge demo">SAMPLE</span> <span data-i18n="o.reviewsNote">Sample reviews. A real site can show the store's own Google reviews here.</span></p>
+      <div id="reviewsList"></div>
+      <a class="btn placeholder" href="#reviews" data-i18n="o.reviewBtn">Leave us a Google review (placeholder)</a></section>
+  </div>
+
+  <section class="cta" style="margin-top:18px">
+    <h2 data-i18n="o.ctaTitle">Want this for your bodega?</h2>
+    <p data-i18n="o.ctaText">Menu, deals board, hours, grade badge, punch card, catering requests, in English and Spanish, on your own web address. Contact details for sign-up will be posted here soon.</p>
+    <p class="small" data-i18n="o.ctaPh">[Placeholder: contact form or email goes here]</p>
+  </section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/hours.js"></script>
+<script src="js/owners.js"></script>
+</body>
+</html>

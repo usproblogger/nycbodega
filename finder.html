@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodega Finder · NYC Bodega</title>
+<meta name="description" content="Find bodegas and corner delis in NYC by ZIP, neighborhood, name or your location, with NY State inspection grades on the map.">
+<meta name="theme-color" content="#c8372d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥪</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1 data-i18n="f.title">Bodega Finder</h1>
+  <form class="searchbar" id="searchForm" role="search">
+    <label for="q" class="sr-only">ZIP, neighborhood or store name</label>
+    <input type="search" id="q" name="q" placeholder="ZIP, neighborhood or store name" data-i18n-ph="f.ph" autocomplete="off">
+    <button type="submit" data-i18n="f.search">Search</button>
+    <button type="button" class="secondary" id="nearMe" data-i18n="f.near">📍 Near me</button>
+  </form>
+  <div class="pill-row small" id="examples"><span class="muted" data-i18n="f.try">Try:</span>
+    <a href="?q=10029" class="pill">10029</a><a href="?q=Bushwick" class="pill">Bushwick</a><a href="?q=Astoria" class="pill">Astoria</a>
+    <a href="?q=Mott%20Haven" class="pill">Mott Haven</a><a href="?q=Washington%20Heights" class="pill">Washington Heights</a><a href="?q=Lucky" class="pill">“Lucky”</a></div>
+  <div class="toggles">
+    <label><input type="checkbox" id="bodegaOnly" checked> <span data-i18n="f.only">Bodega-style stores only</span></label>
+    <label><span data-i18n="f.grade">Grade:</span> <select id="gradeFilter"><option value="">All</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="none">No inspection on file</option></select></label>
+  </div>
+  <div class="split">
+    <div>
+      <div id="map" class="map" role="region" aria-label="Map of results"></div>
+      <button type="button" class="secondary small" id="areaBtn" data-i18n="f.area">🔎 Search this map area</button>
+    </div>
+    <div>
+      <div class="results-head"><h2 id="resultsTitle" data-i18n="f.results">Results</h2><span class="small muted" id="count"></span></div>
+      <div id="status" aria-live="polite"><p class="notice" data-i18n="f.start">Search a ZIP, neighborhood or name, or tap “Near me”.</p></div>
+      <ul class="list" id="results"></ul>
+      <p class="source">“Bodega-style” = licensed food stores of 3,000 sq ft or less, or with deli/grocery/mini market/candy-type names. Untick the box to see every licensed food store. Stores: NY State Dept. of Agriculture &amp; Markets, Retail Food Stores. <span id="gradeSrc"></span></p>
+    </div>
+  </div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/cheese.js"></script>
+<script src="js/finder.js"></script>
+</body>
+</html>

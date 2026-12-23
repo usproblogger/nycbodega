@@ -1,0 +1,338 @@
+/* NYC Bodega: shared helpers (data, i18n, layout, weather, grades). */
+(function () {
+  'use strict';
+  const C = SITE_CONFIG;
+
+  /* ---------------- i18n ---------------- */
+  const STRINGS = {
+    en: {
+      'nav.home': 'Home', 'nav.finder': 'Finder', 'nav.grades': 'Grades', 'nav.today': 'Bodega of the Day',
+      'nav.late': 'Open Late', 'nav.owners': 'For owners',
+      'footer.sources': 'Data: NY State Dept. of Agriculture & Markets (Retail Food Stores; Food Safety Inspections) via data.ny.gov · Weather: Open-Meteo · Maps & hours: © OpenStreetMap contributors',
+      'footer.indep': 'Independent site, not affiliated with NY State or any bodega group.',
+      'footer.copy': '© 2026 NYC Bodega',
+      'grade.none': 'No recent inspection on file',
+      'grade.streak': 'Clean streak', 'grade.inspected': 'Inspected',
+      'err.data': 'The NY State data service is not answering right now. Please try again in a minute.',
+      'loading': 'Loading…', 'lang': 'Español'
+    },
+    es: {
+      'nav.home': 'Inicio', 'nav.finder': 'Buscador', 'nav.grades': 'Inspecciones', 'nav.today': 'Bodega del Día',
+      'nav.late': 'Abierto tarde', 'nav.owners': 'Para dueños',
+      'footer.sources': 'Datos: Departamento de Agricultura y Mercados del Estado de NY (tiendas de alimentos; inspecciones) vía data.ny.gov · Clima: Open-Meteo · Mapas y horarios: © colaboradores de OpenStreetMap',
+      'footer.indep': 'Sitio independiente, sin afiliación con el Estado de NY ni con ningún grupo de bodegas.',
+      'footer.copy': '© 2026 NYC Bodega',
+      'grade.none': 'Sin inspección reciente registrada',
+      'grade.streak': 'Racha limpia', 'grade.inspected': 'Inspeccionada',
+      'err.data': 'El servicio de datos del Estado de NY no responde ahora. Inténtelo de nuevo en un minuto.',
+      'loading': 'Cargando…', 'lang': 'English'
+    }
+  };
+  let lang = localStorage.getItem('nycb.lang') || 'en';
+  function t(key) { return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key; }
+  function addStrings(dict) { for (const l in dict) STRINGS[l] = Object.assign(STRINGS[l] || {}, dict[l]); }
+  function applyI18n(root) {
+    (root || document).querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (STRINGS.en[k] === undefined) STRINGS.en[k] = el.textContent; // markup text is the English default
+      el.textContent = t(k);
+    });
+    (root || document).querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const k = el.dataset.i18nPh;
+      if (STRINGS.en[k] === undefined) STRINGS.en[k] = el.placeholder;
+      el.placeholder = t(k);
+    });
+    document.documentElement.lang = lang;
+  }
+  function setLang(l) { lang = l; localStorage.setItem('nycb.lang', l); applyI18n(); document.dispatchEvent(new CustomEvent('langchange', { detail: l })); }
+
+  /* ---------------- layout ---------------- */
+  function renderChrome(active) {
+    const nav = [['index.html', 'nav.home', 'home'], ['finder.html', 'nav.finder', 'finder'], ['grades.html', 'nav.grades', 'grades'],
+      ['today.html', 'nav.today', 'today'], ['late.html', 'nav.late', 'late'], ['owners.html', 'nav.owners', 'owners']];
+    const header = document.createElement('header');
+    header.className = 'site-header';
+    header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">🥪</span> NYC Bodega</a>' +
+      '<button class="lang-btn" type="button" data-i18n="lang"></button></div>' +
+      '<nav class="wrap nav" aria-label="Main">' + nav.map(n => `<a href="${n[0]}" data-i18n="${n[1]}"${n[2] === active ? ' aria-current="page"' : ''}></a>`).join('') + '</nav>';
+    document.body.prepend(header);
+    header.querySelector('.lang-btn').addEventListener('click', () => setLang(lang === 'en' ? 'es' : 'en'));
+    const footer = document.createElement('footer');
+    footer.className = 'site-footer';
+    footer.innerHTML = '<div class="wrap"><p data-i18n="footer.sources"></p><p data-i18n="footer.indep"></p><p data-i18n="footer.copy"></p></div>';
+    document.body.append(footer);
+    applyI18n();
+  }
+
+  /* ---------------- utils ---------------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function titleCase(s) { return String(s || '').toLowerCase().replace(/\b([a-z])/g, m => m.toUpperCase()).replace(/\b(Llc|Inc|Corp|Ny)\b/g, m => m.toUpperCase()); }
+  function sqlStr(s) { return "'" + String(s).replace(/'/g, "''") + "'"; }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso.slice(0, 10) + 'T12:00:00');
+    return d.toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+  function distM(a, b) { // haversine meters, [lat,lng]
+    const R = 6371000, toR = x => x * Math.PI / 180;
+    const dLat = toR(b[0] - a[0]), dLng = toR(b[1] - a[1]);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a[0])) * Math.cos(toR(b[0])) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function fmtDist(m) { return m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1609.34).toFixed(1) + ' mi'; }
+  function nyNow() { // wall-clock parts in New York
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: C.TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false })
+      .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
+    const dow = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday); // 0=Mon
+    return { dateStr: `${p.year}-${p.month}-${p.day}`, dow, minutes: (parseInt(p.hour, 10) % 24) * 60 + parseInt(p.minute, 10) };
+  }
+  function msg(el, text, kind) { el.innerHTML = `<p class="notice ${kind || ''}">${esc(text)}</p>`; }
+
+  /* ---------------- fetch ---------------- */
+  async function fetchJSON(url, opts, timeoutMs) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), timeoutMs || 20000);
+    try {
+      const r = await fetch(url, Object.assign({ signal: ctl.signal }, opts || {}));
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.json();
+    } finally { clearTimeout(timer); }
+  }
+  function soql(base, params) {
+    const u = new URL(base);
+    Object.entries(params).forEach(([k, v]) => { if (v != null) u.searchParams.set(k, v); });
+    return fetchJSON(u.toString());
+  }
+  const storeCounties = 'county in(' + C.STORE_COUNTIES.map(sqlStr).join(',') + ')';
+  const inspCounties = 'county in(' + C.INSPECTION_COUNTIES.map(sqlStr).join(',') + ')';
+
+  /* Area spec: {zip} | {circle:[lat,lng,m]} | {box:[n,w,s,e]} | {name} */
+  function areaWhere(area, geoField, zipField) {
+    if (area.zip) return `${zipField}=${sqlStr(area.zip)}`;
+    if (area.circle) return `within_circle(${geoField}, ${area.circle[0]}, ${area.circle[1]}, ${Math.round(area.circle[2])})`;
+    if (area.box) return `within_box(${geoField}, ${area.box[0]}, ${area.box[1]}, ${area.box[2]}, ${area.box[3]})`;
+    return null;
+  }
+  function likeTerm(term) { return sqlStr('%' + term.toUpperCase().replace(/[%_]/g, '') + '%'); }
+
+  async function fetchStores(area, limit) {
+    let where = storeCounties;
+    const aw = areaWhere(area, 'georeference', 'zip_code');
+    if (aw) where += ' AND ' + aw;
+    if (area.name) where += ` AND (upper(dba_name) like ${likeTerm(area.name)} OR upper(entity_name) like ${likeTerm(area.name)})`;
+    return soql(C.STORES_URL, {
+      $select: 'license_number,estab_type,entity_name,dba_name,street_number,street_name,city,zip_code,square_footage,georeference,county',
+      $where: where, $limit: limit || 600, $order: 'dba_name'
+    });
+  }
+  async function fetchInspections(area, limit) {
+    let where = inspCounties;
+    const aw = areaWhere(area, 'georeference', 'zipcode');
+    if (aw) where += ' AND ' + aw;
+    if (area.name) where += ` AND (upper(owner_name) like ${likeTerm(area.name)} OR upper(trade_name) like ${likeTerm(area.name)})`;
+    if (area.owner) where += ` AND owner_name=${sqlStr(area.owner)}`;
+    if (area.street) where += ` AND street=${sqlStr(area.street)}`;
+    return soql(C.INSPECTIONS_URL, {
+      $select: 'county,inspection_grade,inspection_date,trade_name,owner_name,street,city,zipcode,deficiency_number,deficiency_description,georeference',
+      $where: where, $limit: limit || 5000, $order: 'inspection_date DESC'
+    });
+  }
+
+  /* ---------------- address normalization & grade join ---------------- */
+  const ABBR = { AVENUE: 'AVE', AV: 'AVE', STREET: 'ST', STR: 'ST', ROAD: 'RD', BOULEVARD: 'BLVD', BLVD: 'BLVD', PLACE: 'PL', PARKWAY: 'PKWY',
+    DRIVE: 'DR', LANE: 'LN', TERRACE: 'TER', COURT: 'CT', HIGHWAY: 'HWY', EXPRESSWAY: 'EXPY', TURNPIKE: 'TPKE', SQUARE: 'SQ',
+    EAST: 'E', WEST: 'W', NORTH: 'N', SOUTH: 'S', SAINT: 'ST', FIRST: '1', SECOND: '2', THIRD: '3', FOURTH: '4', FIFTH: '5' };
+  function normStreet(s) {
+    return String(s || '').toUpperCase().replace(/#+/g, ' ').replace(/[.,'"]/g, ' ').replace(/\b(\d+)(ST|ND|RD|TH)\b/g, '$1')
+      .split(/\s+/).filter(Boolean).map(w => ABBR[w] || w).join(' ').trim();
+  }
+  function normName(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\b(INC|CORP|CORPORATION|LLC|CO|LTD)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function zip5(z) { return String(z || '').slice(0, 5); }
+  function storeAddrKey(st) { return normStreet((st.street_number || '') + ' ' + (st.street_name || '')) + '|' + zip5(st.zip_code); }
+  function inspAddrKey(r) { return normStreet(r.street) + '|' + zip5(r.zipcode); }
+
+  /* Group inspection rows into establishments with their latest inspection. */
+  function groupInspections(rows) {
+    const byEst = new Map();
+    for (const r of rows) {
+      const k = normName(r.owner_name) + '#' + inspAddrKey(r);
+      let e = byEst.get(k);
+      if (!e) {
+        e = { key: k, owner: r.owner_name, trade: r.trade_name, street: r.street, city: r.city, zip: zip5(r.zipcode), county: r.county,
+          coords: r.georeference && r.georeference.coordinates ? [r.georeference.coordinates[1], r.georeference.coordinates[0]] : null,
+          addrKey: inspAddrKey(r), inspections: new Map() };
+        byEst.set(k, e);
+      }
+      const d = (r.inspection_date || '').slice(0, 10);
+      let insp = e.inspections.get(d);
+      if (!insp) { insp = { date: d, grade: r.inspection_grade, deficiencies: [] }; e.inspections.set(d, insp); }
+      // grade ordering on same day: keep the worst one if mixed
+      if (r.inspection_grade && r.inspection_grade > (insp.grade || '')) insp.grade = r.inspection_grade;
+      if (r.deficiency_number && !insp.deficiencies.some(x => x.number === r.deficiency_number && x.text === r.deficiency_description))
+        insp.deficiencies.push({ number: r.deficiency_number, text: r.deficiency_description || '' });
+    }
+    const list = [];
+    for (const e of byEst.values()) {
+      const hist = [...e.inspections.values()].sort((a, b) => b.date.localeCompare(a.date));
+      e.history = hist; e.latest = hist[0];
+      let streak = 0; for (const h of hist) { if (h.grade === 'A') streak++; else break; }
+      e.aStreak = streak;
+      delete e.inspections;
+      list.push(e);
+    }
+    return list;
+  }
+  function buildGradeIndex(rows) {
+    const ests = groupInspections(rows);
+    const byAddr = new Map();
+    ests.forEach(e => { if (!byAddr.has(e.addrKey)) byAddr.set(e.addrKey, []); byAddr.get(e.addrKey).push(e); });
+    return { ests, byAddr };
+  }
+  /* Match a licensed store to its inspection record: same address, then owner name; else nearest point within 15 m with a name match. */
+  function matchGrade(store, index) {
+    const sName = normName(store.entity_name), dName = normName(store.dba_name);
+    const nameHit = e => { const o = normName(e.owner), tr = normName(e.trade); return o === sName || (o && sName.startsWith(o)) || (tr && (dName.startsWith(tr) || sName.startsWith(tr))); };
+    const cands = index.byAddr.get(storeAddrKey(store)) || [];
+    if (cands.length) {
+      const named = cands.filter(nameHit);
+      if (named.length) return pickLatest(named);
+      if (cands.length === 1) return cands[0];
+    }
+    const sc = storeCoords(store);
+    if (sc) {
+      const near = index.ests.filter(e => e.coords && distM(sc, e.coords) < 15 && nameHit(e));
+      if (near.length) return pickLatest(near);
+    }
+    return null;
+  }
+  function pickLatest(list) { return list.slice().sort((a, b) => b.latest.date.localeCompare(a.latest.date))[0]; }
+  function storeCoords(st) { const g = st.georeference; return g && g.coordinates ? [g.coordinates[1], g.coordinates[0]] : null; }
+  function storeName(st) { return titleCase(st.dba_name || st.entity_name); }
+  function storeAddress(st) {
+    return titleCase(((st.street_number || '') + ' ' + String(st.street_name || '').replace(/#+/g, '')).replace(/\s+/g, ' ').trim()) + ', ' + titleCase(st.city) + ', NY ' + zip5(st.zip_code);
+  }
+  function isBodegaish(st) {
+    const sq = parseFloat(st.square_footage);
+    const nm = ((st.dba_name || '') + ' ' + (st.entity_name || '')).toUpperCase();
+    return (!isNaN(sq) && sq > 0 && sq <= C.BODEGA_MAX_SQFT) || C.BODEGA_NAME_WORDS.some(w => nm.includes(w));
+  }
+
+  /* Combined lookup: stores in an area + their grades. */
+  async function storesWithGrades(area) {
+    const [stores, insp] = await Promise.all([fetchStores(area), fetchInspections(area).catch(() => null)]);
+    const index = insp ? buildGradeIndex(insp) : null;
+    stores.forEach(s => { s._grade = index ? matchGrade(s, index) : null; s._coords = storeCoords(s); });
+    return { stores, gradesOk: !!insp };
+  }
+
+  /* ---------------- grade badge ---------------- */
+  function gradeBadge(est, opts) {
+    opts = opts || {};
+    if (!est || !est.latest) return `<span class="badge grade-none">${esc(t('grade.none'))}</span>`;
+    const g = est.latest.grade || '?';
+    let h = `<span class="badge grade grade-${esc(g)}" title="NY State inspection grade ${esc(g)}">${esc(g)}</span>`;
+    if (opts.date !== false) h += ` <span class="muted small">${esc(t('grade.inspected'))} ${esc(fmtDate(est.latest.date))}</span>`;
+    if (g === 'A' && opts.streak !== false) h += ` <span class="badge streak" title="Latest inspection grade is A${est.aStreak > 1 ? '; ' + est.aStreak + ' A grades in a row on file' : ''}">✨ ${esc(t('grade.streak'))}${est.aStreak > 1 ? ' ×' + est.aStreak : ''}</span>`;
+    return h;
+  }
+  function deficiencyList(est) {
+    if (!est || !est.latest) return '';
+    const d = est.latest.deficiencies;
+    if (!d.length) return '<p class="small muted">No deficiencies listed for this inspection.</p>';
+    return '<ul class="deficiencies">' + d.map(x => `<li><b>${esc(x.number)}</b> ${esc(x.text.replace(/^[-\s]+/, ''))}</li>`).join('') + '</ul>';
+  }
+  const GRADE_SOURCE = 'Grades: NY State Dept. of Agriculture & Markets, Food Safety Inspections (last 24 months). A = no critical deficiencies, B = deficiencies not critical, C = critical deficiency found.';
+
+  /* ---------------- weather ---------------- */
+  const WMO = { 0: ['Clear', '🌙'], 1: ['Mostly clear', '🌙'], 2: ['Partly cloudy', '⛅'], 3: ['Overcast', '☁️'], 45: ['Fog', '🌫️'], 48: ['Freezing fog', '🌫️'],
+    51: ['Light drizzle', '🌦️'], 53: ['Drizzle', '🌦️'], 55: ['Heavy drizzle', '🌧️'], 56: ['Freezing drizzle', '🧊'], 57: ['Freezing drizzle', '🧊'],
+    61: ['Light rain', '🌧️'], 63: ['Rain', '🌧️'], 65: ['Heavy rain', '🌧️'], 66: ['Freezing rain', '🧊'], 67: ['Freezing rain', '🧊'],
+    71: ['Light snow', '🌨️'], 73: ['Snow', '🌨️'], 75: ['Heavy snow', '❄️'], 77: ['Snow grains', '🌨️'], 80: ['Rain showers', '🌦️'], 81: ['Rain showers', '🌧️'],
+    82: ['Violent showers', '⛈️'], 85: ['Snow showers', '🌨️'], 86: ['Heavy snow showers', '❄️'], 95: ['Thunderstorm', '⛈️'], 96: ['Thunderstorm, hail', '⛈️'], 99: ['Thunderstorm, hail', '⛈️'] };
+  async function getWeather() {
+    const cached = JSON.parse(sessionStorage.getItem('nycb.wx') || 'null');
+    if (cached && Date.now() - cached.at < 10 * 60 * 1000) return cached.data;
+    const data = await fetchJSON(C.WEATHER_URL, null, 10000);
+    if (!data || !data.current) throw new Error('no weather');
+    sessionStorage.setItem('nycb.wx', JSON.stringify({ at: Date.now(), data }));
+    return data;
+  }
+  function snackAdvice(temp, code, precip) {
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return 'Snowing: hot chopped cheese and a coffee, boots on.';
+    if (precip > 0 || [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(code)) return 'Wet out: grab an umbrella, or the closest bodega wins.';
+    if (temp <= 32) return 'Freezing: hot tea and a BEC, walk fast.';
+    if (temp <= 50) return 'Chilly: hoodie weather for a quick snack run.';
+    if (temp >= 85) return 'Hot: ice-cold drinks from the back fridge.';
+    return 'Easy snack-run weather.';
+  }
+  async function renderWeather(el) {
+    if (!el) return;
+    el.textContent = t('loading');
+    try {
+      const w = await getWeather();
+      const c = w.current, info = WMO[c.weather_code] || ['Weather', '🌡️'];
+      el.innerHTML = `<span aria-hidden="true">${info[1]}</span> NYC right now: <b>${Math.round(c.temperature_2m)}°F</b>, ${esc(info[0].toLowerCase())}${c.precipitation > 0 ? `, ${c.precipitation} mm precip` : ''}. <span class="muted">${esc(snackAdvice(c.temperature_2m, c.weather_code, c.precipitation))}</span> <span class="small muted">(Open-Meteo)</span>`;
+    } catch (e) {
+      el.textContent = 'Weather is unavailable right now. Dress for New York.';
+    }
+  }
+
+  /* ---------------- places / zips ---------------- */
+  const NEIGHBORHOODS = {
+    'harlem': '10027', 'east harlem': '10029', 'el barrio': '10029', 'spanish harlem': '10029', 'washington heights': '10032', 'inwood': '10034',
+    'upper west side': '10024', 'upper east side': '10028', 'midtown': '10019', 'hells kitchen': '10036', "hell's kitchen": '10036', 'chelsea': '10011',
+    'east village': '10009', 'lower east side': '10002', 'chinatown': '10013', 'soho': '10012', 'tribeca': '10013', 'financial district': '10004',
+    'west village': '10014', 'greenwich village': '10012', 'murray hill': '10016', 'gramercy': '10010', 'kips bay': '10016',
+    'williamsburg': '11211', 'bushwick': '11237', 'bed-stuy': '11221', 'bed stuy': '11221', 'bedford-stuyvesant': '11216', 'crown heights': '11213',
+    'park slope': '11215', 'sunset park': '11220', 'red hook': '11231', 'greenpoint': '11222', 'flatbush': '11226', 'east new york': '11207',
+    'brownsville': '11212', 'bay ridge': '11209', 'bensonhurst': '11214', 'coney island': '11224', 'gravesend': '11223', 'fort greene': '11205',
+    'clinton hill': '11205', 'prospect heights': '11238', 'downtown brooklyn': '11201', 'brooklyn heights': '11201', 'cobble hill': '11201',
+    'astoria': '11103', 'long island city': '11101', 'lic': '11101', 'jackson heights': '11372', 'corona': '11368', 'elmhurst': '11373',
+    'flushing': '11354', 'jamaica': '11432', 'ridgewood': '11385', 'sunnyside': '11104', 'woodside': '11377', 'forest hills': '11375',
+    'mott haven': '10454', 'south bronx': '10455', 'hunts point': '10474', 'fordham': '10458', 'belmont': '10458', 'tremont': '10457',
+    'concourse': '10451', 'highbridge': '10452', 'kingsbridge': '10463', 'riverdale': '10471', 'parkchester': '10462', 'soundview': '10473',
+    'st george': '10301', 'stapleton': '10304', 'port richmond': '10302', 'tottenville': '10307'
+  };
+  /* Parse a search box: zip -> {zip}, known neighborhood -> {zip, label}, else {name}. */
+  function parseQuery(q) {
+    q = (q || '').trim();
+    if (!q) return null;
+    if (/^\d{5}$/.test(q)) return { zip: q, label: 'ZIP ' + q };
+    const n = NEIGHBORHOODS[q.toLowerCase()];
+    if (n) return { zip: n, label: titleCase(q) + ' (ZIP ' + n + ')' };
+    return { name: q, label: '“' + q + '”' };
+  }
+  function geolocate() {
+    return new Promise((res, rej) => {
+      if (!navigator.geolocation) return rej(new Error('Location is not available in this browser.'));
+      navigator.geolocation.getCurrentPosition(p => res([p.coords.latitude, p.coords.longitude]),
+        e => rej(new Error(e.code === 1 ? 'Location permission was denied. Search by ZIP or neighborhood instead.' : 'Could not get your location. Search by ZIP or neighborhood instead.')),
+        { enableHighAccuracy: false, timeout: 12000, maximumAge: 120000 });
+    });
+  }
+  /* Approximate center of a ZIP from licensed store points. */
+  async function zipCenter(zip) {
+    const rows = await soql(C.STORES_URL, { $select: 'georeference', $where: `zip_code=${sqlStr(zip)} AND georeference IS NOT NULL`, $limit: 200 });
+    const pts = rows.map(r => r.georeference && r.georeference.coordinates).filter(Boolean);
+    if (!pts.length) return null;
+    return [pts.reduce((s, p) => s + p[1], 0) / pts.length, pts.reduce((s, p) => s + p[0], 0) / pts.length];
+  }
+
+  /* ---------------- map ---------------- */
+  function makeMap(el, center, zoom) {
+    if (typeof L === 'undefined') { el.innerHTML = '<p class="notice">Map could not load. The list still works.</p>'; return null; }
+    const map = L.map(el, { scrollWheelZoom: false }).setView(center || C.NYC_CENTER, zoom || 12);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    return map;
+  }
+  const GRADE_COLORS = { A: '#1a8f4c', B: '#d99a00', C: '#c8372d' };
+  function gradeMarker(latlng, est) {
+    const g = est && est.latest ? est.latest.grade : null;
+    return L.circleMarker(latlng, { radius: 8, weight: 2, color: '#fff', fillColor: GRADE_COLORS[g] || '#7a7a7a', fillOpacity: 0.95 });
+  }
+
+  window.NYCB = { t, addStrings, applyI18n, setLang, getLang: () => lang, renderChrome, esc, titleCase, sqlStr, fmtDate, distM, fmtDist, nyNow, msg,
+    fetchJSON, soql, fetchStores, fetchInspections, groupInspections, buildGradeIndex, matchGrade, storesWithGrades, storeCoords, storeName,
+    storeAddress, isBodegaish, gradeBadge, deficiencyList, GRADE_SOURCE, renderWeather, getWeather, WMO, parseQuery, geolocate, zipCenter,
+    makeMap, gradeMarker, GRADE_COLORS, inspCounties, normName, normStreet };
+})();

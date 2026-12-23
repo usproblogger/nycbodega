@@ -1,0 +1,32 @@
+/* NYC Bodega: site configuration.
+ *
+ * GOOGLE_PLACES_KEY powers the "Cheese Meter" (Google price level + rating).
+ * Leave it empty ('') to hide the meter everywhere.
+ * If you add a key, it is visible to anyone who views the page source, so in
+ * Google Cloud Console restrict it to:
+ *   - Application restriction: HTTP referrers -> https://www.nycbodega.com/*  and  https://nycbodega.com/*
+ *   - API restriction: Places API (New) only
+ *   - A daily quota cap
+ */
+const GOOGLE_PLACES_KEY = '';
+
+const SITE_CONFIG = {
+  // NY Open Data (Socrata) endpoints, no key needed
+  STORES_URL: 'https://data.ny.gov/resource/9a8c-vfzj.json',
+  INSPECTIONS_URL: 'https://data.ny.gov/resource/d6dy-3h7r.json',
+  WEATHER_URL: 'https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.006&current=temperature_2m,weather_code,precipitation&temperature_unit=fahrenheit&timezone=America%2FNew_York',
+  // Overpass mirrors, tried in order
+  OVERPASS_URLS: [
+    'https://overpass-api.de/api/interpreter',
+    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+    'https://overpass.kumi.systems/api/interpreter'
+  ],
+  PLACES_URL: 'https://places.googleapis.com/v1/places:searchText',
+  // County spellings differ between the two datasets
+  STORE_COUNTIES: ['KINGS', 'NEW YORK', 'QUEENS', 'BRONX', 'RICHMOND'],
+  INSPECTION_COUNTIES: ['Kings', 'New York', 'Queens', 'Bronx', 'Richmond'],
+  BODEGA_MAX_SQFT: 3000,
+  BODEGA_NAME_WORDS: ['DELI', 'GROCERY', 'GROCERIES', 'MINI MARKET', 'MINI MART', 'BODEGA', 'CANDY', 'CONVENIENCE', 'MARKET', 'FOOD CORP', 'SMOKE', 'NEWS'],
+  TIMEZONE: 'America/New_York',
+  NYC_CENTER: [40.7128, -74.006]
+};

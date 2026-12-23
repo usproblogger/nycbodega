@@ -1,0 +1,95 @@
+/* Open Late Now: OSM convenience/deli shops near a point, filtered by opening_hours evaluated in NYC time. */
+(function () {
+  'use strict';
+  const N = NYCB, esc = N.esc, C = SITE_CONFIG, OH = window.OpeningHours;
+  N.addStrings({ es: { 'l.title': '🌙 Abierto tarde ahora', 'f.search': 'Buscar', 'f.near': '📍 Cerca de mí' } });
+  N.renderChrome('late');
+  N.renderWeather(document.getElementById('weather'));
+  const $ = id => document.getElementById(id);
+  const statusEl = $('status'), listEl = $('results');
+  const map = N.makeMap($('map'));
+  const layer = map ? L.layerGroup().addTo(map) : null;
+  let shops = [], origin = null, label = '';
+  const RADIUS = 1200;
+
+  async function overpass(lat, lng) {
+    const q = `[out:json][timeout:25];nwr["shop"~"^(convenience|deli)$"](around:${RADIUS},${lat.toFixed(5)},${lng.toFixed(5)});out center tags;`;
+    let lastErr;
+    for (const url of C.OVERPASS_URLS) {
+      try {
+        const d = await N.fetchJSON(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, 30000);
+        if (d && Array.isArray(d.elements)) return d.elements;
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error('overpass failed');
+  }
+
+  function render() {
+    const showAll = $('showClosed').checked;
+    const now = N.nyNow();
+    const rows = shops.map(s => ({ s, st: OH.status(s.hours, now.dow, now.minutes), d: N.distM(origin, s.ll) }));
+    const open = rows.filter(r => r.st && r.st.open).sort((a, b) => a.d - b.d);
+    const closed = rows.filter(r => r.st && !r.st.open), unknown = rows.filter(r => !r.st);
+    const nowStr = OH.fmtMin(now.minutes);
+    statusEl.innerHTML = `<p class="notice">Near ${esc(label)}, ${esc(nowStr)} NYC time: <b>${open.length} open now</b> · ${closed.length} closed · ${unknown.length} without hours on OpenStreetMap.</p>`;
+    let list = open;
+    if (showAll) list = open.concat(closed.sort((a, b) => a.d - b.d), unknown.sort((a, b) => a.d - b.d));
+    listEl.innerHTML = ''; if (layer) layer.clearLayers();
+    if (!list.length) listEl.innerHTML = '<li class="notice">Nobody nearby lists hours that say they are open right now. Tick the box above to see shops without hours on file.</li>';
+    const pts = [origin];
+    list.forEach(r => {
+      const s = r.s, st = r.st;
+      let badge;
+      if (!st) badge = '<span class="badge grade-none">Hours unknown</span>';
+      else if (st.open) badge = st.allDay ? '<span class="badge open">Open 24 hours</span>' : `<span class="badge open">Open</span> <span class="small">until ${esc(OH.fmtMin(st.closesAt))}</span>`;
+      else badge = `<span class="badge closed">Closed</span>${st.opensAt != null ? ` <span class="small muted">opens ${esc(OH.fmtMin(st.opensAt))}</span>` : ''}`;
+      const li = document.createElement('li');
+      li.className = 'store';
+      li.innerHTML = `<div style="padding:12px 14px"><div class="name">${esc(s.name)}</div><div class="small muted">${esc(s.addr || s.kind)} · ${N.fmtDist(r.d)}</div>
+        <div>${badge}</div>${s.hours ? `<div class="small muted">Hours on OSM: ${esc(s.hours)}</div>` : ''}
+        <a class="small" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?from=${origin[0]},${origin[1]}&to=${s.ll[0]},${s.ll[1]}">Walking directions</a></div>`;
+      listEl.appendChild(li);
+      if (layer) { L.circleMarker(s.ll, { radius: 8, weight: 2, color: '#fff', fillColor: st && st.open ? '#1a8f4c' : '#888', fillOpacity: .95 }).bindPopup(`<b>${esc(s.name)}</b><br>${badge}`).addTo(layer); pts.push(s.ll); }
+    });
+    if (layer) { L.circleMarker(origin, { radius: 7, color: '#1d4ed8', fillColor: '#3b82f6', fillOpacity: 1 }).bindPopup('Search point').addTo(layer); map.fitBounds(pts, { padding: [24, 24], maxZoom: 16 }); }
+  }
+
+  async function run(ll, lbl) {
+    origin = ll; label = lbl;
+    statusEl.innerHTML = '<p class="notice">Checking OpenStreetMap for shops nearby…</p>'; listEl.innerHTML = '';
+    try {
+      const els = await overpass(ll[0], ll[1]);
+      shops = els.map(e => {
+        const t = e.tags || {}, lat = e.lat != null ? e.lat : e.center && e.center.lat, lon = e.lon != null ? e.lon : e.center && e.center.lon;
+        if (lat == null) return null;
+        const addr = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ');
+        return { name: t.name || (t.shop === 'deli' ? 'Deli (no name on map)' : 'Corner store (no name on map)'), hours: t.opening_hours || '', addr, kind: t.shop, ll: [lat, lon] };
+      }).filter(Boolean);
+      if (!shops.length) { N.msg(statusEl, 'OpenStreetMap lists no convenience stores or delis within ¾ mile of this spot.'); return; }
+      render();
+    } catch (e) {
+      N.msg(statusEl, 'The OpenStreetMap service is busy right now, so open-now hours could not load. Please try again in a minute.', 'error');
+    }
+  }
+
+  $('nearMe').addEventListener('click', async () => {
+    statusEl.innerHTML = '<p class="notice">Finding your location…</p>';
+    try { run(await N.geolocate(), 'you'); } catch (e) { N.msg(statusEl, e.message, 'error'); }
+  });
+  $('searchForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const a = N.parseQuery($('q').value);
+    if (!a) return;
+    if (!a.zip) { N.msg(statusEl, 'Enter a 5-digit NYC ZIP or a neighborhood name (like Astoria or East Village), or use “Near me”.'); return; }
+    statusEl.innerHTML = '<p class="notice">Locating that ZIP…</p>';
+    try {
+      const c = await N.zipCenter(a.zip);
+      if (!c) { N.msg(statusEl, 'That ZIP was not found among NYC food stores. Try another.'); return; }
+      history.replaceState(null, '', '?q=' + encodeURIComponent($('q').value));
+      run(c, a.label);
+    } catch (err) { N.msg(statusEl, N.t('err.data'), 'error'); }
+  });
+  $('showClosed').addEventListener('change', () => { if (shops.length) render(); });
+  const q0 = new URLSearchParams(location.search).get('q');
+  if (q0) { $('q').value = q0; $('searchForm').requestSubmit(); }
+})();
