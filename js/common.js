@@ -49,7 +49,7 @@
   /* ---------------- layout ---------------- */
   function renderChrome(active) {
     const nav = [['index.html', 'nav.home', 'home'], ['finder.html', 'nav.finder', 'finder'], ['grades.html', 'nav.grades', 'grades'],
-      ['today.html', 'nav.today', 'today'], ['late.html', 'nav.late', 'late'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock']];
+      ['late.html', 'nav.late', 'late'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock']];
     const header = document.createElement('header');
     header.className = 'site-header';
     header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">🥪</span> NYC Bodega</a>' +

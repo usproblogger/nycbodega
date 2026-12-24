@@ -9,6 +9,7 @@
 <meta property="og:description" content="Bodega finder, inspection grades, Bodega of the Day, and open-late snack runs across the five boroughs.">
 <meta name="theme-color" content="#c8372d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥪</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,15 +19,35 @@
     <p class="muted" data-i18n="home.tag">Every corner deli in the five boroughs: find one, check its inspection grade, and see who's still open.</p>
     <div class="weather-line" id="weather" aria-live="polite">Loading tonight's weather…</div>
   </section>
+  <section class="card featured" id="today" aria-labelledby="dTitle">
+    <p class="muted small" id="dateLine"></p>
+    <h2 id="dTitle" data-i18n="d.title">⭐ Bodega of the Day</h2>
+    <div id="status" aria-live="polite"><p class="notice">Picking today's bodega…</p></div>
+    <div id="featured" hidden>
+    <h3 id="fName"></h3>
+    <p id="fAddr" class="muted"></p>
+    <div id="fGrade"></div>
+    <div id="fDef"></div>
+    <div class="cheese-meter" id="fCheese" hidden></div>
+    <p><a id="fDirs" target="_blank" rel="noopener">Directions (OpenStreetMap)</a></p>
+    <div id="map" class="map" role="region" aria-label="Map of the Bodega of the Day"></div>
+    <h3>🐈 Cat sighting?</h3>
+    <p class="small muted">Been here? Did you see a bodega cat?</p>
+    <div class="vote"><button type="button" id="voteYes">🐈 Yes, saw a cat</button><button type="button" class="secondary" id="voteNo">No cat today</button></div>
+    <p id="voteMsg" class="small" aria-live="polite"></p>
+    <p class="small muted">Votes are saved on this device only. Nothing is sent anywhere.</p>
+    </div>
+    <p class="source">How it's picked: every day (New York time) one NYC store with deli, grocery, mini market, bodega or candy in its name and a latest NY State inspection grade of A. Same day, same pick for everyone.</p>
+  </section>
   <section class="grid three" aria-label="Features">
     <a class="card" href="finder.html"><div class="emoji" aria-hidden="true">🗺️</div><h3 data-i18n="home.c1">Bodega Finder</h3><p class="muted small" data-i18n="home.c1d">Search by ZIP, neighborhood or name, or find the closest ones near you. Map plus list, with grades on every pin.</p></a>
     <a class="card" href="grades.html"><div class="emoji" aria-hidden="true">🅰️</div><h3 data-i18n="home.c2">Inspection Grades</h3><p class="muted small" data-i18n="home.c2d">Latest NY State food safety grade and date for each store, with what the inspector wrote down.</p></a>
-    <a class="card" href="today.html"><div class="emoji" aria-hidden="true">⭐</div><h3 data-i18n="home.c3">Bodega of the Day</h3><p class="muted small" data-i18n="home.c3d">One A-grade NYC bodega, picked fresh every day. Spotted a cat? Vote.</p></a>
     <a class="card" href="late.html"><div class="emoji" aria-hidden="true">🌙</div><h3 data-i18n="home.c4">Open Late Now</h3><p class="muted small" data-i18n="home.c4d">Who's open right now near you, plus the weather for the snack run.</p></a>
     <a class="card" href="owners.html"><div class="emoji" aria-hidden="true">🏪</div><h3 data-i18n="home.c5">For bodega owners</h3><p class="muted small" data-i18n="home.c5d">See a sample website for a single bodega: menu, deals, hours, grade badge, loyalty card and more.</p></a>
     <div class="card"><div class="emoji" aria-hidden="true">📊</div><h3 data-i18n="home.c6">The data</h3><p class="muted small" data-i18n="home.c6d">Store listings and grades come live from New York State's open data. Nothing here is made up: if a store has no inspection on file, we say so.</p></div>
   </section>
 </main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
 <script>
@@ -43,5 +64,7 @@ NYCB.addStrings({
 NYCB.renderChrome('home');
 NYCB.renderWeather(document.getElementById('weather'));
 </script>
+<script src="js/cheese.js"></script>
+<script src="js/today.js"></script>
 </body>
 </html>

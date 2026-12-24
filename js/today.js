@@ -3,7 +3,6 @@
   'use strict';
   const N = NYCB, esc = N.esc, C = SITE_CONFIG;
   N.addStrings({ es: { 'd.title': '⭐ Bodega del Día' } });
-  N.renderChrome('today');
   const $ = id => document.getElementById(id);
   const today = N.nyNow().dateStr;
   $('dateLine').textContent = new Date(today + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
