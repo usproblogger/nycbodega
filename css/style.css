@@ -148,3 +148,9 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .hero, .weather-line, #today { text-align: center; }
 #today .vote, #today .pill-row { justify-content: center; }
 #today .map { text-align: left; }
+
+.cheese-vote { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#today .cheese-vote { justify-content: center; }
+.cheese-btn { background: #fff; border: 1px solid #f2dc8f; border-radius: 999px; padding: 3px 8px; cursor: pointer; font-size: .9rem; color: inherit; }
+.cheese-btn:hover, .cheese-btn.picked { background: var(--mustard); border-color: var(--amber); }
+.cheese-btn:disabled { opacity: .6; cursor: wait; }

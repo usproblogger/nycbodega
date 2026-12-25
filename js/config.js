@@ -21,6 +21,8 @@ const SITE_CONFIG = {
     'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
     'https://overpass.kumi.systems/api/interpreter'
   ],
+  // Free Cheese Meter votes (Google Apps Script web app on the NYC Bodega Cheese Votes sheet)
+  CHEESE_API_URL: 'https://script.google.com/macros/s/AKfycbz3P3-eLkoimVzadqTv_tSo4ufa0dM4Dje60sdcMyTgpgC1qaa5p0wZlz82kOWTV0Z8Ng/exec',
   PLACES_URL: 'https://places.googleapis.com/v1/places:searchText',
   // County spellings differ between the two datasets
   STORE_COUNTIES: ['KINGS', 'NEW YORK', 'QUEENS', 'BRONX', 'RICHMOND'],

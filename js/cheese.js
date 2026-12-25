@@ -47,7 +47,7 @@
   /* Render into el. store = {name, address, coords}. Fetches once per element. */
   async function render(el, store) {
     if (!el) return;
-    if (!enabled()) { el.hidden = true; el.innerHTML = ''; return; }
+    if (!enabled()) { return renderVotes(el, store); }
     if (el.dataset.loaded) return;
     el.dataset.loaded = '1';
     el.hidden = false;
@@ -83,6 +83,60 @@
       <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">📍 Google Maps page</a>
       <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${enc(address)}">🧭 Directions</a>
       <a class="pill" target="_blank" rel="noopener" href="${sv}">👀 Street View</a></div>`;
+  }
+
+
+  /* Free Cheese Meter: visitors vote 1-4 cheese on prices; shared average via
+     SITE_CONFIG.CHEESE_API_URL (Google Apps Script + Sheet). One vote per device per store. */
+  function vkey(store) { return String((store.name || '') + ' ' + (store.address || '')).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120); }
+  function clientId() {
+    try { let c = localStorage.getItem('nycb.client'); if (!c) { c = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('nycb.client', c); } return c; }
+    catch (e) { return 'anon' + Math.random().toString(36).slice(2, 10); }
+  }
+  function jsonp(url) {
+    return new Promise((ok, bad) => {
+      const cb = 'nycbCheese' + Math.random().toString(36).slice(2);
+      const sc = document.createElement('script');
+      const t = setTimeout(() => { cleanup(); bad(new Error('timeout')); }, 12000);
+      function cleanup() { clearTimeout(t); try { delete window[cb]; } catch (e) { window[cb] = undefined; } sc.remove(); }
+      window[cb] = d => { cleanup(); ok(d); };
+      sc.onerror = () => { cleanup(); bad(new Error('load')); };
+      sc.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'callback=' + cb;
+      document.head.appendChild(sc);
+    });
+  }
+  function voteHtml(el, id, info, mine) {
+    const avg = info && info.n ? info.avg : 0;
+    const lvl = Math.round(avg);
+    let h = '<span class="cheese-title">Cheese Meter</span> ';
+    h += avg ? cheeses(Math.min(4, Math.max(1, lvl))) + ` <span class="small">${LABELS[Math.min(4, Math.max(1, lvl))]} · ${avg.toFixed(1)} from ${info.n} vote${info.n === 1 ? '' : 's'}</span>`
+             : '<span class="small muted">No price votes yet. Be the first.</span>';
+    h += '<div class="cheese-vote small">How pricey is it? ';
+    for (let i = 1; i <= 4; i++) h += `<button type="button" class="cheese-btn${mine === i ? ' picked' : ''}" data-v="${i}" title="${LABELS[i]}" aria-label="${i} cheese: ${LABELS[i]}">${'🧀'.repeat(i)}</button>`;
+    h += '</div><div class="small muted">1 cheese = cheap, 4 = pricey. Votes from visitors like you.</div>';
+    el.innerHTML = h;
+    el.querySelectorAll('.cheese-btn').forEach(b => b.addEventListener('click', async () => {
+      const v = Number(b.dataset.v);
+      el.querySelectorAll('.cheese-btn').forEach(x => x.disabled = true);
+      try {
+        const d = await jsonp(SITE_CONFIG.CHEESE_API_URL + '?store=' + encodeURIComponent(id) + '&level=' + v + '&client=' + encodeURIComponent(clientId()));
+        try { localStorage.setItem('nycb.vote:' + id, String(v)); } catch (e) { /* ignore */ }
+        voteHtml(el, id, d && d.data ? d.data[id] : null, v);
+      } catch (e) { el.querySelectorAll('.cheese-btn').forEach(x => x.disabled = false); }
+    }));
+  }
+  async function renderVotes(el, store) {
+    if (!SITE_CONFIG.CHEESE_API_URL) { el.hidden = true; el.innerHTML = ''; return; }
+    if (el.dataset.loaded) return;
+    el.dataset.loaded = '1';
+    el.hidden = false;
+    const id = vkey(store);
+    let mine = 0; try { mine = Number(localStorage.getItem('nycb.vote:' + id)) || 0; } catch (e) { /* ignore */ }
+    el.innerHTML = '<span class="small muted">Cheese Meter: loading votes…</span>';
+    try {
+      const d = await jsonp(SITE_CONFIG.CHEESE_API_URL + '?ids=' + encodeURIComponent(id));
+      voteHtml(el, id, d && d.data ? d.data[id] : null, mine);
+    } catch (e) { voteHtml(el, id, null, mine); }
   }
 
   window.CheeseMeter = { enabled, render, placeLinks };
