@@ -8,7 +8,8 @@
  *   - API restriction: Places API (New) + Street View Static API only
  *   - A daily quota cap
  */
-const GOOGLE_PLACES_KEY = '';
+const GOOGLE_PLACES_KEY = 'AIzaSyCT4L4YGAZB5OnppZ1gE4M1r5c0lwYTVmU'; // referrer-locked, Places API (New) only, 30 Text Search/day cap
+const GOOGLE_STREETVIEW_PHOTO = false; // turn on only after enabling Street View Static API on the key
 
 const SITE_CONFIG = {
   // NY Open Data (Socrata) endpoints, no key needed

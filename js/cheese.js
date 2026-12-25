@@ -20,6 +20,9 @@
   }
   function cacheSet(k, data) { try { sessionStorage.setItem(k, JSON.stringify({ at: Date.now(), data })); } catch (e) { /* full or blocked */ } }
 
+  const GENERIC = new Set(['deli','delicatessen','grocery','groceries','and','the','corp','inc','llc','mini','market','food','foods','store','convenience','candy','bodega','of','ny','nyc','new','york','1']);
+  function toks(x) { return String(x || '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(t => t && !GENERIC.has(t)); }
+  function sameName(a, b) { const A = toks(a), B = new Set(toks(b)); if (!A.length || !B.size) return false; return A.some(t => B.has(t)); }
   async function lookup(name, address, coords) {
     const q = (name + ' ' + address).trim();
     const k = 'nycb.cheese:' + q.toLowerCase();
@@ -30,10 +33,11 @@
     const data = await NYCB.fetchJSON(SITE_CONFIG.PLACES_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': GOOGLE_PLACES_KEY.trim(),
-        'X-Goog-FieldMask': 'places.id,places.priceLevel,places.rating,places.userRatingCount,places.googleMapsUri' },
+        'X-Goog-FieldMask': 'places.id,places.displayName,places.priceLevel,places.rating,places.userRatingCount,places.googleMapsUri' },
       body: JSON.stringify(body)
     }, 10000);
-    const p = (data && data.places && data.places[0]) || null;
+    let p = (data && data.places && data.places[0]) || null;
+    if (p && !sameName(name, p.displayName && p.displayName.text)) p = null;
     cacheSet(k, p);
     return p;
   }
@@ -54,16 +58,16 @@
     el.innerHTML = '<span class="small muted">Cheese Meter: checking Google…</span>';
     try {
       const p = await lookup(store.name, store.address, store.coords);
-      if (!p) { el.innerHTML = '<span class="cheese-title">Cheese Meter</span> <span class="small muted">Not found on Google.</span>'; return; }
-      const lvl = LEVELS[p.priceLevel];
+      const lvl = p ? LEVELS[p.priceLevel] : 0;
+      if (!lvl) { delete el.dataset.loaded; return renderVotes(el, store, p); }
       let h = '<span class="cheese-title">Cheese Meter</span> ';
-      h += lvl ? cheeses(lvl) + ` <span class="small">${LABELS[lvl]}</span>` : '<span class="small muted">No price info</span>';
+      h += cheeses(lvl) + ` <span class="small">${LABELS[lvl]}</span>`;
       if (typeof p.rating === 'number') h += ` <span class="g-rating">★ ${p.rating.toFixed(1)}</span>${p.userRatingCount ? ` <span class="small muted">(${p.userRatingCount.toLocaleString()})</span>` : ''}`;
       h += `<div class="small muted">Prices &amp; ratings from Google${p.googleMapsUri ? ` · <a href="${esc(p.googleMapsUri)}" target="_blank" rel="noopener">View on Google Maps</a>` : ''}</div>`;
       el.innerHTML = h;
     } catch (e) {
-      el.innerHTML = '<span class="small muted">Cheese Meter is unavailable right now.</span>';
       delete el.dataset.loaded;
+      return renderVotes(el, store);
     }
   }
 
@@ -75,7 +79,7 @@
     const q = enc(name + ', ' + address);
     const sv = coords ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${coords[0]},${coords[1]}` : `https://www.google.com/maps/search/?api=1&query=${q}`;
     let img = '';
-    if (enabled() && coords) {
+    if (enabled() && typeof GOOGLE_STREETVIEW_PHOTO !== 'undefined' && GOOGLE_STREETVIEW_PHOTO && coords) {
       const src = `https://maps.googleapis.com/maps/api/streetview?size=600x300&location=${coords[0]},${coords[1]}&fov=80&source=outdoor&key=${enc(GOOGLE_PLACES_KEY)}`;
       img = `<a href="${sv}" target="_blank" rel="noopener"><img class="sv-photo" src="${src}" alt="Street View of ${name.replace(/"/g, '')}" loading="lazy" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:6px 0" onerror="this.parentNode.remove()"></a>`;
     }
@@ -125,7 +129,7 @@
       } catch (e) { el.querySelectorAll('.cheese-btn').forEach(x => x.disabled = false); }
     }));
   }
-  async function renderVotes(el, store) {
+  async function renderVotes(el, store, gp) {
     if (!SITE_CONFIG.CHEESE_API_URL) { el.hidden = true; el.innerHTML = ''; return; }
     if (el.dataset.loaded) return;
     el.dataset.loaded = '1';
@@ -137,6 +141,7 @@
       const d = await jsonp(SITE_CONFIG.CHEESE_API_URL + '?ids=' + encodeURIComponent(id));
       voteHtml(el, id, d && d.data ? d.data[id] : null, mine);
     } catch (e) { voteHtml(el, id, null, mine); }
+    if (gp && typeof gp.rating === 'number') el.insertAdjacentHTML('beforeend', `<div class="small muted">Google rating <span class="g-rating">★ ${gp.rating.toFixed(1)}</span>${gp.userRatingCount ? ` (${gp.userRatingCount.toLocaleString()})` : ''}${gp.googleMapsUri ? ` · <a href="${esc(gp.googleMapsUri)}" target="_blank" rel="noopener">View on Google Maps</a>` : ''}</div>`);
   }
 
   window.CheeseMeter = { enabled, render, placeLinks };
