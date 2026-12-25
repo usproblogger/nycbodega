@@ -23,24 +23,42 @@
   const GENERIC = new Set(['deli','delicatessen','grocery','groceries','and','the','corp','inc','llc','mini','market','food','foods','store','convenience','candy','bodega','of','ny','nyc','new','york','1']);
   function toks(x) { return String(x || '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(t => t && !GENERIC.has(t)); }
   function sameName(a, b) { const A = toks(a), B = new Set(toks(b)); if (!A.length || !B.size) return false; return A.some(t => B.has(t)); }
-  async function lookup(name, address, coords) {
-    const q = (name + ' ' + address).trim();
-    const k = 'nycb.cheese:' + q.toLowerCase();
-    const hit = cacheGet(k);
-    if (hit !== undefined) return hit;
-    const body = { textQuery: q, pageSize: 1 };
+  /* Two-step Google lookup that uses the free tiers:
+     1) Text Search asking for the place ID only (free, unlimited). Place IDs may be kept, so it's saved per store.
+     2) Place Details for rating + price (its own 1,000 free a month). Rating/price are never stored, only cached 30 min. */
+  async function placeId(name, address, coords) {
+    const pk = 'nycb.pid:' + (name + ' ' + address).toLowerCase();
+    try { const v = localStorage.getItem(pk); if (v !== null) return v || null; } catch (e) { /* ignore */ }
+    const body = { textQuery: (name + ' ' + address).trim(), pageSize: 1 };
     if (coords) body.locationBias = { circle: { center: { latitude: coords[0], longitude: coords[1] }, radius: 300 } };
     const data = await NYCB.fetchJSON(SITE_CONFIG.PLACES_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': GOOGLE_PLACES_KEY.trim(),
-        'X-Goog-FieldMask': 'places.id,places.displayName,places.priceLevel,places.rating,places.userRatingCount,places.googleMapsUri' },
+      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': GOOGLE_PLACES_KEY.trim(), 'X-Goog-FieldMask': 'places.id' },
       body: JSON.stringify(body)
     }, 10000);
-    let p = (data && data.places && data.places[0]) || null;
-    if (p && !sameName(name, p.displayName && p.displayName.text)) p = null;
+    const id = (data && data.places && data.places[0] && data.places[0].id) || '';
+    try { localStorage.setItem(pk, id); } catch (e) { /* ignore */ }
+    return id || null;
+  }
+  async function lookup(name, address, coords) {
+    const k = 'nycb.cheese:' + (name + ' ' + address).toLowerCase();
+    const hit = cacheGet(k);
+    if (hit !== undefined) return hit;
+    const id = await placeId(name, address, coords);
+    let p = null;
+    if (id) {
+      p = await NYCB.fetchJSON('https://places.googleapis.com/v1/places/' + encodeURIComponent(id), {
+        headers: { 'X-Goog-Api-Key': GOOGLE_PLACES_KEY.trim(), 'X-Goog-FieldMask': 'id,displayName,priceLevel,rating,userRatingCount,googleMapsUri' }
+      }, 10000);
+      if (p && !sameName(name, p.displayName && p.displayName.text)) {
+        p = null;
+        try { localStorage.setItem('nycb.pid:' + (name + ' ' + address).toLowerCase(), ''); } catch (e) { /* ignore */ }
+      }
+    }
     cacheSet(k, p);
     return p;
   }
+
 
   function cheeses(n) {
     let h = '<span class="cheese-icons" role="img" aria-label="' + n + ' of 4 cheese: ' + LABELS[n] + '">';
