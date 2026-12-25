@@ -182,3 +182,4 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .header-row .logo { grid-column: 2; text-align: center; }
 .header-row .lang-btn { grid-column: 3; justify-self: end; }
 @media (max-width: 420px) { .header-row .logo { font-size: 1.1rem; } .header-row .lang-btn { padding: 5px 9px; font-size: .78rem; } }
+.nav a:first-child { margin-left: auto; } .nav a:last-child { margin-right: auto; }
