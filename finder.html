@@ -15,7 +15,7 @@
   <h1 data-i18n="f.title">Bodega Finder</h1>
   <form class="searchbar" id="searchForm" role="search">
     <label for="q" class="sr-only">ZIP, neighborhood or store name</label>
-    <input type="search" id="q" name="q" placeholder="ZIP, neighborhood or store name" data-i18n-ph="f.ph" autocomplete="off">
+    <input type="search" id="q" name="q" placeholder="ZIP, neighborhood, address or store name" data-i18n-ph="f.ph" autocomplete="off">
     <button type="submit" data-i18n="f.search">Search</button>
     <button type="button" class="secondary" id="nearMe" data-i18n="f.near">📍 Near me</button>
     <button type="button" id="bestNear" data-i18n="f.best">🏆 Best near me</button>
@@ -37,6 +37,7 @@
       <div id="status" aria-live="polite"><p class="notice" data-i18n="f.start">Search a ZIP, neighborhood or name, or tap “Near me”.</p></div>
       <ul class="list" id="results"></ul>
       <p class="source">“Bodega-style” = licensed food stores of 3,000 sq ft or less, or with deli/grocery/mini market/candy-type names. Untick the box to see every licensed food store. Stores: NY State Dept. of Agriculture &amp; Markets, Retail Food Stores. <span id="gradeSrc"></span></p>
+      <p class="source">🏆 Best near me uses your location, or whatever you type in the box (a ZIP, neighborhood or address), so you can plan a trip to NYC from anywhere.</p>
     </div>
   </div>
 </main>
@@ -44,6 +45,6 @@
 <script src="js/config.js?v=10"></script>
 <script src="js/common.js?v=2"></script>
 <script src="js/cheese.js?v=11"></script>
-<script src="js/finder.js?v=11"></script>
+<script src="js/finder.js?v=12"></script>
 </body>
 </html>

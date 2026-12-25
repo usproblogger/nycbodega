@@ -105,13 +105,35 @@
       run({ circle: [pos[0], pos[1], 800] }, 'within ½ mile of you', pos);
     } catch (e) { N.msg(statusEl, e.message, 'error'); }
   });
+  /* Center point for a typed place: ZIP / known neighborhood via store data, else OpenStreetMap geocoding inside NYC. */
+  async function placeCenter(text) {
+    const a = N.parseQuery(text);
+    if (a && a.zip) { const c = await N.zipCenter(a.zip).catch(() => null); if (c) return c; }
+    try {
+      const u = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-74.27,40.92,-73.68,40.49&bounded=1&q=' + encodeURIComponent(text);
+      const r = await N.fetchJSON(u, {}, 10000);
+      if (r && r[0]) return [parseFloat(r[0].lat), parseFloat(r[0].lon)];
+    } catch (e) { /* ignore */ }
+    return null;
+  }
   /* Best near me: rank the closest bodegas by the Bodega Score recipe. */
   $('bestNear').addEventListener('click', async () => {
     statusEl.innerHTML = '<p class="notice">Finding your location…</p>';
     try {
       const at = (new URLSearchParams(location.search).get('at') || '').split(',').map(Number);
-      const pos = at.length === 2 && at.every(isFinite) ? at : await N.geolocate();
-      if (N.distM(pos, [40.73, -73.93]) > 40000) { N.msg(statusEl, 'Best near me works inside New York City. Try it from the five boroughs, or search a ZIP.'); return; }
+      const typed = $('q').value.trim();
+      let pos = null, where = 'you';
+      if (at.length === 2 && at.every(isFinite)) pos = at;
+      else if (typed) {
+        statusEl.innerHTML = `<p class="notice">Finding “${esc(typed)}” in NYC…</p>`;
+        pos = await placeCenter(typed);
+        if (!pos) { N.msg(statusEl, `Couldn't find “${typed}” in NYC. Try a ZIP, a neighborhood, or a street address like “350 5th Ave”.`, 'error'); return; }
+        where = typed;
+      } else {
+        try { pos = await N.geolocate(); }
+        catch (e) { N.msg(statusEl, 'Planning a trip? Type a ZIP, neighborhood or address in the box (like “Times Square” or “11211”), then tap 🏆 Best near me.'); $('q').focus(); return; }
+        if (N.distM(pos, [40.73, -73.93]) > 40000) { N.msg(statusEl, 'You’re not in NYC right now. Planning a trip? Type a ZIP, neighborhood or address in the box (like “Times Square” or “11211”), then tap 🏆 Best near me.'); $('q').focus(); return; }
+      }
       statusEl.innerHTML = '<p class="notice">Scoring the bodegas around you: grades, reviews and prices…</p>';
       listEl.innerHTML = ''; countEl.textContent = '';
       const [res, places] = await Promise.all([N.storesWithGrades({ circle: [pos[0], pos[1], 800] }), CheeseMeter.nearby(pos, 800).catch(() => [])]);
@@ -123,7 +145,7 @@
         await CheeseMeter.votesFor(m);
         st._score = CheeseMeter.score(m).total;
       }));
-      current = { stores: near, origin: pos, label: 'best within ½ mile of you, ranked by Cheese-o-Meter', ranked: true };
+      current = { stores: near, origin: pos, label: `best within ½ mile of ${where === 'you' ? 'you' : '“' + where + '”'}, ranked by Cheese-o-Meter`, ranked: true };
       $('bodegaOnly').checked = true; $('gradeFilter').value = '';
       statusEl.innerHTML = near.length ? '<p class="notice small">🧀 Ranked by Cheese-o-Meter: inspection grade 40% · Google reviews 35% · price 25%. Missing info counts as 1 of 5.</p>' : '';
       if (!near.length) N.msg(statusEl, 'No bodegas found within half a mile of you.');
