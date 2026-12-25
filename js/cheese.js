@@ -150,7 +150,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': GOOGLE_PLACES_KEY.trim(),
         'X-Goog-FieldMask': 'places.id,places.displayName,places.location,places.priceLevel,places.rating,places.userRatingCount,places.googleMapsUri' },
-      body: JSON.stringify({ includedTypes: ['convenience_store', 'grocery_store', 'deli', 'food_store', 'market'], maxResultCount: 20, rankPreference: 'DISTANCE',
+      body: JSON.stringify({ includedPrimaryTypes: ['convenience_store', 'grocery_store', 'deli', 'liquor_store'], maxResultCount: 20, rankPreference: 'DISTANCE',
         locationRestriction: { circle: { center: { latitude: center[0], longitude: center[1] }, radius } } })
     }, 10000);
     const out = (data && data.places) || [];
