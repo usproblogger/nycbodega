@@ -154,3 +154,6 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .cheese-btn { background: #fff; border: 1px solid #f2dc8f; border-radius: 999px; padding: 3px 8px; cursor: pointer; font-size: .9rem; color: inherit; }
 .cheese-btn:hover, .cheese-btn.picked { background: var(--mustard); border-color: var(--amber); }
 .cheese-btn:disabled { opacity: .6; cursor: wait; }
+
+/* Home feature boxes: all five on one row on desktop (2026-12-24) */
+@media (min-width: 900px) { .grid.three.home-row { grid-template-columns: repeat(5, 1fr); } .grid.three.home-row .card p { font-size: .8rem; } }
