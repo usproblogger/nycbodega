@@ -123,9 +123,9 @@
         await CheeseMeter.votesFor(m);
         st._score = CheeseMeter.score(m).total;
       }));
-      current = { stores: near, origin: pos, label: 'best within ½ mile of you, ranked by Bodega Score', ranked: true };
+      current = { stores: near, origin: pos, label: 'best within ½ mile of you, ranked by Cheese-o-Meter', ranked: true };
       $('bodegaOnly').checked = true; $('gradeFilter').value = '';
-      statusEl.innerHTML = near.length ? '<p class="notice small">🏆 Bodega Score recipe: inspection grade 40% · Google reviews 35% · Cheese Meter price 25%. Missing data counts as 1 of 5.</p>' : '';
+      statusEl.innerHTML = near.length ? '<p class="notice small">🧀 Ranked by Cheese-o-Meter: inspection grade 40% · Google reviews 35% · price 25%. Missing info counts as 1 of 5.</p>' : '';
       if (!near.length) N.msg(statusEl, 'No bodegas found within half a mile of you.');
       render();
     } catch (e) { N.msg(statusEl, e.message || N.t('err.data'), 'error'); }

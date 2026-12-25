@@ -73,14 +73,18 @@
   }
   function scoreChip(sc) {
     const cls = sc.total >= 4 ? 'hi' : sc.total >= 2.5 ? 'mid' : 'lo';
-    return `<span class="score-chip ${cls}" title="Bodega Score: grade ${sc.parts.grade.toFixed(1)}, quality ${sc.parts.quality.toFixed(1)}, price ${sc.parts.price.toFixed(1)}">🏆 ${sc.total.toFixed(1)}<small>/5</small></span>`;
+    return `<span class="score-chip ${cls}" title="Cheese-o-Meter: grade ${sc.parts.grade.toFixed(1)}, reviews ${sc.parts.quality.toFixed(1)}, price ${sc.parts.price.toFixed(1)}">🧀 ${sc.total.toFixed(1)}<small>/5</small></span>`;
   }
-  function qualityLine(g) {
-    const q = qualityPts(g);
-    if (!g || typeof g.rating !== 'number' || !g.userRatingCount) return `<div class="meter-row"><span class="cheese-title">Quality-o-Meter</span> <span class="small muted">No reviews yet (counts as 1/5)</span></div>`;
-    return `<div class="meter-row"><span class="cheese-title">Quality-o-Meter</span> <b>${q.toFixed(1)}/5</b> <span class="small muted">from ★ ${g.rating.toFixed(1)} on ${g.userRatingCount.toLocaleString()} Google review${g.userRatingCount === 1 ? '' : 's'}${g.userRatingCount < 100 ? ', fewer reviews = less weight' : ''}${g.googleMapsUri ? ` · <a href="${esc(g.googleMapsUri)}" target="_blank" rel="noopener">Google Maps</a>` : ''}</span></div>`;
+  function cheese5(v) {
+    let h = `<span class="cheese-icons big" role="img" aria-label="${v.toFixed(1)} of 5 cheese">`;
+    for (let i = 1; i <= 5; i++) { const f = Math.max(0, Math.min(1, v - (i - 1))); h += `<span class="cheese5" aria-hidden="true"><span class="c-off">🧀</span><span class="c-on" style="width:${Math.round(f * 100)}%">🧀</span></span>`; }
+    return h + '</span>';
   }
-
+  function bar(v) { return `<span class="pbar"><span style="width:${Math.round((v - 1) / 4 * 100)}%"></span></span> <b>${v.toFixed(1)}</b>`; }
+  function qualityText(g) {
+    if (!g || typeof g.rating !== 'number' || !g.userRatingCount) return 'No Google reviews yet';
+    return `★ ${g.rating.toFixed(1)} on ${g.userRatingCount.toLocaleString()} Google review${g.userRatingCount === 1 ? '' : 's'}${g.googleMapsUri ? ` · <a href="${esc(g.googleMapsUri)}" target="_blank" rel="noopener">Google Maps</a>` : ''}`;
+  }
   async function googleFor(store) {
     if (store.g !== undefined) return store.g;
     if (!enabled()) return (store.g = null);
@@ -109,14 +113,17 @@
   function draw(el, store) {
     const id = vkey(store);
     let mine = 0; try { mine = Number(localStorage.getItem('nycb.vote:' + id)) || 0; } catch (e) { /* ignore */ }
-    const sc = score(store), cl = sc.cl;
-    let h = `<div class="meter-row score-row">${scoreChip(sc)} <span class="cheese-title">Bodega Score</span> <span class="small muted">Recipe: grade 40% · reviews 35% · price 25%</span></div>`;
-    h += '<div class="meter-row"><span class="cheese-title">Cheese Meter</span> ';
-    if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); h += cheeses(l) + ` <span class="small">${LABELS[l]}${cl.src === 'votes' ? ` · ${cl.lvl.toFixed(1)} from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google price level'}</span>`; }
-    else h += '<span class="small muted">No price info or votes yet (counts as 1/5). Be the first.</span>';
-    h += '</div>' + qualityLine(store.g);
+    const sc = score(store), cl = sc.cl, gr = store.grade && store.grade.latest && store.grade.latest.grade;
+    let h = `<div class="com-head"><span class="cheese-title">Cheese-o-Meter</span> ${cheese5(sc.total)} <span class="com-total">${sc.total.toFixed(1)}<small>/5</small></span></div>`;
+    h += '<table class="com-parts small"><tbody>';
+    h += `<tr><td>🅰️ Inspection grade <span class="muted">40%</span></td><td>${bar(sc.parts.grade)}</td><td class="muted">${gr ? 'Grade ' + esc(gr) : 'No inspection on file'}</td></tr>`;
+    h += `<tr><td>⭐ Reviews <span class="muted">35%</span></td><td>${bar(sc.parts.quality)}</td><td class="muted">${qualityText(store.g)}</td></tr>`;
+    let ptxt = 'No price info or votes yet';
+    if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); ptxt = `${'🧀'.repeat(l)} ${LABELS[l]}${cl.src === 'votes' ? ` · ${cl.lvl.toFixed(1)} from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google'}`; }
+    h += `<tr><td>💲 Price <span class="muted">25%</span></td><td>${bar(sc.parts.price)}</td><td class="muted">${ptxt}</td></tr>`;
+    h += '</tbody></table><div class="small muted">Cheaper, cleaner and better reviewed = more cheese. Missing info counts as 1.</div>';
     if (SITE_CONFIG.CHEESE_API_URL) {
-      h += '<div class="cheese-vote small">How pricey is it? ';
+      h += '<div class="cheese-vote small">Your price vote: ';
       for (let i = 1; i <= 4; i++) h += `<button type="button" class="cheese-btn${mine === i ? ' picked' : ''}" data-v="${i}" title="${LABELS[i]}" aria-label="${i} cheese: ${LABELS[i]}">${'🧀'.repeat(i)}</button>`;
       h += '</div><div class="small muted">1 cheese = cheap, 4 = pricey. Votes from visitors like you.</div>';
     }
