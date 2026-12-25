@@ -143,3 +143,8 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .checklist input { width: 18px; height: 18px; vertical-align: -3px; margin-right: 4px; }
 .sources li { margin-bottom: 6px; scroll-margin-top: 120px; }
 .sources li:target { background: #fff8e0; }
+
+/* 12-24: center home hero + Bodega of the Day (Alex) */
+.hero, .weather-line, #today { text-align: center; }
+#today .vote, #today .pill-row { justify-content: center; }
+#today .map { text-align: left; }
