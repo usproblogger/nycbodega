@@ -122,6 +122,7 @@
     try {
       const at = (new URLSearchParams(location.search).get('at') || '').split(',').map(Number);
       const typed = $('q').value.trim();
+      current = { stores: [], origin: null, label: '' }; listEl.innerHTML = ''; countEl.textContent = ''; if (layer) layer.clearLayers();
       let pos = null, where = 'you';
       if (at.length === 2 && at.every(isFinite)) pos = at;
       else if (typed) {
