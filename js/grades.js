@@ -29,7 +29,7 @@
     const det = el.querySelector('details');
     det.addEventListener('toggle', () => {
       if (!det.open) return;
-      CheeseMeter.render(det.querySelector('.cheese-meter'), { name, address: addr, coords: e.coords });
+      CheeseMeter.render(det.querySelector('.cheese-meter'), { name, address: addr, coords: e.coords, grade: e });
       const mEl = det.querySelector('.mini-map');
       if (e.coords && !mEl.dataset.done) {
         mEl.hidden = false; mEl.dataset.done = '1';

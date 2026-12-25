@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const N = NYCB, esc = N.esc;
-  N.addStrings({ es: { 'f.title': 'Buscador de bodegas', 'f.ph': 'Código postal, barrio o nombre', 'f.search': 'Buscar', 'f.near': '📍 Cerca de mí',
+  N.addStrings({ es: { 'f.title': 'Buscador de bodegas', 'f.ph': 'Código postal, barrio o nombre', 'f.search': 'Buscar', 'f.near': '📍 Cerca de mí', 'f.best': '🏆 Las mejores cerca',
     'f.try': 'Pruebe:', 'f.only': 'Solo tiendas tipo bodega', 'f.grade': 'Calificación:', 'f.area': '🔎 Buscar en esta zona del mapa',
     'f.results': 'Resultados', 'f.start': 'Busque un código postal, barrio o nombre, o toque “Cerca de mí”.' } });
   N.renderChrome('finder');
@@ -20,7 +20,10 @@
     const dist = current.origin && st._coords ? ` · ${N.fmtDist(N.distM(current.origin, st._coords))}` : '';
     const dirs = st._coords ? `https://www.openstreetmap.org/directions?to=${st._coords[0]},${st._coords[1]}` : `https://www.openstreetmap.org/search?query=${encodeURIComponent(addr)}`;
     const li = document.createElement('li');
-    li.innerHTML = `<details class="store" id="st-${i}"><summary><div class="name">${esc(name)}</div>
+    const meta = st._meter || (st._meter = { name, address: addr, coords: st._coords, grade: g });
+    const rank = current.ranked ? `<span class="rank">#${i + 1}</span> ` : '';
+    const chip = current.ranked ? ' ' + CheeseMeter.scoreChip(CheeseMeter.score(meta)) : '';
+    li.innerHTML = `<details class="store" id="st-${i}"><summary><div class="name">${rank}${esc(name)}${chip}</div>
       <div class="small muted">${esc(addr)}${dist}</div><div>${N.gradeBadge(g)}</div></summary>
       <div class="body">
         ${g ? `<div class="small"><b>Latest inspection (${esc(N.fmtDate(g.latest.date))}):</b></div>${N.deficiencyList(g)}` : `<p class="small muted">${esc(N.t('grade.none'))}.</p>`}
@@ -31,7 +34,7 @@
     const det = li.querySelector('details');
     det.addEventListener('toggle', () => {
       if (det.open) {
-        CheeseMeter.render(det.querySelector('.cheese-meter'), { name, address: addr, coords: st._coords });
+        CheeseMeter.render(det.querySelector('.cheese-meter'), meta);
         const m = markers.get(i); if (m && map) m.openPopup();
       }
     });
@@ -43,7 +46,8 @@
     let list = current.stores.filter(s => !only || N.isBodegaish(s));
     if (gf === 'none') list = list.filter(s => !s._grade);
     else if (gf) list = list.filter(s => s._grade && s._grade.latest.grade === gf);
-    if (current.origin) list.sort((a, b) => (a._coords ? N.distM(current.origin, a._coords) : 1e9) - (b._coords ? N.distM(current.origin, b._coords) : 1e9));
+    if (current.ranked) list.sort((a, b) => (b._score - a._score) || (N.distM(current.origin, a._coords) - N.distM(current.origin, b._coords)));
+    else if (current.origin) list.sort((a, b) => (a._coords ? N.distM(current.origin, a._coords) : 1e9) - (b._coords ? N.distM(current.origin, b._coords) : 1e9));
     listEl.innerHTML = '';
     markers.clear();
     if (layer) layer.clearLayers();
@@ -100,6 +104,31 @@
       history.replaceState(null, '', location.pathname);
       run({ circle: [pos[0], pos[1], 800] }, 'within ½ mile of you', pos);
     } catch (e) { N.msg(statusEl, e.message, 'error'); }
+  });
+  /* Best near me: rank the closest bodegas by the Bodega Score recipe. */
+  $('bestNear').addEventListener('click', async () => {
+    statusEl.innerHTML = '<p class="notice">Finding your location…</p>';
+    try {
+      const at = (new URLSearchParams(location.search).get('at') || '').split(',').map(Number);
+      const pos = at.length === 2 && at.every(isFinite) ? at : await N.geolocate();
+      if (N.distM(pos, [40.73, -73.93]) > 40000) { N.msg(statusEl, 'Best near me works inside New York City. Try it from the five boroughs, or search a ZIP.'); return; }
+      statusEl.innerHTML = '<p class="notice">Scoring the bodegas around you: grades, reviews and prices…</p>';
+      listEl.innerHTML = ''; countEl.textContent = '';
+      const [res, places] = await Promise.all([N.storesWithGrades({ circle: [pos[0], pos[1], 800] }), CheeseMeter.nearby(pos, 800).catch(() => [])]);
+      let near = res.stores.filter(s => s._coords && N.isBodegaish(s))
+        .sort((a, b) => N.distM(pos, a._coords) - N.distM(pos, b._coords)).slice(0, 12);
+      await Promise.all(near.map(async st => {
+        const m = st._meter = { name: N.storeName(st), address: N.storeAddress(st), coords: st._coords, grade: st._grade };
+        m.g = CheeseMeter.matchPlace(m, places);
+        await CheeseMeter.votesFor(m);
+        st._score = CheeseMeter.score(m).total;
+      }));
+      current = { stores: near, origin: pos, label: 'best within ½ mile of you, ranked by Bodega Score', ranked: true };
+      $('bodegaOnly').checked = true; $('gradeFilter').value = '';
+      statusEl.innerHTML = near.length ? '<p class="notice small">🏆 Bodega Score recipe: inspection grade 40% · Google reviews 35% · Cheese Meter price 25%. Missing data counts as 1 of 5.</p>' : '';
+      if (!near.length) N.msg(statusEl, 'No bodegas found within half a mile of you.');
+      render();
+    } catch (e) { N.msg(statusEl, e.message || N.t('err.data'), 'error'); }
   });
   $('areaBtn').addEventListener('click', () => {
     if (!map) return;

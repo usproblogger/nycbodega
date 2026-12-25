@@ -48,29 +48,120 @@
     return h + '</span>';
   }
 
-  /* Render into el. store = {name, address, coords}. Fetches once per element. */
+  /* ---------- Bodega Score recipe ----------
+     Inspection grade 40% + Quality-o-Meter (Google reviews) 35% + Cheese Meter price 25%.
+     Every part is 1-5; a part with no data (no grade, no reviews, no price) counts as 1. */
+  const RECIPE = { grade: 0.40, quality: 0.35, price: 0.25 };
+  function gradePts(est) { const g = est && est.latest && est.latest.grade; return g === 'A' ? 5 : g === 'B' ? 3 : 1; }
+  function qualityPts(g) {
+    if (!g || typeof g.rating !== 'number' || !g.userRatingCount) return 1;
+    const trust = Math.min(1, Math.log10(g.userRatingCount + 1) / 2); // 99+ reviews = full trust
+    return 1 + (g.rating - 1) * trust;
+  }
+  function cheeseLevel(g, votes) {
+    const gl = g && LEVELS[g.priceLevel];
+    if (gl) return { lvl: gl, src: 'google' };
+    if (votes && votes.n) return { lvl: votes.avg, src: 'votes', n: votes.n };
+    return null;
+  }
+  function pricePts(cl) { return cl ? 5 - (Math.min(4, Math.max(1, cl.lvl)) - 1) * 4 / 3 : 1; }
+  function score(store) {
+    const cl = cheeseLevel(store.g, store.votes);
+    const parts = { grade: gradePts(store.grade), quality: qualityPts(store.g), price: pricePts(cl) };
+    const total = parts.grade * RECIPE.grade + parts.quality * RECIPE.quality + parts.price * RECIPE.price;
+    return { total: Math.round(total * 10) / 10, parts, cl };
+  }
+  function scoreChip(sc) {
+    const cls = sc.total >= 4 ? 'hi' : sc.total >= 2.5 ? 'mid' : 'lo';
+    return `<span class="score-chip ${cls}" title="Bodega Score: grade ${sc.parts.grade.toFixed(1)}, quality ${sc.parts.quality.toFixed(1)}, price ${sc.parts.price.toFixed(1)}">🏆 ${sc.total.toFixed(1)}<small>/5</small></span>`;
+  }
+  function qualityLine(g) {
+    const q = qualityPts(g);
+    if (!g || typeof g.rating !== 'number' || !g.userRatingCount) return `<div class="meter-row"><span class="cheese-title">Quality-o-Meter</span> <span class="small muted">No reviews yet (counts as 1/5)</span></div>`;
+    return `<div class="meter-row"><span class="cheese-title">Quality-o-Meter</span> <b>${q.toFixed(1)}/5</b> <span class="small muted">from ★ ${g.rating.toFixed(1)} on ${g.userRatingCount.toLocaleString()} Google review${g.userRatingCount === 1 ? '' : 's'}${g.userRatingCount < 100 ? ', fewer reviews = less weight' : ''}${g.googleMapsUri ? ` · <a href="${esc(g.googleMapsUri)}" target="_blank" rel="noopener">Google Maps</a>` : ''}</span></div>`;
+  }
+
+  async function googleFor(store) {
+    if (store.g !== undefined) return store.g;
+    if (!enabled()) return (store.g = null);
+    try { store.g = await lookup(store.name, store.address, store.coords); } catch (e) { store.g = null; }
+    return store.g;
+  }
+  async function votesFor(store) {
+    if (store.votes !== undefined) return store.votes;
+    if (!SITE_CONFIG.CHEESE_API_URL) return (store.votes = null);
+    const id = vkey(store);
+    try { const d = await jsonp(SITE_CONFIG.CHEESE_API_URL + '?ids=' + encodeURIComponent(id)); store.votes = d && d.data ? d.data[id] || null : null; }
+    catch (e) { store.votes = null; }
+    return store.votes;
+  }
+
+  /* Render into el. store = {name, address, coords, grade, g?, votes?}. */
   async function render(el, store) {
     if (!el) return;
-    if (!enabled()) { return renderVotes(el, store); }
     if (el.dataset.loaded) return;
     el.dataset.loaded = '1';
     el.hidden = false;
-    el.innerHTML = '<span class="small muted">Cheese Meter: checking Google…</span>';
-    try {
-      const p = await lookup(store.name, store.address, store.coords);
-      const lvl = p ? LEVELS[p.priceLevel] : 0;
-      if (!lvl) { delete el.dataset.loaded; return renderVotes(el, store, p); }
-      let h = '<span class="cheese-title">Cheese Meter</span> ';
-      h += cheeses(lvl) + ` <span class="small">${LABELS[lvl]}</span>`;
-      if (typeof p.rating === 'number') h += ` <span class="g-rating">★ ${p.rating.toFixed(1)}</span>${p.userRatingCount ? ` <span class="small muted">(${p.userRatingCount.toLocaleString()})</span>` : ''}`;
-      h += `<div class="small muted">Prices &amp; ratings from Google${p.googleMapsUri ? ` · <a href="${esc(p.googleMapsUri)}" target="_blank" rel="noopener">View on Google Maps</a>` : ''}</div>`;
-      el.innerHTML = h;
-    } catch (e) {
-      delete el.dataset.loaded;
-      return renderVotes(el, store);
+    el.innerHTML = '<span class="small muted">Cheese Meter: loading…</span>';
+    await Promise.all([googleFor(store), votesFor(store)]);
+    draw(el, store);
+  }
+  function draw(el, store) {
+    const id = vkey(store);
+    let mine = 0; try { mine = Number(localStorage.getItem('nycb.vote:' + id)) || 0; } catch (e) { /* ignore */ }
+    const sc = score(store), cl = sc.cl;
+    let h = `<div class="meter-row score-row">${scoreChip(sc)} <span class="cheese-title">Bodega Score</span> <span class="small muted">Recipe: grade 40% · reviews 35% · price 25%</span></div>`;
+    h += '<div class="meter-row"><span class="cheese-title">Cheese Meter</span> ';
+    if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); h += cheeses(l) + ` <span class="small">${LABELS[l]}${cl.src === 'votes' ? ` · ${cl.lvl.toFixed(1)} from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google price level'}</span>`; }
+    else h += '<span class="small muted">No price info or votes yet (counts as 1/5). Be the first.</span>';
+    h += '</div>' + qualityLine(store.g);
+    if (SITE_CONFIG.CHEESE_API_URL) {
+      h += '<div class="cheese-vote small">How pricey is it? ';
+      for (let i = 1; i <= 4; i++) h += `<button type="button" class="cheese-btn${mine === i ? ' picked' : ''}" data-v="${i}" title="${LABELS[i]}" aria-label="${i} cheese: ${LABELS[i]}">${'🧀'.repeat(i)}</button>`;
+      h += '</div><div class="small muted">1 cheese = cheap, 4 = pricey. Votes from visitors like you.</div>';
     }
+    el.innerHTML = h;
+    el.querySelectorAll('.cheese-btn').forEach(b => b.addEventListener('click', async () => {
+      const v = Number(b.dataset.v);
+      el.querySelectorAll('.cheese-btn').forEach(x => x.disabled = true);
+      try {
+        const d = await jsonp(SITE_CONFIG.CHEESE_API_URL + '?store=' + encodeURIComponent(id) + '&level=' + v + '&client=' + encodeURIComponent(clientId()));
+        try { localStorage.setItem('nycb.vote:' + id, String(v)); } catch (e) { /* ignore */ }
+        store.votes = d && d.data ? d.data[id] || null : store.votes;
+        draw(el, store);
+        el.dispatchEvent(new CustomEvent('scorechange', { bubbles: true, detail: score(store) }));
+      } catch (e) { el.querySelectorAll('.cheese-btn').forEach(x => x.disabled = false); }
+    }));
   }
 
+  /* One Google Nearby Search around a point: bodega-type places with rating + price. */
+  async function nearby(center, radius) {
+    if (!enabled()) return [];
+    const k = 'nycb.near:' + center.map(x => x.toFixed(3)).join(',') + ':' + radius;
+    const hit = cacheGet(k); if (hit !== undefined) return hit;
+    const data = await NYCB.fetchJSON('https://places.googleapis.com/v1/places:searchNearby', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': GOOGLE_PLACES_KEY.trim(),
+        'X-Goog-FieldMask': 'places.id,places.displayName,places.location,places.priceLevel,places.rating,places.userRatingCount,places.googleMapsUri' },
+      body: JSON.stringify({ includedTypes: ['convenience_store', 'grocery_store', 'deli', 'food_store', 'market'], maxResultCount: 20, rankPreference: 'DISTANCE',
+        locationRestriction: { circle: { center: { latitude: center[0], longitude: center[1] }, radius } } })
+    }, 10000);
+    const out = (data && data.places) || [];
+    cacheSet(k, out);
+    return out;
+  }
+  /* Match a NY State store to one of the nearby Google places. */
+  function matchPlace(store, places) {
+    if (!store.coords) return null;
+    let best = null, bd = 1e9;
+    places.forEach(p => {
+      if (!p.location) return;
+      const d = NYCB.distM(store.coords, [p.location.latitude, p.location.longitude]);
+      const named = sameName(store.name, p.displayName && p.displayName.text);
+      if ((named && d < 90) || d < 12) { if (d < bd) { bd = d; best = p; } }
+    });
+    return best;
+  }
 
   /* Place links: Google Maps page, Directions, Street View (keyless links),
      plus a Street View photo when GOOGLE_PLACES_KEY is set (needs Street View Static API on that key). */
@@ -109,40 +200,5 @@
       document.head.appendChild(sc);
     });
   }
-  function voteHtml(el, id, info, mine) {
-    const avg = info && info.n ? info.avg : 0;
-    const lvl = Math.round(avg);
-    let h = '<span class="cheese-title">Cheese Meter</span> ';
-    h += avg ? cheeses(Math.min(4, Math.max(1, lvl))) + ` <span class="small">${LABELS[Math.min(4, Math.max(1, lvl))]} · ${avg.toFixed(1)} from ${info.n} vote${info.n === 1 ? '' : 's'}</span>`
-             : '<span class="small muted">No price votes yet. Be the first.</span>';
-    h += '<div class="cheese-vote small">How pricey is it? ';
-    for (let i = 1; i <= 4; i++) h += `<button type="button" class="cheese-btn${mine === i ? ' picked' : ''}" data-v="${i}" title="${LABELS[i]}" aria-label="${i} cheese: ${LABELS[i]}">${'🧀'.repeat(i)}</button>`;
-    h += '</div><div class="small muted">1 cheese = cheap, 4 = pricey. Votes from visitors like you.</div>';
-    el.innerHTML = h;
-    el.querySelectorAll('.cheese-btn').forEach(b => b.addEventListener('click', async () => {
-      const v = Number(b.dataset.v);
-      el.querySelectorAll('.cheese-btn').forEach(x => x.disabled = true);
-      try {
-        const d = await jsonp(SITE_CONFIG.CHEESE_API_URL + '?store=' + encodeURIComponent(id) + '&level=' + v + '&client=' + encodeURIComponent(clientId()));
-        try { localStorage.setItem('nycb.vote:' + id, String(v)); } catch (e) { /* ignore */ }
-        voteHtml(el, id, d && d.data ? d.data[id] : null, v);
-      } catch (e) { el.querySelectorAll('.cheese-btn').forEach(x => x.disabled = false); }
-    }));
-  }
-  async function renderVotes(el, store, gp) {
-    if (!SITE_CONFIG.CHEESE_API_URL) { el.hidden = true; el.innerHTML = ''; return; }
-    if (el.dataset.loaded) return;
-    el.dataset.loaded = '1';
-    el.hidden = false;
-    const id = vkey(store);
-    let mine = 0; try { mine = Number(localStorage.getItem('nycb.vote:' + id)) || 0; } catch (e) { /* ignore */ }
-    el.innerHTML = '<span class="small muted">Cheese Meter: loading votes…</span>';
-    try {
-      const d = await jsonp(SITE_CONFIG.CHEESE_API_URL + '?ids=' + encodeURIComponent(id));
-      voteHtml(el, id, d && d.data ? d.data[id] : null, mine);
-    } catch (e) { voteHtml(el, id, null, mine); }
-    if (gp && typeof gp.rating === 'number') el.insertAdjacentHTML('beforeend', `<div class="small muted">Google rating <span class="g-rating">★ ${gp.rating.toFixed(1)}</span>${gp.userRatingCount ? ` (${gp.userRatingCount.toLocaleString()})` : ''}${gp.googleMapsUri ? ` · <a href="${esc(gp.googleMapsUri)}" target="_blank" rel="noopener">View on Google Maps</a>` : ''}</div>`);
-  }
-
-  window.CheeseMeter = { enabled, render, placeLinks };
+  window.CheeseMeter = { enabled, render, placeLinks, score, scoreChip, nearby, matchPlace, votesFor, googleFor };
 })();
