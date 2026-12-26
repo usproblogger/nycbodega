@@ -237,3 +237,4 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .cm-center { text-align: center; }
 .cm-callout { text-align: center; font-size: 1.15rem; margin: 14px auto 4px; padding: 10px 14px; max-width: 460px; background: #fff8e6; border: 2px solid #f2b705; border-radius: 14px; }
 .safe-rumor { font-style: italic; color: #7a5200; max-width: 460px; text-align: center; margin: 0 auto 8px; }
+.safe-label { font-size: .95rem; }
