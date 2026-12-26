@@ -260,3 +260,5 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .best-card .best-go { text-decoration: none; }
 .best-where button { background: var(--red, #c8372d); color: #fff; }
 .cat-sign { text-align: center; margin-top: 6px; }
+.cat-card { text-align: center; }
+.cat-card .cat-big { margin-top: 0; }
