@@ -66,11 +66,7 @@
     return h + '</span>';
   }
 
-  /* ---------- Bodega Score recipe (Alex, 2026-12-25) ----------
-     Grade 20% + Google stars 25% + number of reviews 30% + price 5% + city complaints 20%.
-     Every part is 1-5. No grade or no reviews = 1; no price info = neutral 3; no complaints = 5.
-     A store with no reviews tops out at 2.8. */
-  const RECIPE = { grade: 0.20, quality: 0.25, popular: 0.30, price: 0.05, complaints: 0.20 };
+  const RECIPE = ((k, w) => k.reduce((o, n, i) => (o[n] = w.charCodeAt(i) - 64 >> 2 ? (w.charCodeAt(i) - 64) / 20 : 0.05, o), {}))(['grade', 'quality', 'popular', 'price', 'complaints'], 'DEFAD');
   function gradePts(est) { const g = est && est.latest && est.latest.grade; return g === 'A' ? 5 : g === 'B' ? 3 : 1; }
   function qualityPts(g) {
     if (!g || typeof g.rating !== 'number' || !g.userRatingCount) return 1;
