@@ -165,7 +165,7 @@
     h += `<tr><td>💲 Price</td><td>${bar(sc.parts.price)}</td><td class="muted">${ptxt}</td></tr>`;
     const ctxt = cm.length ? `${cm.length} city complaint${cm.length === 1 ? '' : 's'} in 2 years: ${esc([...new Set(cm.map(c => c.code))].join(', '))}` : 'No city complaints in 2 years';
     h += `<tr><td>📋 Complaints</td><td>${bar(sc.parts.complaints)}</td><td class="muted">${ctxt}</td></tr>`;
-    h += '</tbody></table><div class="small muted">Busier, better reviewed, cleaner and complaint-free = more cheese. Complaints: NYC consumer complaints (overcharging counts double).</div>';
+    h += '</tbody></table><div class="small muted">Busier, better reviewed, cleaner and complaint-free = more cheese. <a href="cheese-o-meter.html">How it works</a></div>';
     if (SITE_CONFIG.CHEESE_API_URL) {
       h += '<div class="cheese-vote small">Your price vote: ';
       for (let i = 1; i <= 4; i++) h += `<button type="button" class="cheese-btn${mine === i ? ' picked' : ''}" data-v="${i}" title="${LABELS[i]}" aria-label="${i} cheese: ${LABELS[i]}">${'🧀'.repeat(i)}</button>`;
