@@ -282,3 +282,4 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .lamp { flex-shrink: 0; box-sizing: border-box; }
 #today.slim #map { width: 280px; max-width: 90%; height: 180px; margin: 10px auto; border-radius: 12px; }
 .cheese-under { display: block; text-align: center; margin-top: 4px; }
+[hidden] { display: none !important; }
