@@ -279,3 +279,4 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 /* Home: stoplight replaces cat + random cards; keep store name + Cheese-o-Meter */
 #today.slim #dTitle, #today.slim #spinBtn, #today.slim #fGrade, #today.slim #fDef, #today.slim .pill-row, #today.slim #fDirs, #today.slim #map, #today.slim .source { display: none !important; }
 #today.slim #fName { margin-top: 0; }
+.lamp { flex-shrink: 0; box-sizing: border-box; }
