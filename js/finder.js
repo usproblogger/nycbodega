@@ -144,12 +144,12 @@
       await Promise.all(near.map(async st => {
         const m = st._meter = { name: N.storeName(st), address: N.storeAddress(st), coords: st._coords, grade: st._grade };
         m.g = CheeseMeter.matchPlace(m, places);
-        await CheeseMeter.votesFor(m);
+        await Promise.all([CheeseMeter.votesFor(m), CheeseMeter.complaintsFor(m)]);
         st._score = CheeseMeter.score(m).total;
       }));
       current = { stores: near, origin: pos, label: `best within ½ mile of ${where === 'you' ? 'you' : '“' + where + '”'}, ranked by Cheese-o-Meter`, ranked: true };
       $('bodegaOnly').checked = true; $('gradeFilter').value = '';
-      statusEl.innerHTML = near.length ? '<p class="notice small">🧀 Ranked by Cheese-o-Meter: inspection grade 40% · Google reviews 35% · price 25%. Missing info counts as 1 of 5.</p>' : '';
+      statusEl.innerHTML = near.length ? '<p class="notice small">🧀 Ranked by Cheese-o-Meter: grade 20% · stars 25% · number of reviews 30% · price 5% · city complaints 20%.</p>' : '';
       if (!near.length) N.msg(statusEl, 'No bodegas found within half a mile of you.');
       render();
     } catch (e) { N.msg(statusEl, e.message || N.t('err.data'), 'error'); }

@@ -66,32 +66,54 @@
     return h + '</span>';
   }
 
-  /* ---------- Bodega Score recipe ----------
-     Inspection grade 40% + Quality-o-Meter (Google reviews) 35% + Cheese Meter price 25%.
-     Every part is 1-5; a part with no data (no grade, no reviews, no price) counts as 1. */
-  const RECIPE = { grade: 0.40, quality: 0.35, price: 0.25 };
+  /* ---------- Bodega Score recipe (Alex, 2026-12-25) ----------
+     Grade 20% + Google stars 25% + number of reviews 30% + price 5% + city complaints 20%.
+     Every part is 1-5. No grade or no reviews = 1; no price info = neutral 3; no complaints = 5.
+     A store with no reviews tops out at 2.8. */
+  const RECIPE = { grade: 0.20, quality: 0.25, popular: 0.30, price: 0.05, complaints: 0.20 };
   function gradePts(est) { const g = est && est.latest && est.latest.grade; return g === 'A' ? 5 : g === 'B' ? 3 : 1; }
   function qualityPts(g) {
     if (!g || typeof g.rating !== 'number' || !g.userRatingCount) return 1;
     const trust = Math.min(1, Math.log10(g.userRatingCount + 1) / 2); // 99+ reviews = full trust
     return 1 + (g.rating - 1) * trust;
   }
+  function popularPts(g) { const n = (g && g.userRatingCount) || 0; return 1 + 4 * Math.min(1, Math.log10(n + 1) / Math.log10(501)); } // 500+ reviews = 5
   function cheeseLevel(g, votes) {
     const gl = g && LEVELS[g.priceLevel];
     if (gl) return { lvl: gl, src: 'google' };
     if (votes && votes.n) return { lvl: votes.avg, src: 'votes', n: votes.n };
     return null;
   }
-  function pricePts(cl) { return cl ? 5 - (Math.min(4, Math.max(1, cl.lvl)) - 1) * 4 / 3 : 1; }
+  function pricePts(cl) { return cl ? 5 - (Math.min(4, Math.max(1, cl.lvl)) - 1) * 4 / 3 : 3; }
+  const PRICE_CODES = /overcharge|gouging|price not posted|misleading/i;
+  function complaintPts(list) {
+    if (!list || !list.length) return 5;
+    return Math.max(1, 5 - list.reduce((t, c) => t + (PRICE_CODES.test(c.code || '') ? 2 : 1), 0));
+  }
+  /* NYC consumer complaints (DCWP open data) at this address in the last 2 years, matched by store name. */
+  async function complaintsFor(store) {
+    if (store.complaints !== undefined) return store.complaints;
+    const m = String(store.address || '').match(/^\s*([0-9][0-9-]*[A-Z]?)\s/i), z = String(store.address || '').match(/(\d{5})(?!.*\d{5})/);
+    if (!m || !z) return (store.complaints = []);
+    const k = 'nycb.cmpl:' + m[1] + ':' + z[1] + ':' + store.name.toLowerCase();
+    const hit = cacheGet(k); if (hit !== undefined) return (store.complaints = hit);
+    const since = new Date(Date.now() - 730 * 864e5).toISOString().slice(0, 10);
+    try {
+      const rows = await NYCB.soql('https://data.cityofnewyork.us/resource/nre2-6m2s.json', { $select: 'business_name,complaint_code,intake_date', $where: `building_nbr='${m[1].toUpperCase()}' AND postcode='${z[1]}' AND intake_date>'${since}'`, $limit: 50 });
+      store.complaints = rows.filter(r => sameName(store.name, r.business_name)).map(r => ({ code: r.complaint_code || 'Other', date: (r.intake_date || '').slice(0, 10) }));
+    } catch (e) { store.complaints = []; }
+    cacheSet(k, store.complaints);
+    return store.complaints;
+  }
   function score(store) {
     const cl = cheeseLevel(store.g, store.votes);
-    const parts = { grade: gradePts(store.grade), quality: qualityPts(store.g), price: pricePts(cl) };
-    const total = parts.grade * RECIPE.grade + parts.quality * RECIPE.quality + parts.price * RECIPE.price;
+    const parts = { grade: gradePts(store.grade), quality: qualityPts(store.g), popular: popularPts(store.g), price: pricePts(cl), complaints: complaintPts(store.complaints) };
+    const total = Object.keys(RECIPE).reduce((t, k) => t + parts[k] * RECIPE[k], 0);
     return { total: Math.round(total * 10) / 10, parts, cl };
   }
   function scoreChip(sc) {
     const cls = sc.total >= 4 ? 'hi' : sc.total >= 2.5 ? 'mid' : 'lo';
-    return `<span class="score-chip ${cls}" title="Cheese-o-Meter: grade ${sc.parts.grade.toFixed(1)}, reviews ${sc.parts.quality.toFixed(1)}, price ${sc.parts.price.toFixed(1)}">🧀 ${sc.total.toFixed(1)}<small>/5</small></span>`;
+    return `<span class="score-chip ${cls}" title="Cheese-o-Meter: grade ${sc.parts.grade.toFixed(1)}, stars ${sc.parts.quality.toFixed(1)}, reviews ${sc.parts.popular.toFixed(1)}, price ${sc.parts.price.toFixed(1)}, complaints ${sc.parts.complaints.toFixed(1)}">🧀 ${sc.total.toFixed(1)}<small>/5</small></span>`;
   }
   function cheese5(v) {
     let h = `<span class="cheese-icons big" role="img" aria-label="${v.toFixed(1)} of 5 cheese">`;
@@ -125,7 +147,7 @@
     el.dataset.loaded = '1';
     el.hidden = false;
     el.innerHTML = '<span class="small muted">Cheese Meter: loading…</span>';
-    await Promise.all([googleFor(store), votesFor(store)]);
+    await Promise.all([googleFor(store), votesFor(store), complaintsFor(store)]);
     draw(el, store);
   }
   function draw(el, store) {
@@ -134,12 +156,16 @@
     const sc = score(store), cl = sc.cl, gr = store.grade && store.grade.latest && store.grade.latest.grade;
     let h = `<div class="com-head"><span class="cheese-title">Cheese-o-Meter</span> ${cheese5(sc.total)} <span class="com-total">${sc.total.toFixed(1)}<small>/5</small></span></div>`;
     h += '<table class="com-parts small"><tbody>';
-    h += `<tr><td>🅰️ Inspection grade <span class="muted">40%</span></td><td>${bar(sc.parts.grade)}</td><td class="muted">${gr ? 'Grade ' + esc(gr) : 'No inspection on file'}</td></tr>`;
-    h += `<tr><td>⭐ Reviews <span class="muted">35%</span></td><td>${bar(sc.parts.quality)}</td><td class="muted">${qualityText(store.g)}</td></tr>`;
-    let ptxt = 'No price info or votes yet';
+    const g = store.g, nrev = (g && g.userRatingCount) || 0, cm = store.complaints || [];
+    h += `<tr><td>🅰️ Inspection grade <span class="muted">20%</span></td><td>${bar(sc.parts.grade)}</td><td class="muted">${gr ? 'Grade ' + esc(gr) : 'No inspection on file'}</td></tr>`;
+    h += `<tr><td>⭐ Stars <span class="muted">25%</span></td><td>${bar(sc.parts.quality)}</td><td class="muted">${qualityText(g)}</td></tr>`;
+    h += `<tr><td>👥 Number of reviews <span class="muted">30%</span></td><td>${bar(sc.parts.popular)}</td><td class="muted">${nrev ? nrev.toLocaleString() + ' Google review' + (nrev === 1 ? '' : 's') : 'No reviews yet'}</td></tr>`;
+    let ptxt = 'No price info yet (counts as middle)';
     if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); ptxt = `${'🧀'.repeat(l)} ${LABELS[l]}${cl.src === 'votes' ? ` · ${cl.lvl.toFixed(1)} from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google'}`; }
-    h += `<tr><td>💲 Price <span class="muted">25%</span></td><td>${bar(sc.parts.price)}</td><td class="muted">${ptxt}</td></tr>`;
-    h += '</tbody></table><div class="small muted">Cheaper, cleaner and better reviewed = more cheese. Missing info counts as 1.</div>';
+    h += `<tr><td>💲 Price <span class="muted">5%</span></td><td>${bar(sc.parts.price)}</td><td class="muted">${ptxt}</td></tr>`;
+    const ctxt = cm.length ? `${cm.length} city complaint${cm.length === 1 ? '' : 's'} in 2 years: ${esc([...new Set(cm.map(c => c.code))].join(', '))}` : 'No city complaints in 2 years';
+    h += `<tr><td>📋 Complaints <span class="muted">20%</span></td><td>${bar(sc.parts.complaints)}</td><td class="muted">${ctxt}</td></tr>`;
+    h += '</tbody></table><div class="small muted">Busier, better reviewed, cleaner and complaint-free = more cheese. Complaints: NYC consumer complaints (overcharging counts double).</div>';
     if (SITE_CONFIG.CHEESE_API_URL) {
       h += '<div class="cheese-vote small">Your price vote: ';
       for (let i = 1; i <= 4; i++) h += `<button type="button" class="cheese-btn${mine === i ? ' picked' : ''}" data-v="${i}" title="${LABELS[i]}" aria-label="${i} cheese: ${LABELS[i]}">${'🧀'.repeat(i)}</button>`;
@@ -225,5 +251,5 @@
       document.head.appendChild(sc);
     });
   }
-  window.CheeseMeter = { enabled, render, placeLinks, score, scoreChip, nearby, matchPlace, votesFor, googleFor };
+  window.CheeseMeter = { enabled, render, placeLinks, score, scoreChip, nearby, matchPlace, votesFor, googleFor, complaintsFor };
 })();

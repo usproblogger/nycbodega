@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYC Bodega: find bodegas, inspection grades, and who's open late</title>
-<meta name="description" content="Find New York City bodegas and corner delis, check their NY State food safety inspection grades, see who's open late, and meet the Bodega of the Day.">
+<meta name="description" content="Find New York City bodegas and corner delis, check their NY State food safety inspection grades, see who's open late, and spin for a random bodega.">
 <meta property="og:title" content="NYC Bodega">
-<meta property="og:description" content="Bodega finder, inspection grades, Bodega of the Day, and open-late snack runs across the five boroughs.">
+<meta property="og:description" content="Bodega finder, inspection grades, Random Bodega, and open-late snack runs across the five boroughs.">
 <meta name="theme-color" content="#c8372d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥪</text></svg>">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -19,9 +19,9 @@
     <div class="weather-line" id="weather" aria-live="polite">Loading tonight's weather…</div>
   </section>
   <section class="card featured" id="today" aria-labelledby="dTitle">
-    <p class="muted small" id="dateLine"></p>
-    <h1 id="dTitle" class="botd-title"><span class="sign" data-i18n="d.title">NYC Bodega of the Day</span></h1>
-    <div id="status" aria-live="polite"><p class="notice">Picking today's bodega…</p></div>
+        <h1 id="dTitle" class="botd-title"><span class="sign" data-i18n="d.title">NYC Random Bodega</span></h1>
+    <p><button type="button" id="spinBtn">🎲 Spin again</button></p>
+    <div id="status" aria-live="polite"><p class="notice">🎲 Picking a random bodega…</p></div>
     <div id="featured" hidden>
     <h3 id="fName"></h3>
     <p id="fAddr" class="muted"></p>
@@ -29,14 +29,14 @@
     <div id="fDef"></div>
     <div class="cheese-meter" id="fCheese" hidden></div>
     <p><a id="fDirs" target="_blank" rel="noopener">Directions (OpenStreetMap)</a></p>
-    <div id="map" class="map" role="region" aria-label="Map of the Bodega of the Day"></div>
+    <div id="map" class="map" role="region" aria-label="Map of the random bodega"></div>
     <h3>🐈 Cat sighting?</h3>
     <p class="small muted">Been here? Did you see a bodega cat?</p>
     <div class="vote"><button type="button" id="voteYes">🐈 Yes, saw a cat</button><button type="button" class="secondary" id="voteNo">No cat today</button></div>
     <p id="voteMsg" class="small" aria-live="polite"></p>
     <p class="small muted">Votes are saved on this device only. Nothing is sent anywhere.</p>
     </div>
-    <p class="source">How it's picked: every day (New York time) one NYC store with deli, grocery, mini market, bodega or candy in its name and a latest NY State inspection grade of A. Same day, same pick for everyone.</p>
+    <p class="source">How it's picked: a random NYC store with deli, grocery, mini market, bodega or candy in its name and a latest NY State inspection grade of A. New pick every visit, or tap Spin again.</p>
   </section>
   <section class="grid three home-row" aria-label="Features">
     <a class="card" href="finder.html"><div class="emoji" aria-hidden="true">🗺️</div><h3 data-i18n="home.c1">Bodega Finder</h3><p class="muted small" data-i18n="home.c1d">Search by ZIP, neighborhood or name, or find the closest ones near you. Map plus list, with grades on every pin.</p></a>
@@ -63,7 +63,7 @@ NYCB.addStrings({
 NYCB.renderChrome('home');
 NYCB.renderWeather(document.getElementById('weather'));
 </script>
-<script src="js/cheese.js?v=15"></script>
-<script src="js/today.js?v=10"></script>
+<script src="js/cheese.js?v=16"></script>
+<script src="js/today.js?v=16"></script>
 </body>
 </html>
