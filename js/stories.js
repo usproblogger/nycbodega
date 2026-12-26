@@ -3,7 +3,7 @@
   'use strict';
   const N = NYCB, esc = N.esc, C = SITE_CONFIG, $ = id => document.getElementById(id);
   N.addStrings({ es: { 'st.title': 'Historias de bodega', 'st.tag': 'Cada bodega tiene una historia. El dueño que sabe tu pedido, el gato que manda, la noche en que la bodega era la única luz de la cuadra.',
-    'st.block': 'Desde la cuadra', 'st.tell': 'Cuenta tu historia', 'st.tellsub': 'Dueños y clientes, bienvenidos. Leemos cada historia antes de publicarla.',
+    'st.block': 'Desde la cuadra', 'st.city': 'Historias de la ciudad', 'st.readers': 'De nuestros lectores', 'st.citysub': 'Resúmenes breves escritos por NYC Bodega, con enlace a cada historia original.', 'st.tell': 'Cuenta tu historia', 'st.tellsub': 'Dueños y clientes, bienvenidos. Leemos cada historia antes de publicarla.',
     'st.f.bodega': 'Nombre de la bodega', 'st.f.boro': 'Condado', 'st.f.name': 'Tu nombre (opcional)', 'st.f.story': 'Tu historia', 'st.f.send': 'Enviar mi historia',
     'st.news': 'Bodegas en las noticias', 'st.newssrc': 'Los titulares enlazan a los medios originales. Se actualiza a diario desde Google News.' } });
   N.renderChrome('stories');
@@ -19,6 +19,14 @@
   }
   function client() { try { let c = localStorage.getItem('nycb.client'); if (!c) { c = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('nycb.client', c); } return c; } catch (e) { return 'anon' + Date.now(); } }
 
+  async function loadFeatured() {
+    const el = $('featured');
+    try {
+      const d = await N.fetchJSON('data/featured.json?v=1');
+      el.innerHTML = (d.items || []).map(s => `<article class="story"><h3>${esc(s.title)} <span class="small muted">· ${esc(s.place)}</span></h3>
+        <p>${esc(s.summary)}</p><p class="small muted">Read the full story: <a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.source)}</a>${s.date ? ' · ' + esc(N.fmtDate(s.date)) : ''}</p></article>`).join('');
+    } catch (e) { el.innerHTML = ''; }
+  }
   async function loadCommunity() {
     const el = $('community');
     try {
@@ -27,7 +35,7 @@
       if (!d || !d.ok) throw new Error('x');
       el.innerHTML = list.length ? list.map(s => `<article class="story"><h3>${esc(s.bodega)}${s.borough ? ` <span class="small muted">· ${esc(s.borough)}</span>` : ''}</h3>
         <p>${esc(s.story)}</p><p class="small muted">${s.name ? '— ' + esc(s.name) + ', ' : ''}${esc(s.date)}</p></article>`).join('')
-        : '<p class="muted">🐈 No stories up yet. The cat is waiting. Be the first.</p>';
+        : '<p class="muted">🐈 No stories from readers yet. Be the first.</p>';
     } catch (e) { el.innerHTML = '<p class="muted">🐈 Stories are coming soon. Send yours below.</p>'; }
   }
   async function loadNews() {
@@ -51,5 +59,5 @@
     } catch (err) { msg.textContent = 'That didn’t go through. Please try again in a minute.'; }
     btn.disabled = false;
   });
-  loadCommunity(); loadNews();
+  loadFeatured(); loadCommunity(); loadNews();
 })();
