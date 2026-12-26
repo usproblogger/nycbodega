@@ -10,7 +10,7 @@
       'nav.late': 'Open Late', 'nav.cheese': '🧀 Cheese-o-Meter', 'nav.owners': 'For owners', 'nav.stock': 'What to Stock',
       'footer.sources': 'Data: NY State Dept. of Agriculture & Markets (Retail Food Stores; Food Safety Inspections) via data.ny.gov · Weather: Open-Meteo · Maps & hours: © OpenStreetMap contributors',
       'footer.indep': 'Independent site, not affiliated with NY State or any bodega group.',
-      'footer.copy': '© 2026 NYC Bodega',
+      'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'Heart of the Block',
       'grade.none': 'No recent inspection on file',
       'grade.streak': 'Clean streak', 'grade.inspected': 'Inspected',
       'err.data': 'The NY State data service is not answering right now. Please try again in a minute.',
@@ -21,7 +21,7 @@
       'nav.late': 'Abierto tarde', 'nav.cheese': '🧀 Quesómetro', 'nav.owners': 'Para dueños', 'nav.stock': 'Qué vender',
       'footer.sources': 'Datos: Departamento de Agricultura y Mercados del Estado de NY (tiendas de alimentos; inspecciones) vía data.ny.gov · Clima: Open-Meteo · Mapas y horarios: © colaboradores de OpenStreetMap',
       'footer.indep': 'Sitio independiente, sin afiliación con el Estado de NY ni con ningún grupo de bodegas.',
-      'footer.copy': '© 2026 NYC Bodega',
+      'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'El corazón de la cuadra',
       'grade.none': 'Sin inspección reciente registrada',
       'grade.streak': 'Racha limpia', 'grade.inspected': 'Inspeccionada',
       'err.data': 'El servicio de datos del Estado de NY no responde ahora. Inténtelo de nuevo en un minuto.',
@@ -52,7 +52,7 @@
       ['late.html', 'nav.late', 'late'], ['cheese-o-meter.html', 'nav.cheese', 'cheese'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock']];
     const header = document.createElement('header');
     header.className = 'site-header';
-    header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">🥪</span> NYC Bodega</a>' +
+    header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">🥪</span> NYC Bodega<span class="logo-tag" data-i18n="brand.tag">Heart of the Block</span></a>' +
       '<button class="lang-btn" type="button" data-i18n="lang"></button></div>' +
       '<nav class="wrap nav" aria-label="Main">' + nav.map(n => `<a href="${n[0]}" data-i18n="${n[1]}"${n[2] === active ? ' aria-current="page"' : ''}></a>`).join('') + '</nav>';
     document.body.prepend(header);

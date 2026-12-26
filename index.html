@@ -10,12 +10,14 @@
 <meta name="theme-color" content="#c8372d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥪</text></svg>">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=37">
+<link rel="stylesheet" href="css/style.css?v=38">
 </head>
 <body>
 <main class="wrap">
   <section class="hero">
-    <p class="muted" data-i18n="home.tag">Every corner deli in the five boroughs: find one, check its inspection grade, and see who's still open.</p>
+    <h2 class="heart-title" data-i18n="home.heart">Heart of the Block</h2>
+    <p class="muted" data-i18n="home.tag">Your corner spot, any hour. Chop cheese, a cold one and a cat who judges you. Pick a light.</p>
+    <p class="late-banner" id="lateBanner" hidden><a href="late.html" data-i18n="home.late">🌙 It's late. See who's still open →</a></p>
     <div class="weather-line" id="weather" aria-live="polite">Loading tonight's weather…</div>
   </section>
   <nav class="stoplight" aria-label="Jump to">
@@ -23,6 +25,8 @@
     <a class="lamp yellow" href="#today" id="lampCat"><span class="lamp-e">🐈</span><span class="lamp-t">Bodega Cat</span></a>
     <a class="lamp green" href="#today" id="lampSpin"><span class="lamp-e">🎲</span><span class="lamp-t">Random Bodega</span></a>
   </nav>
+  <p class="say" id="say" aria-live="polite" data-i18n="home.say0">Pick a light, boss.</p>
+  <section class="card featured my-card" id="myCard" hidden aria-label="My Bodega"><h3 class="botd-title"><span class="sign my-sign">❤️ My Bodega</span></h3><div id="myBody"></div></section>
   <section class="card featured best-card" hidden aria-labelledby="bTitle">
     <h2 id="bTitle" class="botd-title"><span class="sign">NYC Best Bodega Near Me</span></h2>
     <p><button type="button" class="best-go" id="bestGo">🏆 Find the best near me</button></p>
@@ -64,11 +68,11 @@
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/config.js?v=10"></script>
-<script src="js/common.js?v=4"></script>
+<script src="js/common.js?v=5"></script>
 <script>
 NYCB.addStrings({
   en: {},
-  es: { 'home.tag': 'Todas las bodegas de los cinco condados: encuentre una, vea su calificación de inspección y quién sigue abierto.',
+  es: { 'home.heart': 'El corazón de la cuadra', 'home.tag': 'Tu bodega de la esquina, a cualquier hora. Chopped cheese, algo frío y un gato que te juzga. Escoge una luz.', 'home.late': '🌙 Ya es tarde. Mira quién sigue abierto →', 'home.say0': 'Toca una luz, pana.', 'home.say1': 'Oye, ¿quién tiene el mejor chopped cheese por aquí?', 'home.say2': '¿Viste al gato? Él sí te vio.', 'home.say3': 'Déjalo a la suerte. Nueva York siempre cumple.',
     'home.c1': 'Buscador de bodegas', 'home.c1d': 'Busque por código postal, barrio o nombre, o encuentre las más cercanas. Mapa y lista con calificaciones.',
     'home.c2': 'Calificaciones de inspección', 'home.c2d': 'Última calificación estatal de seguridad alimentaria y fecha de cada tienda, con lo que anotó el inspector.',
     'home.c3': 'Bodega del Día', 'home.c3d': 'Una bodega de NYC con calificación A, elegida cada día. ¿Vio un gato? Vote.',
@@ -89,6 +93,7 @@ NYCB.renderWeather(document.getElementById('weather'));
 </script>
 <script src="js/cheese.js?v=22"></script>
 <script src="js/today.js?v=17"></script>
-<script src="js/homebest.js?v=1"></script>
+<script src="js/homebest.js?v=2"></script>
+<script src="js/homeheart.js?v=1"></script>
 </body>
 </html>

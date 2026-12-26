@@ -287,3 +287,13 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 body { min-height: 100vh; display: flex; flex-direction: column; } body > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; } .site-footer { margin-top: auto; }
 .stoplight { width: 210px; padding: 18px 0; gap: 16px; border-radius: 36px; } .lamp { width: 160px; height: 160px; font-size: 1.25rem; } .lamp-e { font-size: 2.8rem; } .stoplight::after { width: 22px; margin-left: -11px; height: 28px; bottom: -28px; }
 .best-list { list-style: none; padding: 0; margin: 12px 0 0; text-align: left; } .best-list li { border-top: 1px solid var(--line); padding: 10px 0; } .best-list .name { font-weight: 800; }
+/* Brand pyramid: Heart of the Block */
+.logo-tag { display: block; font-size: .68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; opacity: .9; }
+.heart-title { text-align: center; font-size: 1.9rem; font-weight: 900; margin: 6px 0 2px; }
+.hero { text-align: center; }
+.late-banner { text-align: center; margin: 8px 0; } .late-banner a { display: inline-block; background: #1b1f3b; color: #fff; padding: 8px 14px; border-radius: 999px; font-weight: 800; text-decoration: none; }
+.say { text-align: center; font-weight: 800; font-style: italic; margin: 18px auto 10px; max-width: 320px; background: #fff; border: 2px solid #222; border-radius: 16px; padding: 8px 12px; position: relative; }
+.say::before { content: ""; position: absolute; top: -10px; left: 50%; margin-left: -8px; border: 8px solid transparent; border-bottom-color: #222; border-top: 0; }
+.my-sign { background: #e63973 !important; color: #fff; }
+.my-card { text-align: center; }
+.heart-btn { margin: 6px 0; } .heart-btn.on { border-color: #e63973; color: #e63973; }
