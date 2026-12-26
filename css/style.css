@@ -319,3 +319,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; } body > main {
 .cat-prev { max-width: 220px; border-radius: 12px; display: block; margin: 6px auto; }
 .cats h2 { text-align: center; }
 .tiny{font-size:.72rem}.cat-tile .tiny a{color:inherit}
+/* Queso mascot */
+img.logo-mark { width: 40px; height: 40px; vertical-align: middle; margin-right: 4px; }
+.queso-mini { width: 26px; height: 26px; vertical-align: middle; }
+.queso-hero { width: 130px; height: 130px; display: block; margin: 0 auto 4px; }

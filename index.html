@@ -8,13 +8,17 @@
 <meta property="og:title" content="NYC Bodega">
 <meta property="og:description" content="Bodega finder, inspection grades, Random Bodega, and open-late snack runs across the five boroughs.">
 <meta name="theme-color" content="#c8372d">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥪</text></svg>">
+<link rel="icon" type="image/png" href="images/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><text y='.9em' font-size='90'>🥪</text></svg>">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=43">
+<link rel="stylesheet" href="css/style.css?v=44">
 </head>
 <body>
 <main class="wrap">
   <section class="hero">
+    <img class="queso-hero" src="images/brand/queso-512.png" alt="Queso, the NYC Bodega cat" width="130" height="130">
     <h2 class="heart-title" data-i18n="home.heart">Heart of the Block</h2>
     <p class="muted" data-i18n="home.tag">Your corner spot, any hour. Chop cheese, a cold one and a cat who judges you. Pick a light.</p>
     <p class="late-banner" id="lateBanner" hidden><a href="late.html" data-i18n="home.late">🌙 It's late. See who's still open →</a></p>
@@ -70,7 +74,7 @@
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/config.js?v=10"></script>
-<script src="js/common.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
 <script>
 NYCB.addStrings({
   en: {},
@@ -93,7 +97,7 @@ NYCB.renderWeather(document.getElementById('weather'));
   $('lampSpin').addEventListener('click', e => { e.preventDefault(); $('spinBtn').click(); only([today]); });
 })();
 </script>
-<script src="js/cheese.js?v=22"></script>
+<script src="js/cheese.js?v=23"></script>
 <script src="js/hours.js?v=2"></script>
 <script src="js/opennow.js?v=1"></script>
 <script src="js/tags.js?v=1"></script>

@@ -52,7 +52,7 @@
       ['late.html', 'nav.late', 'late'], ['cheese-o-meter.html', 'nav.cheese', 'cheese'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock'], ['stories.html', 'nav.stories', 'stories'], ['cats.html', 'nav.cats', 'cats']];
     const header = document.createElement('header');
     header.className = 'site-header';
-    header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">🥪</span> NYC Bodega<span class="logo-tag" data-i18n="brand.tag">Heart of the Block</span></a>' +
+    header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><img class="logo-mark" src="images/brand/queso-128.png" alt="" width="40" height="40"> NYC Bodega<span class="logo-tag" data-i18n="brand.tag">Heart of the Block</span></a>' +
       '<button class="lang-btn" type="button" data-i18n="lang"></button></div>' +
       '<nav class="wrap nav" aria-label="Main">' + nav.map(n => `<a href="${n[0]}" data-i18n="${n[1]}"${n[2] === active ? ' aria-current="page"' : ''}></a>`).join('') + '</nav>';
     document.body.prepend(header);
