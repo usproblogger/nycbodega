@@ -42,8 +42,9 @@
         const m = st._meter;
         return `<li><div class="name"><span class="rank">#${i + 1}</span> ${esc(m.name)} ${CheeseMeter.scoreChip(CheeseMeter.score(m))}</div>
           <div class="small muted">${esc(m.address)} · ${N.fmtDist(N.distM(pos, st._coords))}</div><div>${N.gradeBadge(st._grade)} <span class="oslot" data-i="${i}"></span></div>
-          ${CheeseMeter.placeLinks(m.name, m.address, st._coords)}<span class="hslot" data-i="${i}"></span></li>`;
+          ${CheeseMeter.placeLinks(m.name, m.address, st._coords)}<span class="hslot" data-i="${i}"></span><div class="tslot" data-i="${i}"></div></li>`;
       }).join('') + '</ol>';
+      if (window.StoreTags) out.querySelectorAll('.tslot').forEach(sl => { const st = top[+sl.dataset.i]; StoreTags.render(sl, { name: st._meter.name, address: st._meter.address }); });
       if (window.OpenNow) out.querySelectorAll('.oslot').forEach(sl => { const st = top[+sl.dataset.i]; OpenNow.fill(sl, { name: st._meter.name, coords: st._coords }, pos, 900); });
       if (window.MyBodega) { out.querySelectorAll('.hslot').forEach(sl => { const st = top[+sl.dataset.i]; sl.replaceWith(MyBodega.heart({ name: st._meter.name, address: st._meter.address, coords: st._coords })); }); MyBodega.syncHearts(); }
     } catch (e) { N.msg(out, e.message || 'The NY State data service is not answering. Try again in a minute.', 'error'); }

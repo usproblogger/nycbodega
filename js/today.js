@@ -47,6 +47,7 @@
       const name = N.titleCase(est.trade || est.owner), addr = `${N.titleCase(est.street)}, ${N.titleCase(est.city)}, NY ${est.zip}`;
       $('fName').textContent = name; $('fAddr').textContent = addr;
       $('fGrade').innerHTML = N.gradeBadge(est);
+      if ($('fTags') && window.StoreTags) StoreTags.render($('fTags'), { name, address: addr });
       if ($('fOpen')) { $('fOpen').innerHTML = ''; if (window.OpenNow && est.coords) OpenNow.fill($('fOpen'), { name, coords: est.coords }); }
       $('fDef').innerHTML = `<p class="small muted">Operator: ${esc(N.titleCase(est.owner))}. ${est.latest.deficiencies.length ? '' : 'No deficiencies listed at the latest inspection.'}</p>` + (est.latest.deficiencies.length ? N.deficiencyList(est) : '');
       $('fDirs').href = est.coords ? `https://www.openstreetmap.org/directions?to=${est.coords[0]},${est.coords[1]}` : `https://www.openstreetmap.org/search?query=${encodeURIComponent(addr)}`;

@@ -303,3 +303,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; } body > main {
 .story { border-top: 1px solid var(--line); padding: 10px 0; } .story h3 { margin: 0 0 4px; }
 .story-form label { display: block; margin: 10px 0; font-weight: 700; } .story-form input, .story-form select, .story-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px; border: 2px solid var(--line); border-radius: 10px; font: inherit; }
 .news-list { list-style: none; padding: 0; } .news-list li { border-top: 1px solid var(--line); padding: 8px 0; } .news-list a { font-weight: 700; }
+/* Store tags */
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
+.store-tag { background: #fff6d6; border: 1px solid #f0c400; border-radius: 999px; padding: 2px 10px; font-size: .82rem; font-weight: 700; }
+.tag-open { margin: 4px auto; display: block; }
+.tag-pick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
+.tag-btn { font-size: .85rem; padding: 5px 10px; } .tag-btn.sent { opacity: .55; }
+.tag-msg { width: 100%; text-align: center; }
