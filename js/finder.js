@@ -162,6 +162,7 @@
   });
   document.addEventListener('langchange', render);
 
-  const q0 = new URLSearchParams(location.search).get('q');
-  if (q0) { $('q').value = q0; search(q0); }
+  const P0 = new URLSearchParams(location.search), q0 = P0.get('q');
+  if (P0.get('best')) { if (q0) $('q').value = q0; $('bestNear').click(); }
+  else if (q0) { $('q').value = q0; search(q0); }
 })();

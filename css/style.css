@@ -247,3 +247,11 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .mt-details .tag { font-weight: 800; padding: 2px 9px; border-radius: 999px; font-size: .8rem; white-space: nowrap; }
 .tag.ok { background: #d9f2df; color: #11612f; } .tag.mid { background: #fff0c2; color: #7a5200; } .tag.bad { background: #ffe0dc; color: #8a1f17; }
 .mt-lock { text-align: center; margin-top: 4px; }
+/* Homepage Best Bodega Near Me (yellow) */
+.best-cta { text-align: center; margin: 14px auto 6px; max-width: 560px; }
+.best-btn { display: inline-block; background: #f2b705; color: #1d1d1d !important; font-weight: 900; font-size: 1.45rem; padding: 16px 26px; border-radius: 14px; text-decoration: none; box-shadow: 0 4px 0 #b88a00; letter-spacing: .5px; transform: rotate(-1deg); }
+.best-btn:active { transform: rotate(-1deg) translateY(2px); box-shadow: 0 2px 0 #b88a00; }
+.best-gps { margin: 8px 0 0; }
+.best-where { display: flex; gap: 6px; margin: 10px auto 4px; max-width: 460px; }
+.best-where input { flex: 1; min-width: 0; padding: 10px 12px; border: 2px solid #e3d9c0; border-radius: 10px; font-size: 1rem; }
+.best-where button { padding: 10px 16px; font-weight: 800; background: #f2b705; color: #1d1d1d; }
