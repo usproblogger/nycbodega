@@ -164,11 +164,6 @@
     if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); ptxt = `${'🧀'.repeat(l)} ${LABELS[l]}${cl.src === 'votes' ? ` · from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google'}`; }
     V.price[1] = ptxt;
     const T = [['grade', '🅰️', 'Grade'], ['quality', '⭐', 'Stars'], ['popular', '👥', 'Crowd'], ['price', '💲', 'Price'], ['complaints', '📋', 'Record']];
-    if (SITE_CONFIG.CHEESE_API_URL) {
-      h += '<div class="cheese-vote small">Your price vote: ';
-      for (let i = 1; i <= 4; i++) h += `<button type="button" class="cheese-btn${mine === i ? ' picked' : ''}" data-v="${i}" title="${LABELS[i]}" aria-label="${i} cheese: ${LABELS[i]}">${'🧀'.repeat(i)}</button>`;
-      h += '</div><div class="small muted">1 cheese = cheap, 4 = pricey. Votes from visitors like you.</div>';
-    }
     el.innerHTML = h;
     el.querySelectorAll('.cheese-btn').forEach(b => b.addEventListener('click', async () => {
       const v = Number(b.dataset.v);
