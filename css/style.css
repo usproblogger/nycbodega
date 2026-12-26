@@ -230,3 +230,7 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .rc-f { padding: 8px 10px; line-height: 1.4; }
 .recipe-card h3 { font-family: inherit; display: flex; align-items: center; gap: 6px; }
 .recipe-card .safe-try { margin-top: 6px; }
+/* center the safe */
+.safe-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; margin: 14px auto 0; }
+.safe { display: flex; justify-content: center; width: 100%; }
+.safe-door { margin: 0 auto; }
