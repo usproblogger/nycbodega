@@ -324,3 +324,4 @@ img.logo-mark { width: 40px; height: 40px; vertical-align: middle; margin-right:
 .queso-mini { width: 26px; height: 26px; vertical-align: middle; }
 .queso-hero { width: 130px; height: 130px; display: block; margin: 0 auto 4px; }
 .about-list{list-style:none;padding:0;margin:0}.about-list li{margin:8px 0;line-height:1.45}.about h2{text-align:center}
+.queso-name{text-align:center;font-weight:800;font-size:1.15rem;color:#c8372d;margin:0 0 6px}

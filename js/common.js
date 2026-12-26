@@ -21,7 +21,7 @@
       'nav.late': 'Abierto tarde', 'nav.cheese': '🧀 Quesómetro', 'nav.owners': 'Para dueños', 'nav.stock': 'Qué vender', 'nav.stories': '📖 Historias', 'nav.cats': '🐈 Gatos',
       'footer.sources': 'Datos: Departamento de Agricultura y Mercados del Estado de NY (tiendas de alimentos; inspecciones) vía data.ny.gov · Clima: Open-Meteo · Mapas y horarios: © colaboradores de OpenStreetMap',
       'footer.indep': 'Sitio independiente, sin afiliación con el Estado de NY ni con ningún grupo de bodegas.',
-      'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'El corazón de la cuadra', 'footer.about': 'Sobre NYC Bodega',
+      'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'El corazón de la cuadra', 'footer.about': 'Sobre NYC Bodega', 'home.queso': 'Hola, soy Queso 👋',
       'grade.none': 'Sin inspección reciente registrada',
       'grade.streak': 'Racha limpia', 'grade.inspected': 'Inspeccionada',
       'err.data': 'El servicio de datos del Estado de NY no responde ahora. Inténtelo de nuevo en un minuto.',
