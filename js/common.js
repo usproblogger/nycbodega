@@ -310,7 +310,7 @@
       if (!navigator.geolocation) return rej(new Error('Location is not available in this browser.'));
       navigator.geolocation.getCurrentPosition(p => res([p.coords.latitude, p.coords.longitude]),
         e => rej(new Error(e.code === 1 ? 'Location permission was denied. Search by ZIP or neighborhood instead.' : 'Could not get your location. Search by ZIP or neighborhood instead.')),
-        { enableHighAccuracy: false, timeout: 12000, maximumAge: 120000 });
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
     });
   }
   /* Approximate center of a ZIP from licensed store points. */
