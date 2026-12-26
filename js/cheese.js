@@ -113,7 +113,7 @@
   }
   function scoreChip(sc) {
     const cls = sc.total >= 4 ? 'hi' : sc.total >= 2.5 ? 'mid' : 'lo';
-    return `<span class="score-chip ${cls}" title="Cheese-o-Meter: grade ${sc.parts.grade.toFixed(1)}, stars ${sc.parts.quality.toFixed(1)}, reviews ${sc.parts.popular.toFixed(1)}, price ${sc.parts.price.toFixed(1)}, complaints ${sc.parts.complaints.toFixed(1)}">🧀 ${sc.total.toFixed(1)}<small>/5</small></span>`;
+    return `<span class="score-chip ${cls}" title="Cheese-o-Meter (secret recipe)">🧀 ${sc.total.toFixed(1)}<small>/5</small></span>`;
   }
   function cheese5(v) {
     let h = `<span class="cheese-icons big" role="img" aria-label="${v.toFixed(1)} of 5 cheese">`;
@@ -155,23 +155,30 @@
     let mine = 0; try { mine = Number(localStorage.getItem('nycb.vote:' + id)) || 0; } catch (e) { /* ignore */ }
     const sc = score(store), cl = sc.cl, gr = store.grade && store.grade.latest && store.grade.latest.grade;
     let h = `<div class="com-head"><span class="cheese-title">Cheese-o-Meter</span> ${cheese5(sc.total)} <span class="com-total">${sc.total.toFixed(1)}<small>/5</small></span></div>`;
-    h += '<table class="com-parts small"><tbody>';
     const g = store.g, nrev = (g && g.userRatingCount) || 0, cm = store.complaints || [];
-    h += `<tr><td>🅰️ Inspection grade</td><td>${bar(sc.parts.grade)}</td><td class="muted">${gr ? 'Grade ' + esc(gr) : 'No inspection on file'}</td></tr>`;
-    h += `<tr><td>⭐ Stars</td><td>${bar(sc.parts.quality)}</td><td class="muted">${qualityText(g)}</td></tr>`;
-    h += `<tr><td>👥 Number of reviews</td><td>${bar(sc.parts.popular)}</td><td class="muted">${nrev ? nrev.toLocaleString() + ' Google review' + (nrev === 1 ? '' : 's') : 'No reviews yet'}</td></tr>`;
-    let ptxt = 'No price info yet (counts as middle)';
-    if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); ptxt = `${'🧀'.repeat(l)} ${LABELS[l]}${cl.src === 'votes' ? ` · ${cl.lvl.toFixed(1)} from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google'}`; }
-    h += `<tr><td>💲 Price</td><td>${bar(sc.parts.price)}</td><td class="muted">${ptxt}</td></tr>`;
-    const ctxt = cm.length ? `${cm.length} city complaint${cm.length === 1 ? '' : 's'} in 2 years: ${esc([...new Set(cm.map(c => c.code))].join(', '))}` : 'No city complaints in 2 years';
-    h += `<tr><td>📋 Complaints</td><td>${bar(sc.parts.complaints)}</td><td class="muted">${ctxt}</td></tr>`;
-    h += '</tbody></table><div class="small muted">Busier, better reviewed, cleaner and complaint-free = more cheese. <a href="cheese-o-meter.html">How it works</a></div>';
+    const mark = v => v >= 4 ? ['✓', 'ok'] : v >= 2.5 ? ['~', 'mid'] : ['✗', 'bad'];
+    const V = {
+      grade: [['Spotless', 'Passed', 'Needs work'], gr ? 'Grade ' + esc(gr) : 'No inspection on file'],
+      quality: [['Loved', 'Pretty good', 'Unproven'], qualityText(g)],
+      popular: [['Neighborhood favorite', 'Known locally', 'Barely reviewed'], nrev ? nrev.toLocaleString() + ' Google review' + (nrev === 1 ? '' : 's') : 'No reviews yet'],
+      price: [['Cheap', 'Average', 'Pricey'], ''],
+      complaints: [['Clean record', 'A few complaints', 'Complaint magnet'], cm.length ? `${cm.length} city complaint${cm.length === 1 ? '' : 's'} in 2 years: ${esc([...new Set(cm.map(c => c.code))].join(', '))}` : 'No city complaints in 2 years']
+    };
+    let ptxt = 'No price info yet';
+    if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); ptxt = `${'🧀'.repeat(l)} ${LABELS[l]}${cl.src === 'votes' ? ` · from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google'}`; }
+    V.price[1] = ptxt;
+    const T = [['grade', '🅰️', 'Grade'], ['quality', '⭐', 'Stars'], ['popular', '👥', 'Crowd'], ['price', '💲', 'Price'], ['complaints', '📋', 'Record']];
+    h += '<div class="mystery-tiles">' + T.map(([k, e, lab]) => { const m = mark(sc.parts[k]); return `<div class="mt ${m[1]}"><div class="mt-e">${e}</div><div class="mt-q">${m[0]}</div><div class="mt-l">${lab}</div></div>`; }).join('') + '</div>';
+    h += '<button type="button" class="mt-reveal">🔍 What\'s in it?</button><div class="mt-details" hidden><table class="com-parts small"><tbody>' +
+      T.map(([k, e, lab]) => { const v = sc.parts[k], i = v >= 4 ? 0 : v >= 2.5 ? 1 : 2; return `<tr><td>${e} ${lab}</td><td><span class="tag ${mark(v)[1]}">${V[k][0][i]}</span></td><td class="muted">${V[k][1]}</td></tr>`; }).join('') + '</tbody></table></div>';
+    h += '<div class="small muted mt-lock">🔒 The recipe itself stays in the safe. <a href="cheese-o-meter.html">Crack it</a></div>';
     if (SITE_CONFIG.CHEESE_API_URL) {
       h += '<div class="cheese-vote small">Your price vote: ';
       for (let i = 1; i <= 4; i++) h += `<button type="button" class="cheese-btn${mine === i ? ' picked' : ''}" data-v="${i}" title="${LABELS[i]}" aria-label="${i} cheese: ${LABELS[i]}">${'🧀'.repeat(i)}</button>`;
       h += '</div><div class="small muted">1 cheese = cheap, 4 = pricey. Votes from visitors like you.</div>';
     }
     el.innerHTML = h;
+    const rb = el.querySelector('.mt-reveal'); if (rb) rb.addEventListener('click', () => { const d = el.querySelector('.mt-details'); d.hidden = !d.hidden; rb.textContent = d.hidden ? '🔍 What\'s in it?' : '🙈 Hide it'; });
     el.querySelectorAll('.cheese-btn').forEach(b => b.addEventListener('click', async () => {
       const v = Number(b.dataset.v);
       el.querySelectorAll('.cheese-btn').forEach(x => x.disabled = true);

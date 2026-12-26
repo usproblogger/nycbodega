@@ -238,3 +238,12 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .cm-callout { text-align: center; font-size: 1.15rem; margin: 14px auto 4px; padding: 10px 14px; max-width: 460px; background: #fff8e6; border: 2px solid #f2b705; border-radius: 14px; }
 .safe-rumor { font-style: italic; color: #7a5200; max-width: 460px; text-align: center; margin: 0 auto 8px; }
 .safe-label { font-size: .95rem; }
+/* Mystery ingredients (secret recipe) */
+.mystery-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0 4px; text-align: center; }
+.mt { background: #fff; border: 2px dashed #f2b705; border-radius: 12px; padding: 6px 2px; font-size: .78rem; }
+.mt-e { font-size: 1.5rem; line-height: 1.2; } .mt-q { font-weight: 900; font-size: 1.1rem; }
+.mt.ok .mt-q { color: #11612f; } .mt.mid .mt-q { color: #b07a00; } .mt.bad .mt-q { color: #c8372d; }
+.mt-reveal { display: block; margin: 8px auto 4px; background: #1d2127; color: #f2b705; border: 0; border-radius: 10px; padding: 7px 16px; font-weight: 900; cursor: pointer; }
+.mt-details .tag { font-weight: 800; padding: 2px 9px; border-radius: 999px; font-size: .8rem; white-space: nowrap; }
+.tag.ok { background: #d9f2df; color: #11612f; } .tag.mid { background: #fff0c2; color: #7a5200; } .tag.bad { background: #ffe0dc; color: #8a1f17; }
+.mt-lock { text-align: center; margin-top: 4px; }
