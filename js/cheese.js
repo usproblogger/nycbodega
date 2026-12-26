@@ -164,17 +164,12 @@
     if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); ptxt = `${'🧀'.repeat(l)} ${LABELS[l]}${cl.src === 'votes' ? ` · from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google'}`; }
     V.price[1] = ptxt;
     const T = [['grade', '🅰️', 'Grade'], ['quality', '⭐', 'Stars'], ['popular', '👥', 'Crowd'], ['price', '💲', 'Price'], ['complaints', '📋', 'Record']];
-    h += '<div class="mystery-tiles">' + T.map(([k, e, lab]) => { const m = mark(sc.parts[k]); return `<div class="mt ${m[1]}"><div class="mt-e">${e}</div><div class="mt-q">${m[0]}</div><div class="mt-l">${lab}</div></div>`; }).join('') + '</div>';
-    h += '<button type="button" class="mt-reveal">🔍 What\'s in it?</button><div class="mt-details" hidden><table class="com-parts small"><tbody>' +
-      T.map(([k, e, lab]) => { const v = sc.parts[k], i = v >= 4 ? 0 : v >= 2.5 ? 1 : 2; return `<tr><td>${e} ${lab}</td><td><span class="tag ${mark(v)[1]}">${V[k][0][i]}</span></td><td class="muted">${V[k][1]}</td></tr>`; }).join('') + '</tbody></table></div>';
-    h += '<div class="small muted mt-lock">🔒 The recipe itself stays in the safe. <a href="cheese-o-meter.html">Crack it</a></div>';
     if (SITE_CONFIG.CHEESE_API_URL) {
       h += '<div class="cheese-vote small">Your price vote: ';
       for (let i = 1; i <= 4; i++) h += `<button type="button" class="cheese-btn${mine === i ? ' picked' : ''}" data-v="${i}" title="${LABELS[i]}" aria-label="${i} cheese: ${LABELS[i]}">${'🧀'.repeat(i)}</button>`;
       h += '</div><div class="small muted">1 cheese = cheap, 4 = pricey. Votes from visitors like you.</div>';
     }
     el.innerHTML = h;
-    const rb = el.querySelector('.mt-reveal'); if (rb) rb.addEventListener('click', () => { const d = el.querySelector('.mt-details'); d.hidden = !d.hidden; rb.textContent = d.hidden ? '🔍 What\'s in it?' : '🙈 Hide it'; });
     el.querySelectorAll('.cheese-btn').forEach(b => b.addEventListener('click', async () => {
       const v = Number(b.dataset.v);
       el.querySelectorAll('.cheese-btn').forEach(x => x.disabled = true);
