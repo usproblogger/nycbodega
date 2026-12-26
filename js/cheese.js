@@ -150,7 +150,7 @@
     const id = vkey(store);
     let mine = 0; try { mine = Number(localStorage.getItem('nycb.vote:' + id)) || 0; } catch (e) { /* ignore */ }
     const sc = score(store), cl = sc.cl, gr = store.grade && store.grade.latest && store.grade.latest.grade;
-    let h = `<div class="com-head"><span class="cheese-title">Cheese-o-Meter</span> ${cheese5(sc.total)} <span class="com-total">${sc.total.toFixed(1)}<small>/5</small></span></div>`;
+    let h = `<div class="com-head">${cheese5(sc.total)} <span class="com-total">${sc.total.toFixed(1)}<small>/5</small></span></div><div class="cheese-title cheese-under">Cheese-o-Meter</div>`;
     const g = store.g, nrev = (g && g.userRatingCount) || 0, cm = store.complaints || [];
     const mark = v => v >= 4 ? ['✓', 'ok'] : v >= 2.5 ? ['~', 'mid'] : ['✗', 'bad'];
     const V = {
