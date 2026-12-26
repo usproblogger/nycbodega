@@ -277,6 +277,7 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .lamp.green { background: radial-gradient(circle at 35% 30%, #7dffb0, #1f9d55 60%, #0d5c30); color: #fff; box-shadow: 0 0 18px #2ee67a; }
 .lamp:active { transform: scale(.96); }
 /* Home: stoplight replaces cat + random cards; keep store name + Cheese-o-Meter */
-#today.slim #dTitle, #today.slim #spinBtn, #today.slim #fGrade, #today.slim #fDef, #today.slim .pill-row, #today.slim #fDirs, #today.slim #map, #today.slim .source { display: none !important; }
+#today.slim #dTitle, #today.slim #spinBtn, #today.slim #fGrade, #today.slim #fDef, #today.slim .pill-row, #today.slim #fDirs, #today.slim .source { display: none !important; }
 #today.slim #fName { margin-top: 0; }
 .lamp { flex-shrink: 0; box-sizing: border-box; }
+#today.slim #map { width: 280px; max-width: 90%; height: 180px; margin: 10px auto; border-radius: 12px; }
