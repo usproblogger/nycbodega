@@ -21,7 +21,7 @@
       'nav.late': 'Abierto tarde', 'nav.cheese': '🧀 Quesómetro', 'nav.owners': 'Para dueños', 'nav.stock': 'Qué vender', 'nav.stories': '📖 Historias', 'nav.cats': '🐈 Gatos',
       'footer.sources': 'Datos: Departamento de Agricultura y Mercados del Estado de NY (tiendas de alimentos; inspecciones) vía data.ny.gov · Clima: Open-Meteo · Mapas y horarios: © colaboradores de OpenStreetMap',
       'footer.indep': 'Sitio independiente, sin afiliación con el Estado de NY ni con ningún grupo de bodegas.',
-      'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'El corazón de la cuadra',
+      'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'El corazón de la cuadra', 'footer.about': 'Sobre NYC Bodega',
       'grade.none': 'Sin inspección reciente registrada',
       'grade.streak': 'Racha limpia', 'grade.inspected': 'Inspeccionada',
       'err.data': 'El servicio de datos del Estado de NY no responde ahora. Inténtelo de nuevo en un minuto.',
@@ -34,8 +34,9 @@
   function applyI18n(root) {
     (root || document).querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.dataset.i18n;
-      if (STRINGS.en[k] === undefined) STRINGS.en[k] = el.textContent; // markup text is the English default
-      el.textContent = t(k);
+      const html = el.hasAttribute('data-i18n-html'); // our own strings only
+      if (STRINGS.en[k] === undefined) STRINGS.en[k] = html ? el.innerHTML : el.textContent; // markup text is the English default
+      if (html) el.innerHTML = t(k); else el.textContent = t(k);
     });
     (root || document).querySelectorAll('[data-i18n-ph]').forEach(el => {
       const k = el.dataset.i18nPh;
@@ -59,7 +60,7 @@
     header.querySelector('.lang-btn').addEventListener('click', () => setLang(lang === 'en' ? 'es' : 'en'));
     const footer = document.createElement('footer');
     footer.className = 'site-footer';
-    footer.innerHTML = '<div class="wrap"><p data-i18n="footer.sources"></p><p data-i18n="footer.indep"></p><p data-i18n="footer.copy"></p></div>';
+    footer.innerHTML = '<div class="wrap"><p data-i18n="footer.sources"></p><p data-i18n="footer.indep"></p><p data-i18n="footer.copy"></p><p><a href="about.html" data-i18n="footer.about">About NYC Bodega</a></p></div>';
     document.body.append(footer);
     applyI18n();
   }
