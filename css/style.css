@@ -310,3 +310,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; } body > main {
 .tag-pick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
 .tag-btn { font-size: .85rem; padding: 5px 10px; } .tag-btn.sent { opacity: .55; }
 .tag-msg { width: 100%; text-align: center; }
+/* Cats wall */
+.cat-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.cat-wall > p { grid-column: 1 / -1; text-align: center; }
+.cat-tile { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cat-tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.cat-tile figcaption { padding: 6px 8px; display: flex; flex-direction: column; font-size: .9rem; }
+.cat-prev { max-width: 220px; border-radius: 12px; display: block; margin: 6px auto; }
+.cats h2 { text-align: center; }

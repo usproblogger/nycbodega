@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodega Cats Wall · NYC Bodega</title>
+<meta name="description" content="The working cats of New York's corner stores, sent in by the people who know them.">
+<meta property="og:title" content="Bodega Cats Wall · Heart of the Block">
+<meta name="theme-color" content="#c8372d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<link rel="stylesheet" href="css/style.css?v=42">
+</head>
+<body>
+<main class="wrap cats">
+  <section class="hero">
+    <h1 class="botd-title"><span class="sign" data-i18n="c.title">Bodega Cats Wall</span></h1>
+    <p class="muted" data-i18n="c.tag">Not on the payroll, still running the place. Meet the cats behind the counters.</p>
+  </section>
+  <section class="card featured">
+    <div id="wall" class="cat-wall"><p class="small muted">Loading cats…</p></div>
+  </section>
+  <section class="card featured" aria-labelledby="upT">
+    <h2 id="upT" data-i18n="c.up">Spotted a bodega cat?</h2>
+    <p class="small muted" data-i18n="c.upsub">Send a photo. Please ask the store first, and keep people out of the shot. We check every photo before it goes up.</p>
+    <form id="catForm" class="story-form">
+      <label><span data-i18n="c.f.photo">Photo</span><input type="file" name="photo" accept="image/*" required></label>
+      <img id="prev" class="cat-prev" alt="" hidden>
+      <label><span data-i18n="c.f.name">Cat's name (if you know it)</span><input name="name" maxlength="40"></label>
+      <label><span data-i18n="c.f.bodega">Bodega name</span><input name="bodega" required maxlength="100"></label>
+      <label><span data-i18n="c.f.boro">Borough</span><select name="borough"><option>Manhattan</option><option>Brooklyn</option><option>Queens</option><option>Bronx</option><option>Staten Island</option></select></label>
+      <button type="submit" data-i18n="c.f.send">Send my cat</button>
+      <p id="catMsg" class="small" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<script src="js/config.js?v=10"></script>
+<script src="js/common.js?v=7"></script>
+<script src="js/cats.js?v=1"></script>
+</body>
+</html>
