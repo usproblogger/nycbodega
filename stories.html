@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodega Stories · NYC Bodega</title>
+<meta name="description" content="Stories from New York's corner stores: bodega news from around the city and stories sent in by owners and regulars.">
+<meta property="og:title" content="Bodega Stories · Heart of the Block">
+<meta name="theme-color" content="#c8372d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥪</text></svg>">
+<link rel="stylesheet" href="css/style.css?v=40">
+</head>
+<body>
+<main class="wrap stories">
+  <section class="hero">
+    <h1 class="botd-title"><span class="sign" data-i18n="st.title">Bodega Stories</span></h1>
+    <p class="muted" data-i18n="st.tag">Every corner store has a story. The owner who knows your order, the cat that runs the place, the night the bodega was the only light on the block.</p>
+  </section>
+  <section class="card featured" aria-labelledby="blockT">
+    <h2 id="blockT" data-i18n="st.block">From the block</h2>
+    <div id="community"><p class="small muted">Loading stories…</p></div>
+  </section>
+  <section class="card featured" aria-labelledby="tellT">
+    <h2 id="tellT" data-i18n="st.tell">Tell your story</h2>
+    <p class="small muted" data-i18n="st.tellsub">Owners and regulars welcome. We read every story before it goes up.</p>
+    <form id="storyForm" class="story-form">
+      <label><span data-i18n="st.f.bodega">Bodega name</span><input name="bodega" required maxlength="100" placeholder="Esquina Deli"></label>
+      <label><span data-i18n="st.f.boro">Borough</span><select name="borough"><option>Manhattan</option><option>Brooklyn</option><option>Queens</option><option>Bronx</option><option>Staten Island</option></select></label>
+      <label><span data-i18n="st.f.name">Your first name (optional)</span><input name="name" maxlength="40"></label>
+      <label><span data-i18n="st.f.story">Your story</span><textarea name="story" required minlength="20" maxlength="1200" rows="6"></textarea></label>
+      <button type="submit" data-i18n="st.f.send">Send my story</button>
+      <p id="formMsg" class="small" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="card featured" aria-labelledby="newsT">
+    <h2 id="newsT" data-i18n="st.news">Bodegas in the news</h2>
+    <ul id="news" class="news-list"><li class="small muted">Loading…</li></ul>
+    <p class="small muted" data-i18n="st.newssrc">Headlines link to the original publishers. Updated daily from Google News.</p>
+  </section>
+</main>
+<script src="js/config.js?v=10"></script>
+<script src="js/common.js?v=6"></script>
+<script src="js/stories.js?v=1"></script>
+</body>
+</html>

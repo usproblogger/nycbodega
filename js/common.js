@@ -7,7 +7,7 @@
   const STRINGS = {
     en: {
       'nav.home': 'Home', 'nav.finder': 'Finder', 'nav.grades': 'Grades', 'nav.today': 'Bodega of the Day',
-      'nav.late': 'Open Late', 'nav.cheese': '🧀 Cheese-o-Meter', 'nav.owners': 'For owners', 'nav.stock': 'What to Stock',
+      'nav.late': 'Open Late', 'nav.cheese': '🧀 Cheese-o-Meter', 'nav.owners': 'For owners', 'nav.stock': 'What to Stock', 'nav.stories': '📖 Stories',
       'footer.sources': 'Data: NY State Dept. of Agriculture & Markets (Retail Food Stores; Food Safety Inspections) via data.ny.gov · Weather: Open-Meteo · Maps & hours: © OpenStreetMap contributors',
       'footer.indep': 'Independent site, not affiliated with NY State or any bodega group.',
       'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'Heart of the Block',
@@ -18,7 +18,7 @@
     },
     es: {
       'nav.home': 'Inicio', 'nav.finder': 'Buscador', 'nav.grades': 'Inspecciones', 'nav.today': 'Bodega del Día',
-      'nav.late': 'Abierto tarde', 'nav.cheese': '🧀 Quesómetro', 'nav.owners': 'Para dueños', 'nav.stock': 'Qué vender',
+      'nav.late': 'Abierto tarde', 'nav.cheese': '🧀 Quesómetro', 'nav.owners': 'Para dueños', 'nav.stock': 'Qué vender', 'nav.stories': '📖 Historias',
       'footer.sources': 'Datos: Departamento de Agricultura y Mercados del Estado de NY (tiendas de alimentos; inspecciones) vía data.ny.gov · Clima: Open-Meteo · Mapas y horarios: © colaboradores de OpenStreetMap',
       'footer.indep': 'Sitio independiente, sin afiliación con el Estado de NY ni con ningún grupo de bodegas.',
       'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'El corazón de la cuadra',
@@ -49,7 +49,7 @@
   /* ---------------- layout ---------------- */
   function renderChrome(active) {
     const nav = [['index.html', 'nav.home', 'home'], ['finder.html', 'nav.finder', 'finder'], ['grades.html', 'nav.grades', 'grades'],
-      ['late.html', 'nav.late', 'late'], ['cheese-o-meter.html', 'nav.cheese', 'cheese'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock']];
+      ['late.html', 'nav.late', 'late'], ['cheese-o-meter.html', 'nav.cheese', 'cheese'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock'], ['stories.html', 'nav.stories', 'stories']];
     const header = document.createElement('header');
     header.className = 'site-header';
     header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">🥪</span> NYC Bodega<span class="logo-tag" data-i18n="brand.tag">Heart of the Block</span></a>' +
