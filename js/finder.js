@@ -149,7 +149,7 @@
       }));
       current = { stores: near, origin: pos, label: `best within ½ mile of ${where === 'you' ? 'you' : '“' + where + '”'}, ranked by Cheese-o-Meter`, ranked: true };
       $('bodegaOnly').checked = true; $('gradeFilter').value = '';
-      statusEl.innerHTML = near.length ? '<p class="notice small">🧀 Ranked by Cheese-o-Meter: grade 20% · stars 25% · number of reviews 30% · price 5% · city complaints 20%.</p>' : '';
+      statusEl.innerHTML = near.length ? '<p class="notice small">🧀 Ranked by the Cheese-o-Meter: inspection grade, Google stars, how many people reviewed it, price and city complaints. <a href="cheese-o-meter.html">How it works</a></p>' : '';
       if (!near.length) N.msg(statusEl, 'No bodegas found within half a mile of you.');
       render();
     } catch (e) { N.msg(statusEl, e.message || N.t('err.data'), 'error'); }

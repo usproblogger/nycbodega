@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Cheese-o-Meter works · NYC Bodega</title>
+<meta name="description" content="The Cheese-o-Meter rates every NYC bodega from 1 to 5 cheese using state inspection grades, Google reviews, prices and city complaints. Here's what goes into it.">
+<meta name="theme-color" content="#c8372d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧀</text></svg>">
+<link rel="stylesheet" href="css/style.css?v=15">
+</head>
+<body>
+<main class="wrap">
+  <section class="card" style="text-align:center">
+    <h1 class="botd-title"><span class="sign">The Cheese-o-Meter</span></h1>
+    <div class="cm-hero" aria-hidden="true">🧀🧀🧀🧀🧀</div>
+    <p class="cm-lead">One score from 1 to 5 cheese that tells you, at a glance, whether a bodega is worth the walk.</p>
+    <p class="muted">You'll see it on every store in the Finder, in Grades, on the Random Bodega, and it's what ranks 🏆 Best Bodega Near Me.</p>
+  </section>
+
+  <section class="card">
+    <h2>🍳 The five ingredients</h2>
+    <p>Like any good chopped cheese, it's all about what goes on the grill. Every store gets a score from 1 to 5 in each of these:</p>
+    <div class="cm-grid">
+      <div class="cm-ing"><div class="cm-ico">🅰️</div><h3>Inspection grade</h3><p>The store's latest NY State food safety grade. An A is a clean kitchen; a C means the inspector found real problems.</p></div>
+      <div class="cm-ing"><div class="cm-ico">⭐</div><h3>Stars</h3><p>What customers say on Google. A 5-star rating from three people counts for less than a 4.5 from three hundred.</p></div>
+      <div class="cm-ing"><div class="cm-ico">👥</div><h3>How many people reviewed it</h3><p>The neighborhood favorite with hundreds of reviews has earned it. A store nobody has reviewed yet can't score high, no matter how clean it is.</p></div>
+      <div class="cm-ing"><div class="cm-ico">💲</div><h3>Price</h3><p>Cheaper is better. Google's price level, or what visitors like you vote with the cheese buttons.</p></div>
+      <div class="cm-ing"><div class="cm-ico">📋</div><h3>City complaints</h3><p>Complaints filed with NYC's consumer protection office in the last two years. Overcharging hurts more than anything else.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🤫 The secret recipe</h2>
+    <p>How much of each ingredient goes in is our secret, like the guy at the grill who won't tell you what's in the sauce. Here's what we can say:</p>
+    <ul class="cm-list">
+      <li>👥 <b>Popularity and reviews carry the most weight.</b> The places the neighborhood keeps coming back to rise to the top.</li>
+      <li>🅰️ <b>A clean grade matters</b>, and so does a clean record with the city.</li>
+      <li>🚫 <b>Overcharging is the fastest way to lose cheese.</b></li>
+      <li>💲 <b>Price is a tiebreaker</b>, not the whole story.</li>
+      <li>❔ <b>Missing info isn't free cheese.</b> No inspection or no reviews scores low; no price info counts as average.</li>
+      <li>🔒 <b>Nobody can buy a better score.</b> It's all public data and visitor votes.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🧀 Reading the meter</h2>
+    <table class="cm-scale">
+      <tbody>
+        <tr><td class="cm-c">🧀🧀🧀🧀 4+</td><td><b>Neighborhood legend.</b> Clean, loved and fairly priced. Go.</td></tr>
+        <tr><td class="cm-c">🧀🧀🧀 3 to 4</td><td><b>Solid corner store.</b> Good bet for a snack run.</td></tr>
+        <tr><td class="cm-c">🧀🧀 2 to 3</td><td><b>Unknown or so-so.</b> Often a store too new or quiet to have reviews. Go see for yourself, then vote on price.</td></tr>
+        <tr><td class="cm-c">🧀 under 2</td><td><b>Proceed with caution.</b> Low grade, complaints, or both.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>📚 Where the data comes from</h2>
+    <ul class="cm-list small">
+      <li>Inspection grades: NY State Department of Agriculture and Markets, Retail Food Store Inspections (open data).</li>
+      <li>Complaints: NYC Department of Consumer and Worker Protection, Consumer Complaints (NYC Open Data).</li>
+      <li>Stars, review counts and price level: Google, looked up live when you open a store. We never store Google's ratings.</li>
+      <li>Price votes: visitors on this site.</li>
+    </ul>
+    <p class="small muted">The Cheese-o-Meter is an independent guide for fun and convenience, not an official rating. Data can lag; a store may have changed owners or improved since its last inspection.</p>
+    <p><a class="btn" href="finder.html">🏆 Find the best bodega near you</a></p>
+  </section>
+</main>
+<script src="js/config.js?v=10"></script>
+<script src="js/common.js?v=4"></script>
+<script src="js/cheesepage.js?v=1"></script>
+</body>
+</html>

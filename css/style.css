@@ -194,3 +194,13 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .cat-title { text-align: center; font-size: 1.5rem; font-weight: 900; color: #c8372d; margin-top: 4px; }
 #voteYes, #voteNo { font-size: 1.15rem; padding: 10px 16px; }
 @media (max-width: 480px) { .cheese-title { font-size: 1.35rem; } .cheese-icons.big { font-size: 2rem; letter-spacing: 2px; } .com-total { font-size: 1.8rem; } }
+/* Cheese-o-Meter explainer page */
+.cm-hero { font-size: 3rem; letter-spacing: 6px; margin: 6px 0; }
+.cm-lead { font-size: 1.25rem; font-weight: 800; color: #c8372d; }
+.cm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.cm-ing { background: #fff8e6; border: 2px solid #f2b705; border-radius: 14px; padding: 12px; }
+.cm-ing h3 { margin: 4px 0; color: #c8372d; } .cm-ing p { margin: 0; font-size: .95rem; }
+.cm-ico { font-size: 2.2rem; }
+.cm-list { padding-left: 0; list-style: none; } .cm-list li { margin: 8px 0; }
+.cm-scale { width: 100%; border-collapse: collapse; } .cm-scale td { padding: 8px; border-bottom: 1px solid #e3d9c0; vertical-align: top; }
+.cm-c { white-space: nowrap; font-weight: 900; color: #c8372d; }

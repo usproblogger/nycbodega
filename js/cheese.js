@@ -157,14 +157,14 @@
     let h = `<div class="com-head"><span class="cheese-title">Cheese-o-Meter</span> ${cheese5(sc.total)} <span class="com-total">${sc.total.toFixed(1)}<small>/5</small></span></div>`;
     h += '<table class="com-parts small"><tbody>';
     const g = store.g, nrev = (g && g.userRatingCount) || 0, cm = store.complaints || [];
-    h += `<tr><td>🅰️ Inspection grade <span class="muted">20%</span></td><td>${bar(sc.parts.grade)}</td><td class="muted">${gr ? 'Grade ' + esc(gr) : 'No inspection on file'}</td></tr>`;
-    h += `<tr><td>⭐ Stars <span class="muted">25%</span></td><td>${bar(sc.parts.quality)}</td><td class="muted">${qualityText(g)}</td></tr>`;
-    h += `<tr><td>👥 Number of reviews <span class="muted">30%</span></td><td>${bar(sc.parts.popular)}</td><td class="muted">${nrev ? nrev.toLocaleString() + ' Google review' + (nrev === 1 ? '' : 's') : 'No reviews yet'}</td></tr>`;
+    h += `<tr><td>🅰️ Inspection grade</td><td>${bar(sc.parts.grade)}</td><td class="muted">${gr ? 'Grade ' + esc(gr) : 'No inspection on file'}</td></tr>`;
+    h += `<tr><td>⭐ Stars</td><td>${bar(sc.parts.quality)}</td><td class="muted">${qualityText(g)}</td></tr>`;
+    h += `<tr><td>👥 Number of reviews</td><td>${bar(sc.parts.popular)}</td><td class="muted">${nrev ? nrev.toLocaleString() + ' Google review' + (nrev === 1 ? '' : 's') : 'No reviews yet'}</td></tr>`;
     let ptxt = 'No price info yet (counts as middle)';
     if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); ptxt = `${'🧀'.repeat(l)} ${LABELS[l]}${cl.src === 'votes' ? ` · ${cl.lvl.toFixed(1)} from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google'}`; }
-    h += `<tr><td>💲 Price <span class="muted">5%</span></td><td>${bar(sc.parts.price)}</td><td class="muted">${ptxt}</td></tr>`;
+    h += `<tr><td>💲 Price</td><td>${bar(sc.parts.price)}</td><td class="muted">${ptxt}</td></tr>`;
     const ctxt = cm.length ? `${cm.length} city complaint${cm.length === 1 ? '' : 's'} in 2 years: ${esc([...new Set(cm.map(c => c.code))].join(', '))}` : 'No city complaints in 2 years';
-    h += `<tr><td>📋 Complaints <span class="muted">20%</span></td><td>${bar(sc.parts.complaints)}</td><td class="muted">${ctxt}</td></tr>`;
+    h += `<tr><td>📋 Complaints</td><td>${bar(sc.parts.complaints)}</td><td class="muted">${ctxt}</td></tr>`;
     h += '</tbody></table><div class="small muted">Busier, better reviewed, cleaner and complaint-free = more cheese. Complaints: NYC consumer complaints (overcharging counts double).</div>';
     if (SITE_CONFIG.CHEESE_API_URL) {
       h += '<div class="cheese-vote small">Your price vote: ';
