@@ -25,11 +25,12 @@
       <p class="small"><b>📍 ${esc(addr)}</b></p>
       <div class="mini-map" style="height:200px;border-radius:12px;margin:6px 0" hidden></div>
       ${CheeseMeter.placeLinks(name, addr, e.coords)}
-      <div class="cheese-meter" hidden></div></div></details>`;
+      <div class="cheese-meter" hidden></div><div class="tag-slot"></div></div></details>`;
     const det = el.querySelector('details');
     det.addEventListener('toggle', () => {
       if (!det.open) return;
       CheeseMeter.render(det.querySelector('.cheese-meter'), { name, address: addr, coords: e.coords, grade: e });
+      const ts = det.querySelector('.tag-slot'); if (window.StoreTags && !ts.dataset.done) { ts.dataset.done = '1'; StoreTags.render(ts, { name, address: addr }); }
       const mEl = det.querySelector('.mini-map');
       if (e.coords && !mEl.dataset.done) {
         mEl.hidden = false; mEl.dataset.done = '1';

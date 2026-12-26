@@ -29,12 +29,13 @@
         ${g ? `<div class="small"><b>Latest inspection (${esc(N.fmtDate(g.latest.date))}):</b></div>${N.deficiencyList(g)}` : `<p class="small muted">${esc(N.t('grade.none'))}.</p>`}
         <p class="small muted">Licensed as ${esc(N.titleCase(st.entity_name))}${st.square_footage ? ` · ${Number(st.square_footage).toLocaleString()} sq ft` : ''} · License ${esc(st.license_number)}</p>
         ${CheeseMeter.placeLinks(name, addr, st._coords)}
-        <div class="cheese-meter" hidden></div>
+        <div class="cheese-meter" hidden></div><div class="tag-slot"></div>
       </div></details>`;
     const det = li.querySelector('details');
     det.addEventListener('toggle', () => {
       if (det.open) {
         CheeseMeter.render(det.querySelector('.cheese-meter'), meta);
+        const ts = det.querySelector('.tag-slot'); if (window.StoreTags && !ts.dataset.done) { ts.dataset.done = '1'; StoreTags.render(ts, { name, address: addr }); }
         const m = markers.get(i); if (m && map) m.openPopup();
       }
     });
