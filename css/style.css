@@ -222,3 +222,11 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .recipe-card h3 { margin: 0 0 8px; color: #c8372d; }
 .rc-f { font-weight: 900; background: #ffe066; padding: 6px 8px; border-radius: 4px; }
 @keyframes pop { from { transform: scale(.6) rotate(-6deg); opacity: 0; } to { transform: scale(1) rotate(-1.2deg); opacity: 1; } }
+/* recipe card fixes */
+.safe { display: block; }
+.safe-door { display: inline-block; }
+.recipe-card { width: min(560px, 100%); margin: 0 auto; box-sizing: border-box; background-image: none; line-height: 1.5; font-size: .95rem; }
+.recipe-card ul { padding-left: 18px; margin: 8px 0; } .recipe-card li { margin: 4px 0; }
+.rc-f { padding: 8px 10px; line-height: 1.4; }
+.recipe-card h3 { font-family: inherit; display: flex; align-items: center; gap: 6px; }
+.recipe-card .safe-try { margin-top: 6px; }
