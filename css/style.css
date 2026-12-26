@@ -318,3 +318,4 @@ body { min-height: 100vh; display: flex; flex-direction: column; } body > main {
 .cat-tile figcaption { padding: 6px 8px; display: flex; flex-direction: column; font-size: .9rem; }
 .cat-prev { max-width: 220px; border-radius: 12px; display: block; margin: 6px auto; }
 .cats h2 { text-align: center; }
+.tiny{font-size:.72rem}.cat-tile .tiny a{color:inherit}

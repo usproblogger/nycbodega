@@ -1,0 +1,68 @@
+{
+ "note": "Free-licensed photos from Wikimedia Commons; credit and license shown on each.",
+ "items": [
+  {
+   "cat": "",
+   "bodega": "1st Avenue Gourmet & Deli",
+   "borough": "Manhattan (Yorkville)",
+   "img": "images/cats/cat01.jpg",
+   "credit": "Deans Charbal",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:(2026-03-08)_Bodega_cat_at_1st_Avenue_Gourmet_%26_Deli,_741_1st_Ave,_Yorkville,_Manhattan,_New_York_01.jpg"
+  },
+  {
+   "cat": "",
+   "bodega": "A New York bodega",
+   "borough": "New York City",
+   "img": "images/cats/cat02.jpg",
+   "credit": "Billie Grace Ward from New York, USA",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bodega_Cat,_NYC_(28993276713).jpg"
+  },
+  {
+   "cat": "",
+   "bodega": "A Greenpoint bodega",
+   "borough": "Brooklyn",
+   "img": "images/cats/cat03.jpg",
+   "credit": "Seth Werkheiser",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bodega_Cat_Greenpoint_(2011;_cropped2024).jpg"
+  },
+  {
+   "cat": "",
+   "bodega": "A New York bodega",
+   "borough": "New York City",
+   "img": "images/cats/cat04.jpg",
+   "credit": "Randombioperson",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bodega_cat.jpg"
+  },
+  {
+   "cat": "",
+   "bodega": "Heavenly Market IV",
+   "borough": "Manhattan (East Harlem)",
+   "img": "images/cats/cat05.jpg",
+   "credit": "Deans Charbal",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bodega_cat_at_Heavenly_Market_IV,_1760_3rd_Avenue,_2024-06-27,_East_Harlem,_Manhattan,_New_York_01.jpg"
+  },
+  {
+   "cat": "Cookie",
+   "bodega": "A New York bodega",
+   "borough": "New York City",
+   "img": "images/cats/cat07.jpg",
+   "credit": "RealMan123456",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cookie_The_Bodega_Cat.jpg"
+  },
+  {
+   "cat": "",
+   "bodega": "Lexington Ave near 110th St",
+   "borough": "Manhattan (East Harlem)",
+   "img": "images/cats/cat08.jpg",
+   "credit": "Deans Charbal",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:White_bodega_cat_outside_in_the_sun,_east_sidewalk_of_Lexington_Avenue_between_110th_and_111th_St,_East_Harlem,_Manhattan.jpg"
+  }
+ ]
+}
