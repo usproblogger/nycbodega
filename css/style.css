@@ -297,3 +297,4 @@ body { min-height: 100vh; display: flex; flex-direction: column; } body > main {
 .my-sign { background: #e63973 !important; color: #fff; }
 .my-card { text-align: center; }
 .heart-btn { margin: 6px 0; } .heart-btn.on { border-color: #e63973; color: #e63973; }
+.open-badge { display: inline-block; font-size: .8rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin: 4px 0; } .open-badge.on { background: #e3f7ea; color: #1f7a45; } .open-badge.off { background: #fde8e8; color: #b42318; }
