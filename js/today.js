@@ -68,6 +68,7 @@
   }
   let curKey = '';
   ['voteYes', 'voteNo'].forEach(id => $(id).addEventListener('click', () => { if (!curKey) return; localStorage.setItem('nycb.cat.' + curKey, id === 'voteYes' ? 'yes' : 'no'); votes(curKey); }));
-  $('spinBtn').addEventListener('click', show);
-  show();
+  $('spinBtn').addEventListener('click', () => { $('today').hidden = false; show(); });
+  const sec = $('today');
+  if (sec && sec.classList.contains('slim')) sec.hidden = true; else show();
 })();

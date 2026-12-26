@@ -77,10 +77,10 @@ NYCB.addStrings({
 });
 NYCB.renderChrome('home');
 NYCB.renderWeather(document.getElementById('weather'));
-document.getElementById('lampSpin').addEventListener('click', () => document.getElementById('spinBtn').click());
+document.getElementById('lampSpin').addEventListener('click', e => { e.preventDefault(); document.getElementById('spinBtn').click(); document.getElementById('today').scrollIntoView({behavior:'smooth'}); });
 document.getElementById('lampCat').addEventListener('click', () => document.getElementById('voteYes').click());
 </script>
 <script src="js/cheese.js?v=22"></script>
-<script src="js/today.js?v=16"></script>
+<script src="js/today.js?v=17"></script>
 </body>
 </html>
