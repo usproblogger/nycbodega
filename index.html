@@ -19,7 +19,7 @@
     <div class="weather-line" id="weather" aria-live="polite">Loading tonight's weather…</div>
   </section>
   <nav class="stoplight" aria-label="Jump to">
-    <a class="lamp red" href="finder.html?best=1"><span class="lamp-e">🏆</span><span class="lamp-t">Near Me</span></a>
+    <a class="lamp red" href="#bTitle" id="lampBest"><span class="lamp-e">🏆</span><span class="lamp-t">Near Me</span></a>
     <a class="lamp yellow" href="#today" id="lampCat"><span class="lamp-e">🐈</span><span class="lamp-t">Bodega Cat</span></a>
     <a class="lamp green" href="#today" id="lampSpin"><span class="lamp-e">🎲</span><span class="lamp-t">Random Bodega</span></a>
   </nav>
@@ -77,8 +77,14 @@ NYCB.addStrings({
 });
 NYCB.renderChrome('home');
 NYCB.renderWeather(document.getElementById('weather'));
-document.getElementById('lampSpin').addEventListener('click', e => { e.preventDefault(); document.getElementById('spinBtn').click(); document.getElementById('today').scrollIntoView({behavior:'smooth'}); });
-document.getElementById('lampCat').addEventListener('click', () => document.getElementById('voteYes').click());
+(function () {
+  const $ = id => document.getElementById(id);
+  const best = document.querySelector('.best-card'), cat = $('catCard'), today = $('today');
+  function only(show) { [best, cat, today].forEach(el => { el.hidden = !show.includes(el); }); show[0].scrollIntoView({ behavior: 'smooth' }); }
+  $('lampBest').addEventListener('click', e => { e.preventDefault(); only([best]); });
+  $('lampCat').addEventListener('click', e => { e.preventDefault(); const had = !!$('fName').textContent; only([cat, today]); if (!had) $('spinBtn').click(); });
+  $('lampSpin').addEventListener('click', e => { e.preventDefault(); $('spinBtn').click(); only([today]); });
+})();
 </script>
 <script src="js/cheese.js?v=22"></script>
 <script src="js/today.js?v=17"></script>
