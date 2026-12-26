@@ -183,3 +183,14 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .header-row .lang-btn { grid-column: 3; justify-self: end; }
 @media (max-width: 420px) { .header-row .logo { font-size: 1.1rem; } .header-row .lang-btn { padding: 5px 9px; font-size: .78rem; } }
 .nav a:first-child { margin-left: auto; } .nav a:last-child { margin-right: auto; }
+
+/* Bigger, bolder Cheese-o-Meter and cat (Alex, 2026-12-25) */
+.cheese-title { font-size: 1.7rem; font-weight: 900; color: #c8372d; text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 0 #f2b705; margin-right: 6px; }
+.cheese-icons.big { font-size: 2.6rem; letter-spacing: 4px; }
+.com-total { font-size: 2.2rem; color: #c8372d; }
+.cheese-btn { font-size: 1.35rem; padding: 6px 10px; }
+.score-chip { font-size: 1.05rem; font-weight: 900; }
+.cat-big { font-size: 4rem; line-height: 1; text-align: center; margin-top: 14px; }
+.cat-title { text-align: center; font-size: 1.5rem; font-weight: 900; color: #c8372d; margin-top: 4px; }
+#voteYes, #voteNo { font-size: 1.15rem; padding: 10px 16px; }
+@media (max-width: 480px) { .cheese-title { font-size: 1.35rem; } .cheese-icons.big { font-size: 2rem; letter-spacing: 2px; } .com-total { font-size: 1.8rem; } }
