@@ -255,3 +255,7 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .best-where { display: flex; gap: 6px; margin: 10px auto 4px; max-width: 460px; }
 .best-where input { flex: 1; min-width: 0; padding: 10px 12px; border: 2px solid #e3d9c0; border-radius: 10px; font-size: 1rem; }
 .best-where button { padding: 10px 16px; font-weight: 800; background: #f2b705; color: #1d1d1d; }
+/* Best card = same look as Random Bodega */
+.best-card { text-align: center; }
+.best-card .best-go { text-decoration: none; }
+.best-where button { background: var(--red, #c8372d); color: #fff; }

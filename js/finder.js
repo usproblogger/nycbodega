@@ -138,7 +138,7 @@
       statusEl.innerHTML = '<p class="notice">Scoring the bodegas around you: grades, reviews and prices…</p>';
       listEl.innerHTML = ''; countEl.textContent = '';
       const [res, places] = await Promise.all([N.storesWithGrades({ circle: [pos[0], pos[1], 800] }), CheeseMeter.nearby(pos, 800).catch(() => [])]);
-      const CHAINS = /\b(HUDSON|DUANE READE|CVS|WALGREENS|RITE AID|ALDI|WHOLE FOODS|GENJI|TARGET|TRADER JOE|KEY FOOD|C TOWN|CTOWN|FOODTOWN|STOP & SHOP|STARBUCKS|DUNKIN)\b/;
+      const CHAINS = /\b(7[- ]?ELEVEN|SEVEN ELEVEN|HUDSON|DUANE READE|CVS|WALGREENS|RITE AID|ALDI|WHOLE FOODS|GENJI|TARGET|TRADER JOE|KEY FOOD|C TOWN|CTOWN|FOODTOWN|STOP & SHOP|STARBUCKS|DUNKIN)\b/;
       let near = res.stores.filter(s => s._coords && N.isBodegaish(s) && !CHAINS.test(((s.dba_name || '') + ' ' + (s.entity_name || '')).toUpperCase()))
         .sort((a, b) => N.distM(pos, a._coords) - N.distM(pos, b._coords)).slice(0, 12);
       await Promise.all(near.map(async st => {
