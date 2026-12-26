@@ -263,3 +263,7 @@ table.hours tr.today td { font-weight: 800; background: #fff8e0; }
 .cat-card { text-align: center; }
 .cat-card .vote { justify-content: center; }
 .cat-card .cat-big { margin-top: 0; }
+/* Home stoplight signs: red, yellow, green */
+.best-card .botd-title .sign { background: #d62828; color: #fff; }
+.cat-card .botd-title .sign { background: #f6c400; color: #222; }
+#today .botd-title .sign { background: #1f9d55; color: #fff; }
