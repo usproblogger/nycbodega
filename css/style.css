@@ -538,3 +538,7 @@ body.lb-open { overflow: hidden; }
 .ex-engraving img { width: 100%; height: auto; display: block; border: 6px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.25); box-sizing: border-box; cursor: zoom-in; }
 .ex-engraving figcaption { margin-top: 4px; font-size: .72rem; color: #8a7a5a; text-align: center; }
 .exhibit.ex-medieval h2 { font-family: "Palatino Linotype", Palatino, Georgia, serif; }
+/* History: painted ancestor portraits */
+.exhibit.ex-paint { grid-template-columns: 1fr; }
+.ex-paint .ex-engraving img { border: 10px solid #6b4a24; outline: 2px solid #c9a24a; outline-offset: -6px; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+@media (min-width: 700px) { .exhibit.ex-paint { grid-template-columns: 1fr 1.1fr; align-items: center; } .exhibit.ex-paint:nth-of-type(even) .ex-engraving { order: 2; } }
