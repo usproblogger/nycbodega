@@ -49,7 +49,7 @@
 
   /* ---------------- layout ---------------- */
   function renderChrome(active) {
-    const nav = [['index.html', 'nav.home', 'home'], ['finder.html', 'nav.finder', 'finder'], ['grades.html', 'nav.grades', 'grades'],
+    const nav = [['index.html', 'nav.home', 'home'], ['grades.html', 'nav.grades', 'grades'],
       ['late.html', 'nav.late', 'late'], ['cheese-o-meter.html', 'nav.cheese', 'cheese'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock'], ['stories.html', 'nav.stories', 'stories']];
     const header = document.createElement('header');
     header.className = 'site-header';
