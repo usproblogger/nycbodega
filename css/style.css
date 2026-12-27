@@ -550,6 +550,6 @@ body.lb-open { overflow: hidden; }
 @media (min-width: 700px) { .exhibit.ex-paint .ex-engraving, .exhibit.ex-paint:nth-of-type(even) .ex-engraving, .exhibit:nth-of-type(even) img { order: 0 !important; } .exhibit.ex-paint { grid-template-columns: 260px 1fr; } .exhibit.ex-paint:first-of-type { grid-template-columns: 1fr 1fr; } }
 .ex-paint .ex-engraving img[src*=".png"] { margin: 0; }
 @media (max-width: 699px) { .exhibit.ex-paint { grid-template-columns: 120px 1fr; align-items: start; } .ex-paint .ex-engraving img[src*=".png"] { max-width: 120px; } .exhibit.ex-paint:first-of-type { grid-template-columns: 1fr; } }
-.exhibit.exhibit-now { text-align: left; }
-@media (min-width: 700px) { .exhibit.exhibit-now { grid-template-columns: 260px 1fr; } }
-@media (max-width: 699px) { .exhibit.exhibit-now { grid-template-columns: 120px 1fr; align-items: start; } .exhibit.exhibit-now img { max-width: 120px; margin: 0; } }
+.exhibit.ex-plain.exhibit-now { text-align: left; }
+@media (min-width: 700px) { .exhibit.ex-plain.exhibit-now { grid-template-columns: 260px 1fr; } }
+@media (max-width: 699px) { .exhibit.ex-plain.exhibit-now { grid-template-columns: 120px 1fr; align-items: start; } .exhibit.ex-plain.exhibit-now img { max-width: 120px; margin: 0; } }
