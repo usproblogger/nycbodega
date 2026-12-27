@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=59">
+<link rel="stylesheet" href="css/style.css?v=60">
 </head>
 <body class="home-page">
 <main class="wrap home">
@@ -51,11 +51,9 @@
         <div class="say-box"><p class="say" id="say" aria-live="polite" data-i18n="home.say0">Pick a light, boss.</p></div>
       </div>
     </div>
-    <section class="note note-stories" aria-labelledby="hsTitle">
-      <span class="pin pin-blue" aria-hidden="true"></span>
-      <h2 id="hsTitle" class="hs-title">📰 Bodega Stories</h2>
-      <ul class="hs-list" id="hsList"><li class="muted small">Loading headlines…</li></ul>
-      <a class="hs-more" href="stories.html">More stories, or tell yours →</a>
+    <section class="stories-notes" aria-labelledby="hsTitle">
+      <h2 id="hsTitle" class="hs-tag">📰 Bodega Stories</h2>
+      <div class="hs-wall" id="hsList"><p class="note hs-note"><span class="pin" aria-hidden="true"></span>Loading headlines…</p></div>
     </section>
   </section>
   <section class="card featured my-card" id="myCard" hidden aria-label="My Bodega"><h3 class="botd-title"><span class="sign my-sign">❤️ My Bodega</span></h3><div id="myBody"></div></section>
@@ -142,10 +140,12 @@ NYCB.renderWeather(document.getElementById('weather'));
 })();
 (function () {
   const el = document.getElementById('hsList'), N = NYCB;
+  const pins = ['', ' pin-blue', ' pin-green'], tones = ['', ' tone-pink', ' tone-blue'];
   N.fetchJSON('data/news.json?d=' + new Date().toISOString().slice(0, 10)).then(d => {
     const items = ((d && d.items) || []).map((i, k) => (i.id ? i : Object.assign(i, { id: 'n' + k }))).slice(0, 3);
-    el.innerHTML = items.length ? items.map(i => `<li><a href="stories.html?s=${N.esc(i.id)}">${N.esc(i.title)}</a><span class="small muted"> · ${N.esc(i.source)}</span></li>`).join('') : '<li class="muted small">No headlines right now.</li>';
-  }).catch(() => { el.innerHTML = '<li class="muted small">Headlines could not load.</li>'; });
+    el.innerHTML = items.map((i, k) => `<a class="note hs-note${tones[k % 3]}" href="stories.html?s=${N.esc(i.id)}"><span class="pin${pins[k % 3]}" aria-hidden="true"></span><span class="hs-h">${N.esc(i.title)}</span><span class="hs-src">${N.esc(i.source)}</span></a>`).join('')
+      + '<a class="note hs-note hs-more-note" href="stories.html"><span class="pin pin-blue" aria-hidden="true"></span><span class="hs-h">More stories, or tell yours →</span></a>';
+  }).catch(() => { el.innerHTML = '<a class="note hs-note hs-more-note" href="stories.html"><span class="pin" aria-hidden="true"></span><span class="hs-h">Bodega Stories →</span></a>'; });
 })();
 </script>
 <script src="js/cheese.js?v=24"></script>
