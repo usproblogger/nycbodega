@@ -25,9 +25,14 @@
       const cats = (d && d.cats) || [];
       let seed = []; try { seed = (await N.fetchJSON('data/cats-seed.json?v=1')).items || []; } catch (e) { /* none */ }
       cats.push(...seed);
-      el.innerHTML = cats.length ? cats.map(c => `<figure class="cat-tile"><img src="${esc(c.img)}" alt="${esc(c.cat || 'Bodega cat')} at ${esc(c.bodega)}" loading="lazy">
-        <figcaption><b>${esc(c.cat || 'Unnamed boss')}</b><span class="small muted">${esc(c.bodega)}${c.borough ? ' · ' + esc(c.borough) : ''}</span>${c.credit ? `<span class="tiny muted">📷 <a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.credit)}</a>, ${esc(c.license)}</span>` : ''}</figcaption></figure>`).join('')
+      el.innerHTML = cats.length ? cats.map(c => `<figure class="cat-tile"><img data-i="${cats.indexOf(c)}" src="${esc(c.img)}" alt="${esc(c.cat || 'Bodega cat')} at ${esc(c.bodega)}" loading="lazy">
+        <figcaption><b>${esc(c.cat || 'Unnamed boss')}</b><span class="small muted">${esc(c.bodega)}${c.borough ? ' · ' + esc(c.borough) : ''}</span>${c.credit ? (onHome ? `<span class="tiny muted">📷 ${esc(c.credit)}, ${esc(c.license)}</span>` : `<span class="tiny muted">📷 <a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.credit)}</a>, ${esc(c.license)}</span>`) : ''}</figcaption></figure>`).join('')
         : '<p class="muted">🐈 The wall is empty. The first cat gets the best spot.</p>';
+      el.onclick = e => {
+        const im = e.target.closest('img[data-i]'); if (!im) return;
+        const c = cats[+im.dataset.i];
+        N.lightbox(c.img, im.alt, `<b>${esc(c.cat || 'Unnamed boss')}</b> · ${esc(c.bodega)}${c.borough ? ' · ' + esc(c.borough) : ''}${c.credit ? `<div class="small muted">📷 ${onHome ? esc(c.credit) : `<a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.credit)}</a>`}, ${esc(c.license)}</div>` : ''}${onHome ? '<a class="lb-go" href="cats.html">See all the cats →</a>' : ''}`);
+      };
     } catch (e) { el.innerHTML = '<p class="muted">🐈 The cats are napping. Try again in a minute.</p>'; }
   }
   function resize(file) {

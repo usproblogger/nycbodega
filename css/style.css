@@ -521,3 +521,14 @@ body.history-page { background: #efe4cf; }
 a.mb-photo { text-decoration: none; color: inherit; display: block; }
 .mb-photo .mb-cap { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: .8rem; line-height: 1.25; color: #2b2b2b; }
 .mb-photo .mb-cap span { color: #6b5a3a; }
+/* Cat photo pop-up */
+.lightbox { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.lightbox[hidden] { display: none; }
+.lb-inner { position: relative; max-width: min(92vw, 720px); background: #fff; padding: 10px 10px 14px; border-radius: 4px; box-shadow: 0 12px 30px rgba(0,0,0,.5); text-align: center; }
+.lb-inner img { display: block; max-width: 100%; max-height: 72vh; margin: 0 auto; object-fit: contain; }
+.lb-cap { margin-top: 8px; font-size: .95rem; line-height: 1.35; color: #2b2b2b; }
+.lb-close { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #c8372d; color: #fff; font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.4); }
+.lb-go { display: inline-block; margin-top: 8px; padding: 6px 14px; background: #ffe55c; color: #c8372d; font-weight: 800; text-decoration: none; border-radius: 2px; }
+body.lb-open { overflow: hidden; }
+.cat-tile img, .mb-photo { cursor: zoom-in; }
+.board-cats { cursor: pointer; }

@@ -70,6 +70,24 @@
     applyI18n();
   }
 
+  /* ---------------- photo pop-up (close-up) ---------------- */
+  function lightbox(src, alt, capHtml) {
+    let box = document.getElementById('nycbLightbox');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'nycbLightbox'; box.className = 'lightbox'; box.hidden = true;
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+      box.innerHTML = '<div class="lb-inner"><button class="lb-close" type="button" aria-label="Close">✕</button><img alt=""><div class="lb-cap"></div></div>';
+      document.body.appendChild(box);
+      const close = () => { box.hidden = true; document.body.classList.remove('lb-open'); };
+      box.addEventListener('click', e => { if (e.target === box || e.target.closest('.lb-close')) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+    }
+    const img = box.querySelector('img'); img.src = src; img.alt = alt || '';
+    box.querySelector('.lb-cap').innerHTML = capHtml || '';
+    box.hidden = false; document.body.classList.add('lb-open');
+    box.querySelector('.lb-close').focus();
+  }
+
   /* ---------------- utils ---------------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function titleCase(s) { return String(s || '').toLowerCase().replace(/\b([a-z])/g, m => m.toUpperCase()).replace(/\b(Llc|Inc|Corp|Ny)\b/g, m => m.toUpperCase()); }
@@ -340,7 +358,7 @@
     return L.circleMarker(latlng, { radius: 8, weight: 2, color: '#fff', fillColor: GRADE_COLORS[g] || '#7a7a7a', fillOpacity: 0.95 });
   }
 
-  window.NYCB = { t, addStrings, applyI18n, setLang, getLang: () => lang, renderChrome, esc, titleCase, sqlStr, fmtDate, distM, fmtDist, nyNow, msg,
+  window.NYCB = { lightbox, t, addStrings, applyI18n, setLang, getLang: () => lang, renderChrome, esc, titleCase, sqlStr, fmtDate, distM, fmtDist, nyNow, msg,
     fetchJSON, soql, fetchStores, fetchInspections, groupInspections, buildGradeIndex, matchGrade, storesWithGrades, storeCoords, storeName,
     storeAddress, isBodegaish, gradeBadge, deficiencyList, GRADE_SOURCE, renderWeather, getWeather, WMO, parseQuery, geolocate, zipCenter,
     makeMap, gradeMarker, GRADE_COLORS, inspCounties, normName, normStreet };
