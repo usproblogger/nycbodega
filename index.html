@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=56">
+<link rel="stylesheet" href="css/style.css?v=57">
 </head>
 <body class="home-page">
 <main class="wrap home">
@@ -135,8 +135,8 @@ NYCB.renderWeather(document.getElementById('weather'));
 (function () {
   const el = document.getElementById('hsList'), N = NYCB;
   N.fetchJSON('data/news.json?d=' + new Date().toISOString().slice(0, 10)).then(d => {
-    const items = ((d && d.items) || []).slice(0, 3);
-    el.innerHTML = items.length ? items.map(i => `<li><a href="${N.esc(i.link)}" target="_blank" rel="noopener">${N.esc(i.title)}</a><span class="small muted"> · ${N.esc(i.source)}</span></li>`).join('') : '<li class="muted small">No headlines right now.</li>';
+    const items = ((d && d.items) || []).map((i, k) => (i.id ? i : Object.assign(i, { id: 'n' + k }))).slice(0, 3);
+    el.innerHTML = items.length ? items.map(i => `<li><a href="stories.html?s=${N.esc(i.id)}">${N.esc(i.title)}</a><span class="small muted"> · ${N.esc(i.source)}</span></li>`).join('') : '<li class="muted small">No headlines right now.</li>';
   }).catch(() => { el.innerHTML = '<li class="muted small">Headlines could not load.</li>'; });
 })();
 </script>

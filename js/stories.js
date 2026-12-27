@@ -38,12 +38,31 @@
         : '<p class="muted">🐈 No stories from readers yet. Be the first.</p>';
     } catch (e) { el.innerHTML = '<p class="muted">🐈 Stories are coming soon. Send yours below.</p>'; }
   }
+  function showStory(i) {
+    const v = $('storyView');
+    v.innerHTML = `<p class="small"><a href="stories.html">← All stories</a></p>
+      <h2 class="sv-title">${esc(i.title)}</h2>
+      <p class="small muted">${esc(i.source)}${i.date ? ' · ' + esc(N.fmtDate(i.date)) : ''}</p>
+      ${i.excerpt ? `<blockquote class="sv-excerpt">${esc(i.excerpt)}</blockquote><p class="tiny muted">Excerpt from ${esc(i.source)}.</p>` : '<p class="muted">We only have the headline for this one so far.</p>'}
+      <p><a class="sv-go" href="${esc(i.url || i.link)}" target="_blank" rel="noopener">Read the full story at ${esc(i.source)} →</a></p>`;
+    v.hidden = false;
+    v.scrollIntoView({ block: 'start' });
+  }
   async function loadNews() {
     const el = $('news');
     try {
       const d = await N.fetchJSON('data/news.json?d=' + new Date().toISOString().slice(0, 10));
       const items = (d && d.items) || [];
-      el.innerHTML = items.length ? items.map(i => `<li><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="small muted">${esc(i.source)}${i.date ? ' · ' + esc(N.fmtDate(i.date)) : ''}</div></li>`).join('') : '<li class="muted">No headlines right now.</li>';
+      items.forEach((i, k) => { if (!i.id) i.id = 'n' + k; });
+      el.innerHTML = items.length ? items.map(i => `<li><a href="stories.html?s=${esc(i.id)}" data-sid="${esc(i.id)}">${esc(i.title)}</a><div class="small muted">${esc(i.source)}${i.date ? ' · ' + esc(N.fmtDate(i.date)) : ''}</div></li>`).join('') : '<li class="muted">No headlines right now.</li>';
+      el.addEventListener('click', e => {
+        const a = e.target.closest('a[data-sid]'); if (!a) return;
+        const i = items.find(x => x.id === a.dataset.sid); if (!i) return;
+        e.preventDefault(); history.pushState(null, '', a.href); showStory(i);
+      });
+      const want = new URLSearchParams(location.search).get('s');
+      const hit = want && items.find(x => x.id === want);
+      if (hit) showStory(hit);
     } catch (e) { el.innerHTML = '<li class="muted">Headlines could not load. Try again later.</li>'; }
   }
   $('storyForm').addEventListener('submit', async e => {

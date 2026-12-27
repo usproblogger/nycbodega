@@ -402,3 +402,7 @@ body.home-page footer.site-footer { background: rgba(255,255,255,.92) !important
 .site-header.owner-mode { background: #2b2b2b; }
 .site-header.owner-mode .mode-switch { background: #fff6e6; }
 @media (max-width: 420px) { .header-row .mode-switch { font-size: .7rem; padding: 5px 8px; } }
+/* Stories: single story view */
+.story-view .sv-title { margin: 4px 0; }
+.story-view .sv-excerpt { margin: 12px 0 4px; padding: 10px 14px; border-left: 4px solid #f0c400; background: #fff6e6; font-size: 1.02rem; line-height: 1.45; }
+.story-view .sv-go { display: inline-block; margin-top: 6px; font-weight: 700; color: #c8372d; }
