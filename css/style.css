@@ -553,3 +553,17 @@ body.lb-open { overflow: hidden; }
 .exhibit.ex-plain.exhibit-now { text-align: left; }
 @media (min-width: 700px) { .exhibit.ex-plain.exhibit-now { grid-template-columns: 260px 1fr; } }
 @media (max-width: 699px) { .exhibit.ex-plain.exhibit-now { grid-template-columns: 120px 1fr; align-items: start; } .exhibit.ex-plain.exhibit-now img { max-width: 120px; margin: 0; } }
+/* Smaller ad board pushed right so the deli aisle + DELI OPEN window on the left of the backdrop shows (Alex, 2026-12-26) */
+body.home-page::before { background-position: 18% 32%; }
+body.home-page .home .board { max-width: 470px; margin-left: auto; margin-right: 4%; }
+body.home-page .home .board .hs-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.home-page .home .board .mb-wall .mb-photo { width: calc(50% - 7px); }
+@media (max-width: 700px) {
+  body.home-page .home .board { width: 80%; max-width: none; margin-right: -6px; padding: 10px 8px 22px; }
+  body.home-page .home .board .board-row { grid-template-columns: 1fr; justify-items: center; }
+  body.home-page .home .board .board-side { flex-direction: row; align-items: center; gap: 8px; }
+  body.home-page .home .board .hs-wall { grid-template-columns: 1fr; }
+  body.home-page .home .board .plate .heart-title { font-size: 1.3rem; }
+  body.home-page .home .board .plate-tag { font-size: .85rem; }
+  body.home-page .home .board .queso-sticker { width: 104px; height: 104px; }
+}
