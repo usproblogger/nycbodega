@@ -497,3 +497,8 @@ body.history-page { background: #efe4cf; }
 @media (min-width: 700px) { .exhibit { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 18px; } .exhibit:nth-of-type(even) img { order: 2; } }
 .note-hist { width: 100%; margin-top: 22px; transform: rotate(1.5deg); background: linear-gradient(180deg, #f3e2bf, #e6cf9c 85%, #dcc08a); }
 .note-hist .intro-title { font-family: Georgia, serif; }
+.history .queso-hero { display: block; margin: 0 auto 6px; }
+.exhibit.ex-plain { grid-template-columns: 64px 1fr; align-items: start; }
+.ex-icon { width: 56px; height: 56px; border-radius: 50%; background: #ffe55c; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 3px 6px rgba(0,0,0,.2); }
+.exhibit.ex-plain.exhibit-now { grid-template-columns: 1fr; text-align: center; }
+@media (min-width: 700px) { .exhibit.ex-plain { grid-template-columns: 72px 1fr; } .exhibit.ex-plain.exhibit-now { grid-template-columns: 220px 1fr; text-align: left; } .exhibit.ex-plain:nth-of-type(even) img { order: 0; } }
