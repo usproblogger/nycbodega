@@ -517,3 +517,4 @@ body.history-page { background: #efe4cf; }
 .mb-wall { display: flex; flex-wrap: wrap; justify-content: center; }
 .mb-wall .mb-photo { width: calc(50% - 7px); box-sizing: border-box; }
 @media (min-width: 700px) { .mb-wall .mb-photo { width: calc(25% - 11px); } }
+.board-cats { position: relative; z-index: 1; width: 100%; margin-top: 30px; }
