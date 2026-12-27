@@ -50,7 +50,7 @@
   /* ---------------- layout ---------------- */
   function renderChrome(active) {
     const nav = [['index.html', 'nav.home', 'home'], ['finder.html', 'nav.finder', 'finder'], ['grades.html', 'nav.grades', 'grades'],
-      ['late.html', 'nav.late', 'late'], ['cheese-o-meter.html', 'nav.cheese', 'cheese'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock'], ['stories.html', 'nav.stories', 'stories'], ['cats.html', 'nav.cats', 'cats']];
+      ['late.html', 'nav.late', 'late'], ['cheese-o-meter.html', 'nav.cheese', 'cheese'], ['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock'], ['stories.html', 'nav.stories', 'stories']];
     const header = document.createElement('header');
     header.className = 'site-header';
     header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><img class="logo-mark" src="images/brand/queso-128.png" alt="" width="40" height="40"> NYC Bodega<span class="logo-tag" data-i18n="brand.tag">Heart of the Block</span></a>' +
