@@ -567,3 +567,6 @@ body.home-page .home .board .mb-wall .mb-photo { width: calc(50% - 7px); }
   body.home-page .home .board .plate-tag { font-size: .85rem; }
   body.home-page .home .board .queso-sticker { width: 104px; height: 104px; }
 }
+/* Smaller cat polaroids on the home board (Alex, 2026-12-26) */
+body.home-page .home .board .mb-wall .mb-photo { width: calc(33.333% - 8px); }
+body.home-page .home .board .mb-wall .mb-photo figcaption, body.home-page .home .board .mb-wall .mb-photo .mb-cap { font-size: .68rem; }
