@@ -532,3 +532,9 @@ a.mb-photo { text-decoration: none; color: inherit; display: block; }
 body.lb-open { overflow: hidden; }
 .cat-tile img, .mb-photo { cursor: zoom-in; }
 .board-cats { cursor: pointer; }
+/* History: medieval engraving entry */
+.exhibit.ex-medieval { grid-template-columns: 1fr; }
+.ex-engraving { margin: 0; }
+.ex-engraving img { width: 100%; height: auto; display: block; border: 6px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.25); box-sizing: border-box; cursor: zoom-in; }
+.ex-engraving figcaption { margin-top: 4px; font-size: .72rem; color: #8a7a5a; text-align: center; }
+.exhibit.ex-medieval h2 { font-family: "Palatino Linotype", Palatino, Georgia, serif; }
