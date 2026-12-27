@@ -596,6 +596,6 @@ body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 42px) / 4);
 @media (max-width: 700px) {
   body.home-page .home .board { max-width: none; margin-left: 2%; margin-right: 2%; }
   body.home-page .home .board .window-view { max-height: none; border-width: 6px; margin-bottom: -60px; }
-  body.home-page .home .board .hs-wall { grid-template-columns: 1fr; }
+  body.home-page .home .board .hs-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 28px) / 3); }
 }
