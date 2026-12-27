@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=66">
+<link rel="stylesheet" href="css/style.css?v=67">
 </head>
 <body class="home-page">
 <main class="wrap home">
@@ -167,9 +167,9 @@ NYCB.renderWeather(document.getElementById('weather'));
     N.fetchJSON('data/cats-seed.json?v=1').then(d => d.items || []).catch(() => [])
   ]).then(([mine, seed]) => {
     const cats = mine.concat(seed).slice(0, 8);
-    el.innerHTML = cats.length ? cats.map((c, i) => `<figure class="mb-photo" style="transform:rotate(${tilt[i % 8]}deg)"><span class="pin${i % 3 === 1 ? ' pin-blue' : i % 3 === 2 ? ' pin-green' : ''}" aria-hidden="true"></span>
+    el.innerHTML = cats.length ? cats.map((c, i) => `<a class="mb-photo" href="cats.html" style="transform:rotate(${tilt[i % 8]}deg)"><span class="pin${i % 3 === 1 ? ' pin-blue' : i % 3 === 2 ? ' pin-green' : ''}" aria-hidden="true"></span>
       <img src="${esc(c.img)}" alt="${esc(c.cat || 'Bodega cat')} at ${esc(c.bodega)}" loading="lazy">
-      <figcaption><b>${esc(c.cat || c.bodega)}</b>${c.cat ? `<span>${esc(c.bodega)}</span>` : (c.borough ? `<span>${esc(c.borough)}</span>` : '')}${c.credit ? `<span class="mb-credit">📷 <a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.credit)}</a>, ${esc(c.license)}</span>` : ''}</figcaption></figure>`).join('')
+      <span class="mb-cap"><b>${esc(c.cat || c.bodega)}</b>${c.cat ? `<span>${esc(c.bodega)}</span>` : (c.borough ? `<span>${esc(c.borough)}</span>` : '')}${c.credit ? `<span class="mb-credit">📷 ${esc(c.credit)}, ${esc(c.license)}</span>` : ''}</span></a>`).join('')
       : '<p class="muted">🐈 The cats are napping. Try again in a minute.</p>';
   });
 })();

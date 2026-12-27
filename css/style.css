@@ -518,3 +518,6 @@ body.history-page { background: #efe4cf; }
 .mb-wall .mb-photo { width: calc(50% - 7px); box-sizing: border-box; }
 @media (min-width: 700px) { .mb-wall .mb-photo { width: calc(25% - 11px); } }
 .board-cats { position: relative; z-index: 1; width: 100%; margin-top: 30px; }
+a.mb-photo { text-decoration: none; color: inherit; display: block; }
+.mb-photo .mb-cap { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: .8rem; line-height: 1.25; color: #2b2b2b; }
+.mb-photo .mb-cap span { color: #6b5a3a; }
