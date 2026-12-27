@@ -588,8 +588,8 @@ body.home-page footer.site-footer.board-footer .wrap { padding: 0; }
   body.home-page .home .board .sign-rig .wire { display: none; }
 }
 /* Desktop too: window view on top of the board, Queso on the sill; board wider and centered (Alex, 2026-12-27) */
-body.home-page .home .board { width: 100%; max-width: 820px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
-body.home-page .home .board .window-view { display: block; width: 100%; aspect-ratio: 700 / 618; max-height: 420px; background: #0b1530 url("../images/brand/window-night.jpg") center 40% / cover no-repeat; border: 8px solid #5a3a22; border-radius: 6px; box-shadow: inset 0 0 0 2px #2b1a0e, 0 6px 14px rgba(0,0,0,.45); margin-bottom: -70px; box-sizing: border-box; }
+body.home-page .home .board { width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+body.home-page .home .board .window-view { display: block; width: 100%; aspect-ratio: 700 / 618; max-height: 460px; background: #0b1530 url("../images/brand/window-night.jpg") center 40% / cover no-repeat; border: 8px solid #5a3a22; border-radius: 6px; box-shadow: inset 0 0 0 2px #2b1a0e, 0 6px 14px rgba(0,0,0,.45); margin-bottom: -70px; box-sizing: border-box; }
 body.home-page .home .board .sign-rig .wire { display: none; }
 body.home-page .home .board .hs-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 42px) / 4); }
