@@ -140,7 +140,7 @@ NYCB.addStrings({
     'home.c6': 'Los datos', 'home.c6d': 'Las tiendas y calificaciones vienen en vivo de los datos abiertos del Estado de NY. Si una tienda no tiene inspección registrada, lo decimos.' }
 });
 NYCB.renderChrome('home');
-(function () { const f = document.querySelector('.site-footer'), m = document.querySelector('main.home'); if (f && m) { f.classList.add('board-footer'); m.appendChild(f); } })();
+(function () { const f = document.querySelector('.site-footer'); if (f) f.remove(); })();
 NYCB.renderWeather(document.getElementById('weather'));
 (function () {
   const $ = id => document.getElementById(id);
