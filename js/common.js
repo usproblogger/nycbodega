@@ -28,7 +28,7 @@
       'loading': 'Cargando…', 'lang': 'English'
     }
   };
-  let lang = localStorage.getItem('nycb.lang') || 'en';
+  let lang = 'en'; try { localStorage.removeItem('nycb.lang'); } catch (e) { /* ignore */ } // English only (Alex, 2026-12-26)
   function t(key) { return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key; }
   function addStrings(dict) { for (const l in dict) STRINGS[l] = Object.assign(STRINGS[l] || {}, dict[l]); }
   function applyI18n(root) {
@@ -54,10 +54,9 @@
     const header = document.createElement('header');
     header.className = 'site-header';
     header.innerHTML = '<div class="wrap header-row"><a class="logo" href="index.html"><img class="logo-mark" src="images/brand/queso-128.png" alt="" width="40" height="40"> NYC Bodega<span class="logo-tag" data-i18n="brand.tag">Heart of the Block</span></a>' +
-      '<button class="lang-btn" type="button" data-i18n="lang"></button></div>' +
+      '</div>' +
       '<nav class="wrap nav" aria-label="Main">' + nav.map(n => `<a href="${n[0]}" data-i18n="${n[1]}"${n[2] === active ? ' aria-current="page"' : ''}></a>`).join('') + '</nav>';
     document.body.prepend(header);
-    header.querySelector('.lang-btn').addEventListener('click', () => setLang(lang === 'en' ? 'es' : 'en'));
     const footer = document.createElement('footer');
     footer.className = 'site-footer';
     footer.innerHTML = '<div class="wrap"><p data-i18n="footer.sources"></p><p data-i18n="footer.indep"></p><p data-i18n="footer.copy"></p><p><a href="about.html" data-i18n="footer.about">About NYC Bodega</a></p></div>';

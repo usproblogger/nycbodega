@@ -372,3 +372,9 @@ img.logo-mark { width: 40px; height: 40px; vertical-align: middle; margin-right:
 .home .stoplight { padding: 18px 0; }
 .plate, .plate-strip { transform: none; }
 .cats-home .cat-wall{margin-top:10px}.cats-home{text-align:center}
+/* Whole home page: bodega brick-wall backdrop (Alex, 2026-12-26) */
+body.home-page { background: #2a1e18 url("../images/brand/bodega-wall-bg.jpg") center top / cover no-repeat fixed; }
+body.home-page .home .street { background: transparent; box-shadow: none; padding-top: 18px; }
+body.home-page .wire { display: none; }
+body.home-page .site-footer { background: rgba(255,255,255,.88); }
+@media (max-width: 900px) { body.home-page { background-attachment: scroll; background-size: auto 100vh; background-repeat: repeat-y; background-position: center top; } }
