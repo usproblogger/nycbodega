@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=53">
+<link rel="stylesheet" href="css/style.css?v=54">
 </head>
 <body class="home-page">
 <main class="wrap home">
@@ -101,10 +101,15 @@
     <a class="card" href="owners.html"><div class="emoji" aria-hidden="true">🏪</div><h3 data-i18n="home.c5">For bodega owners</h3><p class="muted small" data-i18n="home.c5d">See a sample website for a single bodega: menu, deals, hours, grade badge, loyalty card and more.</p></a>
     <div class="card"><div class="emoji" aria-hidden="true">📊</div><h3 data-i18n="home.c6">The data</h3><p class="muted small" data-i18n="home.c6d">Store listings and grades come live from New York State's open data. Nothing here is made up: if a store has no inspection on file, we say so.</p></div>
   </section>
+  <section class="card home-stories" aria-labelledby="hsTitle">
+    <h2 id="hsTitle" class="hs-title">📰 Bodega Stories</h2>
+    <ul class="hs-list" id="hsList"><li class="muted small">Loading headlines…</li></ul>
+    <a class="hs-more" href="stories.html">More stories, or tell yours →</a>
+  </section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/config.js?v=10"></script>
-<script src="js/common.js?v=14"></script>
+<script src="js/common.js?v=15"></script>
 <script>
 NYCB.addStrings({
   en: {},
@@ -126,6 +131,13 @@ NYCB.renderWeather(document.getElementById('weather'));
   $('lampCat').addEventListener('click', e => { e.preventDefault(); only([cats]); if (window.CatsWall) CatsWall.load(); });
   $('catUpOpen').addEventListener('click', () => { const f = $('catForm'); f.hidden = !f.hidden; if (!f.hidden) f.photo.focus(); });
   $('lampSpin').addEventListener('click', e => { e.preventDefault(); $('spinBtn').click(); only([today]); });
+})();
+(function () {
+  const el = document.getElementById('hsList'), N = NYCB;
+  N.fetchJSON('data/news.json?d=' + new Date().toISOString().slice(0, 10)).then(d => {
+    const items = ((d && d.items) || []).slice(0, 3);
+    el.innerHTML = items.length ? items.map(i => `<li><a href="${N.esc(i.link)}" target="_blank" rel="noopener">${N.esc(i.title)}</a><span class="small muted"> · ${N.esc(i.source)}</span></li>`).join('') : '<li class="muted small">No headlines right now.</li>';
+  }).catch(() => { el.innerHTML = '<li class="muted small">Headlines could not load.</li>'; });
 })();
 </script>
 <script src="js/cheese.js?v=23"></script>
