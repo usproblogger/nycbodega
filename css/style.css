@@ -568,7 +568,7 @@ body.home-page .home .board .mb-wall .mb-photo { width: calc(50% - 7px); }
   body.home-page .home .board .queso-sticker { width: 104px; height: 104px; }
 }
 /* Smaller cat polaroids on the home board (Alex, 2026-12-26) */
-body.home-page .home .board .mb-wall .mb-photo { width: calc(33.333% - 8px); }
+body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 28px) / 3); }
 body.home-page .home .board .mb-wall .mb-photo figcaption, body.home-page .home .board .mb-wall .mb-photo .mb-cap { font-size: .68rem; }
 /* Text-only pop-up (home stories) */
 .lightbox.lb-text .lb-inner { max-width: min(92vw, 520px); text-align: left; padding: 22px 20px 18px; background: #fff8c4; border-radius: 2px; transform: rotate(-.6deg); }
