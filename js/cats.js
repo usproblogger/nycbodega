@@ -5,7 +5,8 @@
   N.addStrings({ es: { 'c.title': 'Muro de gatos de bodega', 'c.tag': 'No están en la nómina, pero mandan. Conoce a los gatos detrás del mostrador.',
     'c.up': '¿Viste un gato de bodega?', 'c.upsub': 'Envía una foto. Pide permiso en la tienda y no incluyas personas. Revisamos cada foto antes de publicarla.',
     'c.f.photo': 'Foto', 'c.f.name': 'Nombre del gato (si lo sabes)', 'c.f.bodega': 'Nombre de la bodega', 'c.f.boro': 'Condado', 'c.f.send': 'Enviar mi gato' } });
-  N.renderChrome('cats');
+  const onHome = !!document.getElementById('catsHome');
+  if (!onHome) N.renderChrome('cats');
   let n = 0;
   function jsonp(url) {
     return new Promise((res, rej) => {
@@ -57,5 +58,7 @@
     } catch (err) { msg.textContent = 'That didn’t go through. Please try again in a minute.'; }
     btn.disabled = false;
   });
-  loadWall();
+  let loaded = false;
+  window.CatsWall = { load() { if (!loaded) { loaded = true; loadWall(); } } };
+  if (!onHome) CatsWall.load();
 })();

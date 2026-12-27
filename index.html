@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=48">
+<link rel="stylesheet" href="css/style.css?v=49">
 </head>
 <body>
 <main class="wrap home">
@@ -54,6 +54,21 @@
     <div class="vote"><button type="button" id="voteYes">🐈 Yes, saw a cat</button><button type="button" class="secondary" id="voteNo">No cat today</button></div>
     <p class="small muted">Votes are saved on this device only. Nothing is sent anywhere.</p>
   </section>
+  <section class="card featured cats-home" id="catsHome" hidden aria-labelledby="chTitle">
+    <h2 id="chTitle" class="botd-title"><span class="sign" data-i18n="ch.title">🐈 Bodega Cats</span></h2>
+    <p><button type="button" id="catUpOpen" data-i18n="ch.up">📷 Submit your cat photo</button></p>
+    <form id="catForm" class="story-form" hidden>
+      <label><span data-i18n="c.f.photo">Photo</span><input type="file" name="photo" accept="image/*" required></label>
+      <img id="prev" class="cat-prev" alt="" hidden>
+      <label><span data-i18n="c.f.name">Cat's name (if you know it)</span><input name="name" maxlength="40"></label>
+      <label><span data-i18n="c.f.bodega">Bodega name</span><input name="bodega" required maxlength="100"></label>
+      <label><span data-i18n="c.f.boro">Borough</span><select name="borough"><option>Manhattan</option><option>Brooklyn</option><option>Queens</option><option>Bronx</option><option>Staten Island</option></select></label>
+      <button type="submit" data-i18n="c.f.send">Send my cat</button>
+      <p class="small muted" data-i18n="c.upsub">Send a photo. Please ask the store first, and keep people out of the shot. We check every photo before it goes up.</p>
+    </form>
+    <p id="catMsg" class="small" aria-live="polite"></p>
+    <div id="wall" class="cat-wall"><p class="small muted">Loading cats…</p></div>
+  </section>
   <section class="card featured slim" id="today" aria-labelledby="dTitle">
         <h1 id="dTitle" class="botd-title"><span class="sign" data-i18n="d.title">NYC Random Bodega</span></h1>
     <p><button type="button" id="spinBtn">🎲 Spin again</button></p>
@@ -86,7 +101,7 @@
 <script>
 NYCB.addStrings({
   en: {},
-  es: { 'home.heart': 'El corazón de la cuadra', 'home.tag': 'Tu bodega de la esquina, a cualquier hora. Chopped cheese, algo frío y un gato que te juzga. Escoge una luz.', 'home.late': '🌙 Ya es tarde. Mira quién sigue abierto →', 'home.say0': 'Toca una luz, pana.', 'home.say1': 'Oye, ¿quién tiene el mejor chopped cheese por aquí?', 'home.say2': '¿Viste al gato? Él sí te vio.', 'home.say3': 'Déjalo a la suerte. Nueva York siempre cumple.',
+  es: { 'home.heart': 'El corazón de la cuadra', 'home.tag': 'Tu bodega de la esquina, a cualquier hora. Chopped cheese, algo frío y un gato que te juzga. Escoge una luz.', 'home.late': '🌙 Ya es tarde. Mira quién sigue abierto →', 'home.say0': 'Toca una luz, pana.', 'home.say1': 'Oye, ¿quién tiene el mejor chopped cheese por aquí?', 'home.say2': '¿Viste al gato? Él sí te vio.', 'home.say3': 'Déjalo a la suerte. Nueva York siempre cumple.', 'ch.title': '🐈 Gatos de bodega', 'ch.up': '📷 Envía la foto de tu gato',
     'home.c1': 'Buscador de bodegas', 'home.c1d': 'Busque por código postal, barrio o nombre, o encuentre las más cercanas. Mapa y lista con calificaciones.',
     'home.c2': 'Calificaciones de inspección', 'home.c2d': 'Última calificación estatal de seguridad alimentaria y fecha de cada tienda, con lo que anotó el inspector.',
     'home.c3': 'Bodega del Día', 'home.c3d': 'Una bodega de NYC con calificación A, elegida cada día. ¿Vio un gato? Vote.',
@@ -98,10 +113,11 @@ NYCB.renderChrome('home');
 NYCB.renderWeather(document.getElementById('weather'));
 (function () {
   const $ = id => document.getElementById(id);
-  const best = document.querySelector('.best-card'), cat = $('catCard'), today = $('today');
-  function only(show) { [best, cat, today].forEach(el => { el.hidden = !show.includes(el); }); show[0].scrollIntoView({ behavior: 'smooth' }); }
+  const best = document.querySelector('.best-card'), cat = $('catCard'), today = $('today'), cats = $('catsHome');
+  function only(show) { [best, cat, today, cats].forEach(el => { el.hidden = !show.includes(el); }); show[0].scrollIntoView({ behavior: 'smooth' }); }
   $('lampBest').addEventListener('click', e => { e.preventDefault(); only([best]); });
-  $('lampCat').addEventListener('click', e => { e.preventDefault(); const had = !!$('fName').textContent; only([cat, today]); if (!had) $('spinBtn').click(); });
+  $('lampCat').addEventListener('click', e => { e.preventDefault(); only([cats]); if (window.CatsWall) CatsWall.load(); });
+  $('catUpOpen').addEventListener('click', () => { const f = $('catForm'); f.hidden = !f.hidden; if (!f.hidden) f.photo.focus(); });
   $('lampSpin').addEventListener('click', e => { e.preventDefault(); $('spinBtn').click(); only([today]); });
 })();
 </script>
@@ -112,5 +128,6 @@ NYCB.renderWeather(document.getElementById('weather'));
 <script src="js/today.js?v=19"></script>
 <script src="js/homebest.js?v=4"></script>
 <script src="js/homeheart.js?v=1"></script>
+<script src="js/cats.js?v=3"></script>
 </body>
 </html>

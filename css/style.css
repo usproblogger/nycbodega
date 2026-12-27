@@ -371,3 +371,4 @@ img.logo-mark { width: 40px; height: 40px; vertical-align: middle; margin-right:
 .home .lamp { box-shadow: 0 0 0 4px #1d1d1d, 0 0 14px var(--glow); }
 .home .stoplight { padding: 18px 0; }
 .plate, .plate-strip { transform: none; }
+.cats-home .cat-wall{margin-top:10px}.cats-home{text-align:center}
