@@ -82,7 +82,8 @@
       box.addEventListener('click', e => { if (e.target === box || e.target.closest('.lb-close')) close(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
     }
-    const img = box.querySelector('img'); img.src = src; img.alt = alt || '';
+    const img = box.querySelector('img'); img.hidden = !src; if (src) img.src = src; else img.removeAttribute('src'); img.alt = alt || '';
+    box.classList.toggle('lb-text', !src);
     box.querySelector('.lb-cap').innerHTML = capHtml || '';
     box.hidden = false; document.body.classList.add('lb-open');
     box.querySelector('.lb-close').focus();

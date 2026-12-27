@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=76">
+<link rel="stylesheet" href="css/style.css?v=77">
 </head>
 <body class="home-page">
 <main class="wrap home">
@@ -127,7 +127,7 @@
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/config.js?v=10"></script>
-<script src="js/common.js?v=17"></script>
+<script src="js/common.js?v=18"></script>
 <script>
 NYCB.addStrings({
   en: {},
@@ -187,6 +187,10 @@ NYCB.renderWeather(document.getElementById('weather'));
     const items = ((d && d.items) || []).map((i, k) => (i.id ? i : Object.assign(i, { id: 'n' + k }))).slice(0, 3);
     el.innerHTML = items.map((i, k) => `<a class="note hs-note${tones[k % 3]}" href="stories.html?s=${N.esc(i.id)}"><span class="pin${pins[k % 3]}" aria-hidden="true"></span><span class="hs-h">${N.esc(i.title)}</span><span class="hs-src">${N.esc(i.source)}</span></a>`).join('')
       + '<a class="note hs-note hs-more-note" href="stories.html"><span class="pin pin-blue" aria-hidden="true"></span><span class="hs-h">More stories, or tell yours →</span></a>';
+    el.querySelectorAll('.hs-note:not(.hs-more-note)').forEach((a, k) => a.addEventListener('click', e => {
+      e.preventDefault(); const i = items[k], go = i.url || i.link;
+      N.lightbox('', i.title, `<h3 class="lb-title">${N.esc(i.title)}</h3><div class="small muted">${N.esc(i.source)}${i.date ? ' · ' + N.esc(N.fmtDate(i.date)) : ''}</div>${i.excerpt ? `<p class="lb-text-body">${N.esc(i.excerpt)}</p>` : ''}${go ? `<a class="lb-go" href="${N.esc(go)}" target="_blank" rel="noopener">Read the full story at ${N.esc(i.source || 'the source')} →</a>` : ''}<a class="lb-go" href="stories.html">More stories, or tell yours →</a>`);
+    }));
   }).catch(() => { el.innerHTML = '<a class="note hs-note hs-more-note" href="stories.html"><span class="pin" aria-hidden="true"></span><span class="hs-h">Bodega Stories →</span></a>'; });
 })();
 </script>
