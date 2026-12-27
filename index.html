@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=78">
+<link rel="stylesheet" href="css/style.css?v=79">
 </head>
 <body class="home-page">
 <main class="wrap home">
@@ -140,6 +140,7 @@ NYCB.addStrings({
     'home.c6': 'Los datos', 'home.c6d': 'Las tiendas y calificaciones vienen en vivo de los datos abiertos del Estado de NY. Si una tienda no tiene inspección registrada, lo decimos.' }
 });
 NYCB.renderChrome('home');
+(function () { const f = document.querySelector('.site-footer'), m = document.querySelector('main.home'); if (f && m) { f.classList.add('board-footer'); m.appendChild(f); } })();
 NYCB.renderWeather(document.getElementById('weather'));
 (function () {
   const $ = id => document.getElementById(id);

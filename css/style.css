@@ -576,3 +576,7 @@ body.home-page .home .board .mb-wall .mb-photo figcaption, body.home-page .home 
 .lb-title { margin: 0 24px 6px 0; font-size: 1.2rem; line-height: 1.25; }
 .lb-text-body { margin: 12px 0 6px; line-height: 1.45; }
 .lightbox.lb-text .lb-go { display: block; margin-top: 10px; }
+/* Home: footer rides under the board, same width and side (Alex, 2026-12-26) */
+body.home-page footer.site-footer.board-footer { max-width: 470px; margin: 12px 4% 18px auto; border: 0; border-radius: 10px; padding: 12px 10px; background: rgba(255,255,255,.9) !important; box-shadow: 0 8px 18px rgba(0,0,0,.45); font-size: .72rem; }
+body.home-page footer.site-footer.board-footer .wrap { padding: 0; }
+@media (max-width: 700px) { body.home-page footer.site-footer.board-footer { width: 80%; max-width: none; margin-right: -6px; box-sizing: border-box; } }
