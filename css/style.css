@@ -544,3 +544,5 @@ body.lb-open { overflow: hidden; }
 @media (min-width: 700px) { .exhibit.ex-paint { grid-template-columns: 1fr 1.1fr; align-items: center; } .exhibit.ex-paint:nth-of-type(even) .ex-engraving { order: 2; } }
 .ex-paint .ex-engraving img { border: 8px solid #fff; outline: 0; border-radius: 10px; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
 .ex-paint .ex-engraving img[src*="medieval"] { border-radius: 0; border-color: #fbf5e8; }
+.ex-paint .ex-engraving img[src$=".png"] { border: 0; border-radius: 0; box-shadow: none; max-width: 240px; margin: 0 auto; cursor: zoom-in;
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 5px rgba(0,0,0,.3)); }
