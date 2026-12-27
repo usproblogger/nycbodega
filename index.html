@@ -52,8 +52,8 @@
       <div class="board-col board-side">
         <div class="shop-window">
           <nav class="stoplight" aria-label="Jump to">
-            <a class="lamp red" href="#bTitle" id="lampBest"><span class="lamp-e">🏆</span><span class="lamp-t">Near Me</span></a>
-            <a class="lamp yellow" href="#today" id="lampCat"><span class="lamp-e">🐈</span><span class="lamp-t">Bodega Cat</span></a>
+            <a class="lamp red" href="late.html" id="lampLate"><span class="lamp-e">🌙</span><span class="lamp-t">Open Late</span></a>
+            <a class="lamp yellow" href="#bTitle" id="lampBest"><span class="lamp-e">🏆</span><span class="lamp-t">Near Me</span></a>
             <a class="lamp green" href="#today" id="lampSpin"><span class="lamp-e">🎲</span><span class="lamp-t">Random</span></a>
           </nav>
         </div>
@@ -129,7 +129,7 @@
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/config.js?v=10"></script>
-<script src="js/common.js?v=18"></script>
+<script src="js/common.js?v=19"></script>
 <script>
 NYCB.addStrings({
   en: {},
@@ -149,7 +149,6 @@ NYCB.renderWeather(document.getElementById('weather'));
   const best = document.querySelector('.best-card'), cat = $('catCard'), today = $('today'), cats = $('catsHome');
   function only(show) { [best, cat, today, cats].forEach(el => { el.hidden = !show.includes(el); }); show[0].scrollIntoView({ behavior: 'smooth' }); }
   $('lampBest').addEventListener('click', e => { e.preventDefault(); only([best]); });
-  $('lampCat').addEventListener('click', e => { e.preventDefault(); only([cats]); if (window.CatsWall) CatsWall.load(); });
   $('catUpOpen').addEventListener('click', () => { const f = $('catForm'); f.hidden = !f.hidden; if (!f.hidden) f.photo.focus(); });
   $('lampSpin').addEventListener('click', e => { e.preventDefault(); $('spinBtn').click(); only([today]); });
 })();

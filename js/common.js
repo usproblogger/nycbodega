@@ -53,7 +53,7 @@
     const owner = OWNER.includes(active);
     const nav = owner
       ? [['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock']]
-      : [['index.html', 'nav.home', 'home'], ['grades.html', 'nav.grades', 'grades'], ['late.html', 'nav.late', 'late']];
+      : [['index.html', 'nav.home', 'home'], ['grades.html', 'nav.grades', 'grades']];
     const sw = owner
       ? '<a class="mode-switch" href="index.html">Back to personal mode</a>'
       : '<a class="mode-switch" href="owners.html">Bodega owner?</a>';
