@@ -13,11 +13,11 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=58">
+<link rel="stylesheet" href="css/style.css?v=59">
 </head>
 <body class="home-page">
 <main class="wrap home">
-  <section class="street" aria-label="Heart of the Block">
+  <section class="street board" aria-label="Heart of the Block">
     <div class="sign-rig">
       <span class="wire wire-l" aria-hidden="true"></span><span class="wire wire-r" aria-hidden="true"></span>
       <img class="queso-sticker" src="images/brand/queso-512.png" alt="Queso, the NYC Bodega cat" width="150" height="150">
@@ -29,21 +29,34 @@
       <div class="plate-strip"><div class="weather-line" id="weather" aria-live="polite">Loading tonight's weather…</div></div>
     </div>
     <p class="late-banner" id="lateBanner" hidden><a href="late.html" data-i18n="home.late">🌙 It's late. See who's still open →</a></p>
-    <span class="pole" aria-hidden="true"></span>
-    <nav class="stoplight" aria-label="Jump to">
-      <a class="lamp red" href="#bTitle" id="lampBest"><span class="lamp-e">🏆</span><span class="lamp-t">Near Me</span></a>
-      <a class="lamp yellow" href="#today" id="lampCat"><span class="lamp-e">🐈</span><span class="lamp-t">Bodega Cat</span></a>
-      <a class="lamp green" href="#today" id="lampSpin"><span class="lamp-e">🎲</span><span class="lamp-t">Random Bodega</span></a>
-    </nav>
-    <span class="pole pole-low" aria-hidden="true"></span>
-    <div class="say-box"><p class="say" id="say" aria-live="polite" data-i18n="home.say0">Pick a light, boss.</p></div>
-    <a class="intro-com" href="cheese-o-meter.html">
-      <span class="intro-kicker">Introducing</span>
-      <span class="intro-title"><img src="images/brand/queso-128.png" alt="" width="34" height="34"> The Cheese-o-Meter</span>
-      <span class="intro-cheese" aria-hidden="true">🧀🧀🧀🧀🧀</span>
-      <span class="intro-text">One score from 1 to 5 cheese that tells you, at a glance, if a bodega is worth the walk.</span>
-      <span class="intro-go">See how it works →</span>
-    </a>
+    <div class="board-row">
+      <div class="board-col">
+        <a class="note note-cheese" href="cheese-o-meter.html">
+          <span class="pin" aria-hidden="true"></span>
+          <span class="intro-kicker">Introducing</span>
+          <span class="intro-title"><img src="images/brand/queso-128.png" alt="" width="30" height="30"> The Cheese-o-Meter</span>
+          <span class="intro-cheese" aria-hidden="true">🧀🧀🧀🧀🧀</span>
+          <span class="intro-text">One score from 1 to 5 cheese that tells you, at a glance, if a bodega is worth the walk.</span>
+          <span class="intro-go">See how it works →</span>
+        </a>
+      </div>
+      <div class="board-col board-side">
+        <div class="shop-window">
+          <nav class="stoplight" aria-label="Jump to">
+            <a class="lamp red" href="#bTitle" id="lampBest"><span class="lamp-e">🏆</span><span class="lamp-t">Near Me</span></a>
+            <a class="lamp yellow" href="#today" id="lampCat"><span class="lamp-e">🐈</span><span class="lamp-t">Bodega Cat</span></a>
+            <a class="lamp green" href="#today" id="lampSpin"><span class="lamp-e">🎲</span><span class="lamp-t">Random</span></a>
+          </nav>
+        </div>
+        <div class="say-box"><p class="say" id="say" aria-live="polite" data-i18n="home.say0">Pick a light, boss.</p></div>
+      </div>
+    </div>
+    <section class="note note-stories" aria-labelledby="hsTitle">
+      <span class="pin pin-blue" aria-hidden="true"></span>
+      <h2 id="hsTitle" class="hs-title">📰 Bodega Stories</h2>
+      <ul class="hs-list" id="hsList"><li class="muted small">Loading headlines…</li></ul>
+      <a class="hs-more" href="stories.html">More stories, or tell yours →</a>
+    </section>
   </section>
   <section class="card featured my-card" id="myCard" hidden aria-label="My Bodega"><h3 class="botd-title"><span class="sign my-sign">❤️ My Bodega</span></h3><div id="myBody"></div></section>
   <section class="card featured best-card" hidden aria-labelledby="bTitle">
@@ -100,11 +113,6 @@
     <a class="card" href="late.html"><div class="emoji" aria-hidden="true">🌙</div><h3 data-i18n="home.c4">Open Late Now</h3><p class="muted small" data-i18n="home.c4d">Who's open right now near you, plus the weather for the snack run.</p></a>
     <a class="card" href="owners.html"><div class="emoji" aria-hidden="true">🏪</div><h3 data-i18n="home.c5">For bodega owners</h3><p class="muted small" data-i18n="home.c5d">See a sample website for a single bodega: menu, deals, hours, grade badge, loyalty card and more.</p></a>
     <div class="card"><div class="emoji" aria-hidden="true">📊</div><h3 data-i18n="home.c6">The data</h3><p class="muted small" data-i18n="home.c6d">Store listings and grades come live from New York State's open data. Nothing here is made up: if a store has no inspection on file, we say so.</p></div>
-  </section>
-  <section class="card home-stories" aria-labelledby="hsTitle">
-    <h2 id="hsTitle" class="hs-title">📰 Bodega Stories</h2>
-    <ul class="hs-list" id="hsList"><li class="muted small">Loading headlines…</li></ul>
-    <a class="hs-more" href="stories.html">More stories, or tell yours →</a>
   </section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
