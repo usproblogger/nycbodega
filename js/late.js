@@ -3,9 +3,10 @@
   'use strict';
   const N = NYCB, esc = N.esc, C = SITE_CONFIG, OH = window.OpeningHours;
   N.addStrings({ es: { 'l.title': '🌙 Abierto tarde ahora', 'f.search': 'Buscar', 'f.near': '📍 Cerca de mí' } });
-  N.renderChrome('late');
-  N.renderWeather(document.getElementById('weather'));
-  const $ = id => document.getElementById(id);
+  const P = window.LATE_PREFIX || '';
+  const $ = id => document.getElementById(P + id);
+  if (!$('map')) return;
+  if (!P) { N.renderChrome('late'); N.renderWeather(document.getElementById('weather')); }
   const statusEl = $('status'), listEl = $('results');
   const map = N.makeMap($('map'));
   const layer = map ? L.layerGroup().addTo(map) : null;
@@ -127,11 +128,12 @@
     try {
       const c = await N.zipCenter(a.zip);
       if (!c) { N.msg(statusEl, 'That ZIP was not found among NYC food stores. Try another.'); return; }
-      history.replaceState(null, '', '?q=' + encodeURIComponent($('q').value));
+      if (!P) history.replaceState(null, '', '?q=' + encodeURIComponent($('q').value));
       run(c, a.label);
     } catch (err) { N.msg(statusEl, N.t('err.data'), 'error'); }
   });
   $('showClosed').addEventListener('change', () => { if (shops.length) render(); });
-  const q0 = new URLSearchParams(location.search).get('q');
+  window.LateNow = { show() { if (map) setTimeout(() => map.invalidateSize(), 60); } };
+  const q0 = P ? null : new URLSearchParams(location.search).get('q');
   if (q0) { $('q').value = q0; $('searchForm').requestSubmit(); }
 })();

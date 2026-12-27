@@ -52,7 +52,7 @@
       <div class="board-col board-side">
         <div class="shop-window">
           <nav class="stoplight" aria-label="Jump to">
-            <a class="lamp red" href="late.html" id="lampLate"><span class="lamp-e">🌙</span><span class="lamp-t">Open Late</span></a>
+            <a class="lamp red" href="#lTitle" id="lampLate"><span class="lamp-e">🌙</span><span class="lamp-t">Open Late</span></a>
             <a class="lamp yellow" href="#bTitle" id="lampBest"><span class="lamp-e">🏆</span><span class="lamp-t">Near Me</span></a>
             <a class="lamp green" href="#today" id="lampSpin"><span class="lamp-e">🎲</span><span class="lamp-t">Random</span></a>
           </nav>
@@ -71,6 +71,20 @@
     </section>
   </section>
   <section class="card featured my-card" id="myCard" hidden aria-label="My Bodega"><h3 class="botd-title"><span class="sign my-sign">❤️ My Bodega</span></h3><div id="myBody"></div></section>
+  <section class="card featured late-home" id="lateHome" hidden aria-labelledby="lTitle">
+    <h2 id="lTitle">🌙 Open Late Now</h2>
+    <form class="searchbar" id="L-searchForm">
+      <label for="L-q" class="sr-only">ZIP or neighborhood</label>
+      <input type="search" id="L-q" placeholder="ZIP or neighborhood" autocomplete="off">
+      <button type="submit">Search</button>
+      <button type="button" class="secondary" id="L-nearMe">📍 Near me</button>
+    </form>
+    <div class="toggles"><label><input type="checkbox" id="L-showClosed"> Also show closed and unknown-hours shops</label></div>
+    <div id="L-map" class="map" role="region" aria-label="Map of open shops"></div>
+    <div id="L-status" aria-live="polite"><p class="notice">Tap “Near me” or enter a ZIP to see who's open right now.</p></div>
+    <ul class="list" id="L-results"></ul>
+    <p class="source">Shops and hours from OpenStreetMap, may be out of date. “Now” is New York time.</p>
+  </section>
   <section class="card featured best-card" hidden aria-labelledby="bTitle">
     <h2 id="bTitle" class="botd-title"><span class="sign">NYC Best Bodega Near Me</span></h2>
     <p><button type="button" class="best-go" id="bestGo">🏆 Find the best near me</button></p>
@@ -146,8 +160,9 @@ NYCB.renderChrome('home');
 NYCB.renderWeather(document.getElementById('weather'));
 (function () {
   const $ = id => document.getElementById(id);
-  const best = document.querySelector('.best-card'), cat = $('catCard'), today = $('today'), cats = $('catsHome');
-  function only(show) { [best, cat, today, cats].forEach(el => { el.hidden = !show.includes(el); }); show[0].scrollIntoView({ behavior: 'smooth' }); }
+  const best = document.querySelector('.best-card'), cat = $('catCard'), today = $('today'), cats = $('catsHome'), late = $('lateHome');
+  function only(show) { [best, cat, today, cats, late].filter(Boolean).forEach(el => { el.hidden = !show.includes(el); }); show[0].scrollIntoView({ behavior: 'smooth' }); }
+  $('lampLate').addEventListener('click', e => { e.preventDefault(); only([late]); if (window.LateNow) LateNow.show(); });
   $('lampBest').addEventListener('click', e => { e.preventDefault(); only([best]); });
   $('catUpOpen').addEventListener('click', () => { const f = $('catForm'); f.hidden = !f.hidden; if (!f.hidden) f.photo.focus(); });
   $('lampSpin').addEventListener('click', e => { e.preventDefault(); $('spinBtn').click(); only([today]); });
@@ -202,6 +217,8 @@ NYCB.renderWeather(document.getElementById('weather'));
 <script src="js/tags.js?v=1"></script>
 <script src="js/today.js?v=19"></script>
 <script src="js/homebest.js?v=4"></script>
+<script>window.LATE_PREFIX = 'L-';</script>
+<script src="js/late.js?v=4"></script>
 <script src="js/homeheart.js?v=1"></script>
 <script src="js/cats.js?v=4"></script>
 </body>
