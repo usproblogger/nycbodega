@@ -374,7 +374,7 @@ img.logo-mark { width: 40px; height: 40px; vertical-align: middle; margin-right:
 .cats-home .cat-wall{margin-top:10px}.cats-home{text-align:center}
 /* Whole home page: bodega brick-wall backdrop (Alex, 2026-12-26) */
 body.home-page { background: #2a1e18; }
-body.home-page::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("../images/brand/bodega-wall-bg.jpg") center center / cover no-repeat; }
+body.home-page::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("../images/brand/bodega-wall-night.jpg") center center / cover no-repeat; }
 body.home-page .home .street { background: transparent; box-shadow: none; padding-top: 18px; }
 body.home-page .wire { display: none; }
 body.home-page .site-footer { background: rgba(255,255,255,.88); }
@@ -464,7 +464,7 @@ body.home-page { background: #a8743f; }
 }
 @media (min-width: 700px) { .home .board .stoplight { width: 150px; } .home .board .lamp { width: 116px; height: 116px; } .home .board .lamp-e { font-size: 2rem; } .home .board .lamp-t { font-size: .9rem; } }
 /* Combined look (Alex, 2026-12-26): bodega brick/tile wall behind, cork board mounted on it; stories as separate sticky notes */
-body.home-page::before { background: #2a1e18 url("../images/brand/bodega-wall-bg.jpg") center center / cover no-repeat; }
+body.home-page::before { background: #2a1e18 url("../images/brand/bodega-wall-night.jpg") center center / cover no-repeat; }
 body.home-page { background: #2a1e18; }
 body.home-page .home .board { background: #b07a45 url("../images/brand/cork-board-bg.jpg") center top / cover repeat; border: 14px solid #5a3a1e; border-radius: 10px; box-shadow: inset 0 0 0 2px #3e2611, inset 0 0 24px rgba(0,0,0,.35), 0 14px 28px rgba(0,0,0,.55); margin-top: 16px; }
 @media (max-width: 420px) { .home .board { border-width: 10px; } }
