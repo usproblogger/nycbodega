@@ -514,3 +514,6 @@ body.history-page { background: #efe4cf; }
 .mb-photo .mb-credit { font-size: .66rem; }
 .mb-more { text-align: center; margin: 16px 0 0; }
 .mb-more a { display: inline-block; padding: 6px 14px; background: #ffe55c; color: #c8372d; font-weight: 800; text-decoration: none; border-radius: 2px; box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+.mb-wall { display: flex; flex-wrap: wrap; justify-content: center; }
+.mb-wall .mb-photo { width: calc(50% - 7px); box-sizing: border-box; }
+@media (min-width: 700px) { .mb-wall .mb-photo { width: calc(25% - 11px); } }
