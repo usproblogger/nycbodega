@@ -599,3 +599,10 @@ body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 42px) / 4);
   body.home-page .home .board .hs-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 28px) / 3); }
 }
+/* Desktop: the night skyline runs the full screen width above the board (Alex, 2026-12-27) */
+@media (min-width: 701px) {
+  body.home-page { overflow-x: hidden; }
+  body.home-page .home .board { overflow: visible; }
+  body.home-page .home .board .window-view { width: 100vw; max-width: none; max-height: none; aspect-ratio: 1792 / 592; margin-left: calc(50% - 50vw); margin-top: -14px; border: 0; border-top: 6px solid #2b1a0e; border-bottom: 10px solid #5a3a22; border-radius: 0; background: #0b1530 url("../images/brand/window-night-wide.jpg") center / cover no-repeat; box-shadow: 0 8px 18px rgba(0,0,0,.5); margin-bottom: -80px; }
+  body.home-page .home .board .sign-rig { overflow: visible; }
+}
