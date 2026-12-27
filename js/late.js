@@ -47,11 +47,52 @@
       li.className = 'store';
       li.innerHTML = `<div style="padding:12px 14px"><div class="name">${esc(s.name)}</div><div class="small muted">${esc(s.addr || s.kind)} · ${N.fmtDist(r.d)}</div>
         <div>${badge}</div>${s.hours ? `<div class="small muted">Hours on OSM: ${esc(s.hours)}</div>` : ''}
+        <div class="late-cheese" data-k="${esc(s.key)}"></div>
         <a class="small" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?from=${origin[0]},${origin[1]}&to=${s.ll[0]},${s.ll[1]}">Walking directions</a></div>`;
       listEl.appendChild(li);
       if (layer) { L.circleMarker(s.ll, { radius: 8, weight: 2, color: '#fff', fillColor: st && st.open ? '#1a8f4c' : '#888', fillOpacity: .95 }).bindPopup(`<b>${esc(s.name)}</b><br>${badge}`).addTo(layer); pts.push(s.ll); }
     });
+    fillCheese(list.slice(0, 25).map(r => r.s));
     if (layer) { L.circleMarker(origin, { radius: 7, color: '#1d4ed8', fillColor: '#3b82f6', fillOpacity: 1 }).bindPopup('Search point').addTo(layer); map.fitBounds(pts, { padding: [24, 24], maxZoom: 16 }); }
+  }
+
+  /* Cheese-o-Meter on each card: NY State grade (matched by name + distance), one Google nearby call, votes, city complaints. */
+  let meterCtx = null;
+  const CHAINS = /\b(7[- ]?ELEVEN|SEVEN ELEVEN|HUDSON|DUANE READE|CVS|WALGREENS|RITE AID|GOPUFF)\b/i;
+  function loadMeterCtx(ll) {
+    if (!window.CheeseMeter) return Promise.resolve(null);
+    return Promise.all([
+      N.storesWithGrades({ circle: [ll[0], ll[1], RADIUS + 100] }).then(r => r.stores.filter(x => x._coords)).catch(() => []),
+      CheeseMeter.nearby(ll, RADIUS).catch(() => [])
+    ]).then(([stores, places]) => ({ stores, places }));
+  }
+  function toks(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(t => t.length > 2 && !/^(deli|grocery|market|mini|food|corp|inc|the|and|store|gourmet|convenience)$/.test(t)); }
+  function matchState(s, stores) {
+    const A = toks(s.name); let best = null, bd = 1e9;
+    stores.forEach(st => {
+      const d = N.distM(s.ll, st._coords), B = new Set(toks(N.storeName(st)));
+      const named = A.some(t => B.has(t));
+      if ((named && d < 120) || d < 15) { if (d < bd) { bd = d; best = st; } }
+    });
+    return best;
+  }
+  const meters = {};
+  async function fillCheese(shopsShown) {
+    if (!meterCtx) return;
+    const ctx = await meterCtx; if (!ctx) return;
+    await Promise.all(shopsShown.map(async s => {
+      if (/no name on map/.test(s.name) || CHAINS.test(s.name)) return;
+      let m = meters[s.key];
+      if (!m) {
+        const st = matchState(s, ctx.stores);
+        m = meters[s.key] = { name: s.name, address: st ? N.storeAddress(st) : s.addr, coords: s.ll, grade: st ? st._grade : null };
+        m.g = CheeseMeter.matchPlace(m, ctx.places);
+        await Promise.all([CheeseMeter.votesFor(m), st ? CheeseMeter.complaintsFor(m) : Promise.resolve(m.complaints = [])]);
+      }
+      const sc = CheeseMeter.score(m);
+      const el = listEl.querySelector(`.late-cheese[data-k="${CSS.escape(s.key)}"]`);
+      if (el) el.innerHTML = `<span class="lc-row">${CheeseMeter.cheese5(sc.total)} <b>${sc.total.toFixed(1)}</b><small>/5</small></span><span class="lc-label"><img src="images/brand/queso-128.png" alt="" width="18" height="18"> Cheese-o-Meter</span>`;
+    }));
   }
 
   async function run(ll, lbl) {
@@ -63,9 +104,10 @@
         const t = e.tags || {}, lat = e.lat != null ? e.lat : e.center && e.center.lat, lon = e.lon != null ? e.lon : e.center && e.center.lon;
         if (lat == null) return null;
         const addr = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ');
-        return { name: t.name || (t.shop === 'deli' ? 'Deli (no name on map)' : 'Corner store (no name on map)'), hours: t.opening_hours || '', addr, kind: t.shop, ll: [lat, lon] };
+        return { key: e.type + e.id, name: t.name || (t.shop === 'deli' ? 'Deli (no name on map)' : 'Corner store (no name on map)'), hours: t.opening_hours || '', addr, kind: t.shop, ll: [lat, lon] };
       }).filter(Boolean);
       if (!shops.length) { N.msg(statusEl, 'OpenStreetMap lists no convenience stores or delis within ¾ mile of this spot.'); return; }
+      meterCtx = loadMeterCtx(ll);
       render();
     } catch (e) {
       N.msg(statusEl, 'The OpenStreetMap service is busy right now, so open-now hours could not load. Please try again in a minute.', 'error');

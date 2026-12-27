@@ -244,5 +244,5 @@
       document.head.appendChild(sc);
     });
   }
-  window.CheeseMeter = { enabled, render, placeLinks, score, scoreChip, nearby, matchPlace, votesFor, googleFor, complaintsFor };
+  window.CheeseMeter = { cheese5, enabled, render, placeLinks, score, scoreChip, nearby, matchPlace, votesFor, googleFor, complaintsFor };
 })();

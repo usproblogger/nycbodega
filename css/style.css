@@ -406,3 +406,8 @@ body.home-page footer.site-footer { background: rgba(255,255,255,.92) !important
 .story-view .sv-title { margin: 4px 0; }
 .story-view .sv-excerpt { margin: 12px 0 4px; padding: 10px 14px; border-left: 4px solid #f0c400; background: #fff6e6; font-size: 1.02rem; line-height: 1.45; }
 .story-view .sv-go { display: inline-block; margin-top: 6px; font-weight: 700; color: #c8372d; }
+/* Open Late: Cheese-o-Meter on each card */
+.late-cheese { margin: 6px 0 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.late-cheese .lc-row { display: inline-flex; align-items: center; gap: 4px; font-size: 1rem; }
+.late-cheese .cheese-icons.big { font-size: 1.1rem; }
+.late-cheese .lc-label { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 700; color: #7a5200; }
