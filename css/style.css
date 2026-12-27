@@ -610,3 +610,8 @@ body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 42px) / 4);
   body.home-page .home .board { margin-top: 0; border-top-width: 0; }
   body.home-page .home .board .queso-sticker { margin-top: -120px; }
 }
+/* Desktop: skyline stays put while the board scrolls over it (Alex, 2026-12-27) */
+@media (min-width: 701px) {
+  body.home-page .window-wide { position: sticky; top: 0; z-index: 0; background-position: center top; }
+  body.home-page .home .board { position: relative; z-index: 1; }
+}
