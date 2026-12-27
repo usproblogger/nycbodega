@@ -166,7 +166,7 @@ NYCB.renderWeather(document.getElementById('weather'));
     SITE_CONFIG.CHEESE_API_URL ? jsonp(SITE_CONFIG.CHEESE_API_URL + '?cats=1').then(d => (d && d.cats) || []).catch(() => []) : Promise.resolve([]),
     N.fetchJSON('data/cats-seed.json?v=1').then(d => d.items || []).catch(() => [])
   ]).then(([mine, seed]) => {
-    const cats = mine.concat(seed).slice(0, 8);
+    const cats = mine.concat(seed).slice(0, 7);
     el.innerHTML = cats.length ? cats.map((c, i) => `<a class="mb-photo" href="cats.html" data-i="${i}" style="transform:rotate(${tilt[i % 8]}deg)"><span class="pin${i % 3 === 1 ? ' pin-blue' : i % 3 === 2 ? ' pin-green' : ''}" aria-hidden="true"></span>
       <img src="${esc(c.img)}" alt="${esc(c.cat || 'Bodega cat')} at ${esc(c.bodega)}" loading="lazy">
       <span class="mb-cap"><b>${esc(c.cat || c.bodega)}</b>${c.cat ? `<span>${esc(c.bodega)}</span>` : (c.borough ? `<span>${esc(c.borough)}</span>` : '')}${c.credit ? `<span class="mb-credit">📷 ${esc(c.credit)}, ${esc(c.license)}</span>` : ''}</span></a>`).join('')
