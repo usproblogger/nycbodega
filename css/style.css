@@ -483,3 +483,17 @@ body.home-page .home .board { background: #b07a45 url("../images/brand/cork-boar
 .hs-note.tone-blue { background: linear-gradient(180deg, #d4ecff, #b9defc 85%, #a6d2f7); }
 .hs-note.hs-more-note .hs-h { color: #c8372d; font-weight: 800; }
 .pin-green { background: radial-gradient(circle at 35% 35%, #a6f0b8, #23a04a 60%, #0d5a24); }
+/* Made-up history page */
+body.history-page { background: #efe4cf; }
+.history .hero { text-align: center; }
+.hist-alert { margin: 12px auto; max-width: 560px; padding: 10px 14px; background: #fff6e6; border: 2px dashed #c8372d; border-radius: 8px; font-size: .9rem; text-align: center; }
+.exhibit { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 720px; margin: 22px auto; padding: 14px; background: #fbf5e8; border: 1px solid #d9c7a3; border-radius: 4px; box-shadow: 0 8px 18px rgba(60,40,10,.18); }
+.exhibit img { width: 100%; height: auto; display: block; border: 8px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.25); box-sizing: border-box; transform: rotate(-1deg); }
+.exhibit:nth-of-type(even) img { transform: rotate(1deg); }
+.ex-tag { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a5a1a; }
+.exhibit h2 { margin: 2px 0 6px; font-family: Georgia, "Times New Roman", serif; color: #2b2b2b; }
+.exhibit p { line-height: 1.5; }
+.exhibit-now img { max-width: 220px; margin: 0 auto; border: 0; box-shadow: none; transform: none; }
+@media (min-width: 700px) { .exhibit { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 18px; } .exhibit:nth-of-type(even) img { order: 2; } }
+.note-hist { width: 100%; margin-top: 22px; transform: rotate(1.5deg); background: linear-gradient(180deg, #f3e2bf, #e6cf9c 85%, #dcc08a); }
+.note-hist .intro-title { font-family: Georgia, serif; }
