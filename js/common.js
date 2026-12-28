@@ -350,7 +350,7 @@
   }
   /* Free-text place in NYC (landmark, street, address) via OpenStreetMap Nominatim. */
   async function geocodeNYC(q) {
-    const u = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&bounded=1&viewbox=-74.26,40.92,-73.70,40.49&q=' + encodeURIComponent(q);
+    const u = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&bounded=1&viewbox=-74.26,40.92,-73.70,40.49&q=' + encodeURIComponent(/new york|nyc|brooklyn|queens|bronx|staten/i.test(q) ? q : q + ', New York City');
     const d = await fetchJSON(u, {}, 12000);
     return d && d[0] ? { ll: [+d[0].lat, +d[0].lon], label: String(d[0].display_name || q).split(',').slice(0, 2).join(',') } : null;
   }
