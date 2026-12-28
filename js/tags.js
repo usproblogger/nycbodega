@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const N = NYCB, esc = N.esc, C = SITE_CONFIG;
-  const TAGS = [['24/7', '🕛'], ['Deli counter', '🥪'], ['ATM', '🏧'], ['Chopped cheese', '🧀'], ['Cat on duty', '🐈'], ['EBT/SNAP', '💳'], ['Hot food', '🔥'], ['Cash only', '💵']];
+  const TAGS = [['24/7', '🕛'], ['Deli counter', '🥪'], ['ATM', '🏧'], ['Chopped cheese', '<img class="ci" src="images/cheese/big-wedge.png?v=1" alt="">'], ['Cat on duty', '🐈'], ['EBT/SNAP', '💳'], ['Hot food', '🔥'], ['Cash only', '💵']];
   const ICON = Object.fromEntries(TAGS);
   let n = 0;
   function jsonp(url) {

@@ -79,10 +79,10 @@
     </div>
   </article>
 
-  <p class="hist-alert">🧀 Queso is NYC Bodega's mascot, and this is his family legend, told with a wink.</p>
+  <p class="hist-alert"><img class="ci" src="images/cheese/big-wedge.png?v=1" alt=""> Queso is NYC Bodega's mascot, and this is his family legend, told with a wink.</p>
 </main>
 <script src="js/config.js?v=10"></script>
-<script src="js/common.js?v=20"></script>
+<script src="js/common.js?v=21"></script>
 <script>
 NYCB.renderChrome('history');
 document.querySelectorAll('.ex-paint').forEach(ar => { const im = ar.querySelector('.ex-engraving img'), h = ar.querySelector('h2'); if (im) im.addEventListener('click', () => NYCB.lightbox(im.src, im.alt, '<b>' + NYCB.esc(h ? h.textContent : '') + '</b>')); });
