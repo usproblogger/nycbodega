@@ -13,14 +13,14 @@
     } catch (e) { /* ignore */ }
     return null;
   }
-  let bmap = null, blayer = null;
+  let bmap = null, blayer = null, bmarkers = [];
   function showMap(pos, top) {
     const w = $('bestMapWrap'); if (!w || !window.L) return;
     w.hidden = false;
     if (!bmap) { bmap = N.makeMap($('bestMap')); if (!bmap) return; blayer = L.layerGroup().addTo(bmap); }
-    bmap.invalidateSize(); blayer.clearLayers();
+    bmap.invalidateSize(); blayer.clearLayers(); bmarkers = [];
     const pts = [pos];
-    top.forEach((st, i) => { L.marker(st._coords, { icon: L.divIcon({ className: 'best-pin', html: '<span>' + (i + 1) + '</span>', iconSize: [28, 28] }) }).bindPopup('<b>#' + (i + 1) + ' ' + esc(st._meter.name) + '</b><br>' + esc(st._meter.address)).addTo(blayer); pts.push(st._coords); });
+    top.forEach((st, i) => { bmarkers[i] = L.marker(st._coords, { icon: L.divIcon({ className: 'best-pin', html: '<span>' + (i + 1) + '</span>', iconSize: [28, 28] }) }).bindPopup('<b>#' + (i + 1) + ' ' + esc(st._meter.name) + '</b><br>' + esc(st._meter.address)).addTo(blayer); pts.push(st._coords); });
     L.circleMarker(pos, { radius: 7, color: '#1d4ed8', fillColor: '#3b82f6', fillOpacity: 1 }).bindPopup('You / search point').addTo(blayer);
     bmap.fitBounds(pts, { padding: [24, 24], maxZoom: 16 });
   }
@@ -56,8 +56,9 @@
         const m = st._meter;
         return `<li><div class="name"><span class="rank">#${i + 1}</span> ${esc(m.name)} ${CheeseMeter.scoreChip(CheeseMeter.score(m))}</div>
           <div class="small muted">${esc(m.address)} · ${N.fmtDist(N.distM(pos, st._coords))}</div><div>${N.gradeBadge(st._grade)} <span class="oslot" data-i="${i}"></span></div>
-          ${CheeseMeter.placeLinks(m.name, m.address, st._coords)}<span class="hslot" data-i="${i}"></span><div class="tslot" data-i="${i}"></div></li>`;
+          ${CheeseMeter.placeLinks(m.name, m.address, st._coords)}<div data-claim-slot="${i}"></div><span class="hslot" data-i="${i}"></span><div class="tslot" data-i="${i}"></div></li>`;
       }).join('') + '</ol>';
+      if (window.Claims) { const items = top.map(st => ({ name: st._meter.name, address: st._meter.address })); Claims.decorate(out, items).then(() => items.forEach((it, i) => { if (Claims.get(it) && bmarkers[i]) bmarkers[i].setIcon(L.divIcon({ className: 'best-pin gold', html: '<span>' + (i + 1) + '</span>', iconSize: [28, 28] })); })); }
       if (window.StoreTags) out.querySelectorAll('.tslot').forEach(sl => { const st = top[+sl.dataset.i]; StoreTags.render(sl, { name: st._meter.name, address: st._meter.address }); });
       if (window.OpenNow) out.querySelectorAll('.oslot').forEach(sl => { const st = top[+sl.dataset.i]; OpenNow.fill(sl, { name: st._meter.name, coords: st._coords }, pos, 900); });
       if (window.MyBodega) { out.querySelectorAll('.hslot').forEach(sl => { const st = top[+sl.dataset.i]; sl.replaceWith(MyBodega.heart({ name: st._meter.name, address: st._meter.address, coords: st._coords })); }); MyBodega.syncHearts(); }

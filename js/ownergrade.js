@@ -18,14 +18,19 @@
           return `<li><div class="name">${esc(nm)}</div><div class="small muted">${esc(addr)}</div>
             <div>${N.gradeBadge(e)}</div>
             <details class="small"><summary>What the inspector found</summary>${N.deficiencyList(e)}<p class="muted">Operator: ${esc(N.titleCase(e.owner))}</p></details>
-            <div class="cheese-meter og-cheese" data-i="${i}"></div>${CheeseMeter.placeLinks(nm, addr, e.coords)}</li>`;
+            <div data-claim-slot="${i}"></div><div class="cheese-meter og-cheese" data-i="${i}"></div>${CheeseMeter.placeLinks(nm, addr, e.coords)}<div class="og-claim" data-i="${i}"></div></li>`;
         }).join('') + '</ol>';
       out.querySelectorAll('.og-cheese').forEach(el => {
         const e = top[+el.dataset.i];
         CheeseMeter.render(el, { name: N.titleCase(e.trade || e.owner), address: `${N.titleCase(e.street)}, ${N.titleCase(e.city)}, NY ${e.zip}`, coords: e.coords, grade: e });
       });
+      if (window.Claims) {
+        const items = top.map(e => ({ name: N.titleCase(e.trade || e.owner), address: `${N.titleCase(e.street)}, ${N.titleCase(e.city)}, NY ${e.zip}` }));
+        Claims.decorate(out, items).then(() => out.querySelectorAll('.og-claim').forEach(el => { const st = items[+el.dataset.i]; if (Claims.get(st)) el.innerHTML = '<p class="small muted">This store is verified. To change hours or the deal, email us from the contact you gave.</p>'; else Claims.claimUI(el, st); }));
+      }
     } catch (err) { N.msg(out, 'The NY State data service is not answering. Try again in a minute.', 'error'); }
   }
+  if (/[?&]claimed=1/.test(location.search)) out.innerHTML = '<p class="notice">✔ Thanks! Your PayPal payment went through. Your Verified owner badge goes live within a day, once we confirm it.</p>';
   form.addEventListener('submit', ev => {
     ev.preventDefault();
     const name = $('ogName').value.trim(), zip = ($('ogZip').value.match(/\d{5}/) || [''])[0];

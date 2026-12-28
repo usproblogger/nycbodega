@@ -658,3 +658,12 @@ h2 img.ci, h3 img.ci { height: 1.3em; }
 .best-pin span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #d62828; color: #fff; font-weight: 900; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
 
 #today.slim .pill-row.below-map { display: flex !important; justify-content: center; margin: 8px auto 4px; }
+
+/* Owner claims */
+.badge.verified { background: #1a8f4c; color: #fff; }
+.verified-box { margin: 6px 0; padding: 6px 10px; border: 1px solid #1a8f4c; border-radius: 10px; background: #effaf3; text-align: left; }
+.verified-box .small { margin-top: 2px; }
+.best-pin.gold span { background: #e0a800; color: #222; }
+.claim-form { display: grid; gap: 8px; margin-top: 8px; }
+.claim-form input[type=text], .claim-form input:not([type]) { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.og-claim { margin-top: 8px; }

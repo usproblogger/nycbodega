@@ -60,6 +60,7 @@
       document.querySelectorAll('#today .pill-row').forEach(x => x.remove());
       const cm = $('fCheese'); delete cm.dataset.loaded;
       CheeseMeter.render(cm, { name, address: addr, coords: est.coords, grade: est });
+      if ($('fClaim')) { $('fClaim').innerHTML = ''; if (window.Claims) Claims.load([{ name, address: addr }]).then(() => { $('fClaim').innerHTML = Claims.badgeHtml(Claims.get({ name, address: addr })); }); }
       const links = CheeseMeter.placeLinks(name, addr, est.coords);
       if ($('today').classList.contains('slim')) $('map').insertAdjacentHTML('afterend', links.replace('class="pill-row"', 'class="pill-row below-map"'));
       else cm.insertAdjacentHTML('beforebegin', links);
