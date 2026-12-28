@@ -14,6 +14,18 @@
 </head>
 <body>
 <main class="wrap">
+  <section class="card tpl-section" id="mygrade" style="margin:0 0 14px">
+    <h2>🔎 Look up your bodega</h2>
+    <p class="small">Type your store's name to see its latest NY State inspection grade and its Cheese-o-Meter score. Add your ZIP if there are many with the same name.</p>
+    <form id="ogForm" class="og-form" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <input id="ogName" type="text" placeholder="Bodega name, like Lex Ave Deli" aria-label="Bodega name" style="flex:2 1 220px">
+      <input id="ogZip" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP (optional)" aria-label="ZIP code" style="flex:1 1 110px">
+      <button class="btn" type="submit">Check</button>
+    </form>
+    <div id="ogOut" aria-live="polite"></div>
+    <p class="source">Grades: NY State Dept. of Agriculture &amp; Markets, loaded live from data.ny.gov.</p>
+  </section>
+
   <div class="demo-banner"><b data-i18n="o.demoTag">DEMO</b> · <span data-i18n="o.demoText">This is a sample website for a fictional store, “Esquina Deli (sample)”. Menu, prices, phone numbers and reviews are made up to show what a bodega's own site could include. Use the language button at the top to switch English / Español.</span></div>
 
   <section class="tpl-hero">
@@ -109,5 +121,7 @@
 <script src="js/common.js?v=23"></script>
 <script src="js/hours.js?v=2"></script>
 <script src="js/owners.js?v=2"></script>
+<script src="js/cheese.js?v=25"></script>
+<script src="js/ownergrade.js?v=1"></script>
 </body>
 </html>
