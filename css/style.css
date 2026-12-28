@@ -650,3 +650,9 @@ img.ci.off-g { opacity: .45; }
 h2 img.ci, h3 img.ci { height: 1.3em; }
 /* Open Late: neighborhood picker (Alex, 2026-12-27) */
 .hood-select { display: block; width: 100%; margin: 8px 0 4px; padding: 10px 12px; font-size: 1rem; border: 1px solid var(--line, #ddd); border-radius: 10px; background: #fff; color: inherit; }
+/* Open Late + Near Me: same card, map only after results (Alex, 2026-12-27) */
+.late-home .botd-title .sign { background: #d62828; color: #fff; }
+.best-card .hood-select { max-width: 460px; margin: 8px auto 4px; }
+.best-card .map { margin: 10px 0; height: 300px; }
+.best-card .list { text-align: left; }
+.best-pin span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #d62828; color: #fff; font-weight: 900; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.4); }

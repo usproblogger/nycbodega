@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=91">
+<link rel="stylesheet" href="css/style.css?v=92">
 </head>
 <body class="home-page">
 <main class="wrap home">
@@ -71,18 +71,15 @@
     </section>
   </section>
   <section class="card featured my-card" id="myCard" hidden aria-label="My Bodega"><h3 class="botd-title"><span class="sign my-sign">❤️ My Bodega</span></h3><div id="myBody"></div></section>
-  <section class="card featured late-home" id="lateHome" hidden aria-labelledby="lTitle">
-    <h2 id="lTitle">🌙 Open Late Now</h2>
-    <form class="searchbar" id="L-searchForm">
-      <label for="L-q" class="sr-only">ZIP or neighborhood</label>
-      <input type="search" id="L-q" placeholder="ZIP, neighborhood or place" autocomplete="off">
-      <button type="submit">Search</button>
-      <button type="button" class="secondary" id="L-nearMe">📍 Near me</button>
-    </form>
+  <section class="card featured best-card late-home" id="lateHome" hidden aria-labelledby="lTitle">
+    <h2 id="lTitle" class="botd-title"><span class="sign">NYC Open Late Near Me</span></h2>
+    <p><button type="button" class="best-go" id="L-nearMe">🌙 Who's open near me</button></p>
+    <p class="small muted best-gps">📍 Uses your phone's GPS location</p>
+    <form class="best-where" id="L-searchForm"><input type="search" id="L-q" placeholder="or type a ZIP, neighborhood or address" aria-label="ZIP, neighborhood or address" autocomplete="off"><button type="submit">Go</button></form>
     <label for="L-hood" class="sr-only">Neighborhood</label><select id="L-hood" class="hood-select"></select>
-    <div class="toggles"><label><input type="checkbox" id="L-showClosed"> Also show closed and unknown-hours shops</label></div>
-    <div id="L-map" class="map" role="region" aria-label="Map of open shops"></div>
-    <div id="L-status" aria-live="polite"><p class="notice">Tap “Near me” or enter a ZIP to see who's open right now.</p></div>
+    <p class="small muted"><label><input type="checkbox" id="L-showClosed"> Also show closed and unknown-hours shops</label></p>
+    <div id="L-mapWrap" hidden><div id="L-map" class="map" role="region" aria-label="Map of open shops"></div></div>
+    <div id="L-status" aria-live="polite"></div>
     <ul class="list" id="L-results"></ul>
     <p class="source">Shops and hours from OpenStreetMap, may be out of date. “Now” is New York time.</p>
   </section>
@@ -90,8 +87,10 @@
     <h2 id="bTitle" class="botd-title"><span class="sign">NYC Best Bodega Near Me</span></h2>
     <p><button type="button" class="best-go" id="bestGo">🏆 Find the best near me</button></p>
     <p class="small muted best-gps">📍 Uses your phone's GPS location</p>
-    <form class="best-where" id="bestForm"><input id="bestQ" name="q" placeholder="or type an address, like 350 5th Ave" aria-label="Street address" required><button type="submit">Go</button></form>
+    <form class="best-where" id="bestForm"><input type="search" id="bestQ" name="q" placeholder="or type a ZIP, neighborhood or address" aria-label="ZIP, neighborhood or address" required><button type="submit">Go</button></form>
+    <label for="bestHood" class="sr-only">Neighborhood</label><select id="bestHood" class="hood-select"></select>
     <p class="small muted">Ranked by the secret Cheese-o-Meter.</p>
+    <div id="bestMapWrap" hidden><div id="bestMap" class="map" role="region" aria-label="Map of the top bodegas"></div></div>
     <div id="bestOut" aria-live="polite"></div>
   </section>
   <section class="card featured cat-card" id="catCard" hidden aria-label="Cat sighting">
@@ -217,9 +216,9 @@ NYCB.renderWeather(document.getElementById('weather'));
 <script src="js/opennow.js?v=1"></script>
 <script src="js/tags.js?v=2"></script>
 <script src="js/today.js?v=19"></script>
-<script src="js/homebest.js?v=4"></script>
+<script src="js/homebest.js?v=5"></script>
 <script>window.LATE_PREFIX = 'L-';</script>
-<script src="js/late.js?v=7"></script>
+<script src="js/late.js?v=8"></script>
 <script src="js/homeheart.js?v=1"></script>
 <script src="js/cats.js?v=4"></script>
 </body>

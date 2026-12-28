@@ -8,10 +8,21 @@
     const a = N.parseQuery(text);
     if (a && a.zip) { const c = await N.zipCenter(a.zip).catch(() => null); if (c) return c; }
     try {
-      const r = await N.fetchJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-74.27,40.92,-73.68,40.49&bounded=1&q=' + encodeURIComponent(text), {}, 10000);
-      if (r && r[0]) return [parseFloat(r[0].lat), parseFloat(r[0].lon)];
+      const g = await N.geocodeNYC(text);
+      if (g) return g.ll;
     } catch (e) { /* ignore */ }
     return null;
+  }
+  let bmap = null, blayer = null;
+  function showMap(pos, top) {
+    const w = $('bestMapWrap'); if (!w || !window.L) return;
+    w.hidden = false;
+    if (!bmap) { bmap = N.makeMap($('bestMap')); if (!bmap) return; blayer = L.layerGroup().addTo(bmap); }
+    bmap.invalidateSize(); blayer.clearLayers();
+    const pts = [pos];
+    top.forEach((st, i) => { L.marker(st._coords, { icon: L.divIcon({ className: 'best-pin', html: '<span>' + (i + 1) + '</span>', iconSize: [28, 28] }) }).bindPopup('<b>#' + (i + 1) + ' ' + esc(st._meter.name) + '</b><br>' + esc(st._meter.address)).addTo(blayer); pts.push(st._coords); });
+    L.circleMarker(pos, { radius: 7, color: '#1d4ed8', fillColor: '#3b82f6', fillOpacity: 1 }).bindPopup('You / search point').addTo(blayer);
+    bmap.fitBounds(pts, { padding: [24, 24], maxZoom: 16 });
   }
   async function run(typed) {
     out.innerHTML = '<p class="notice">Finding your location…</p>';
@@ -38,6 +49,7 @@
       near.sort((a, b) => b._score - a._score);
       const top = near.slice(0, 5);
       if (!top.length) { N.msg(out, '🐈 No bodegas within half a mile? Even the cat left. Try another address.'); return; }
+      showMap(pos, top);
       out.innerHTML = '<ol class="best-list">' + top.map((st, i) => {
         const m = st._meter;
         return `<li><div class="name"><span class="rank">#${i + 1}</span> ${esc(m.name)} ${CheeseMeter.scoreChip(CheeseMeter.score(m))}</div>
@@ -50,5 +62,6 @@
     } catch (e) { N.msg(out, e.message || 'The NY State data service is not answering. Try again in a minute.', 'error'); }
   }
   $('bestGo').addEventListener('click', () => run(''));
+  if ($('bestHood')) { N.hoodSelect($('bestHood')); $('bestHood').addEventListener('change', () => { const v = $('bestHood').value; if (!v) return; $('bestQ').value = v.replace(/\b\w/g, m => m.toUpperCase()); run(v); }); }
   $('bestForm').addEventListener('submit', e => { e.preventDefault(); run($('bestQ').value.trim()); });
 })();

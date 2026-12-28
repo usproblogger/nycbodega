@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const N = NYCB, esc = N.esc, C = SITE_CONFIG, OH = window.OpeningHours;
-  N.addStrings({ es: { 'l.title': '🌙 Abierto tarde ahora', 'f.search': 'Buscar', 'f.near': '📍 Cerca de mí' } });
+  N.addStrings({ es: { 'l.title': 'Abierto tarde cerca de mí', 'f.search': 'Ir', 'f.near': '📍 Cerca de mí' } });
   const P = window.LATE_PREFIX || '';
   const $ = id => document.getElementById(P + id);
   if (!$('map')) return;
@@ -54,6 +54,7 @@
       if (layer) { L.circleMarker(s.ll, { radius: 8, weight: 2, color: '#fff', fillColor: st && st.open ? '#1a8f4c' : '#888', fillOpacity: .95 }).bindPopup(`<b>${esc(s.name)}</b><br>${badge}`).addTo(layer); pts.push(s.ll); }
     });
     fillCheese(list.slice(0, 25).map(r => r.s));
+    if ($('mapWrap') && $('mapWrap').hidden) { $('mapWrap').hidden = false; if (map) map.invalidateSize(); }
     if (layer) { L.circleMarker(origin, { radius: 7, color: '#1d4ed8', fillColor: '#3b82f6', fillOpacity: 1 }).bindPopup('Search point').addTo(layer); map.fitBounds(pts, { padding: [24, 24], maxZoom: 16 }); }
   }
 

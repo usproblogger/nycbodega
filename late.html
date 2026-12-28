@@ -11,27 +11,22 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=91">
+<link rel="stylesheet" href="css/style.css?v=92">
 </head>
 <body>
 <main class="wrap">
-  <h1 data-i18n="l.title">🌙 Open Late Now</h1>
+  <section class="card featured best-card late-home" aria-labelledby="lTitle">
+  <h1 id="lTitle" class="botd-title"><span class="sign" data-i18n="l.title">NYC Open Late Near Me</span></h1>
   <div class="weather-line" id="weather" aria-live="polite">Loading weather…</div>
-  <form class="searchbar" id="searchForm">
-    <label for="q" class="sr-only">ZIP or neighborhood</label>
-    <input type="search" id="q" placeholder="ZIP, neighborhood or place" autocomplete="off">
-    <button type="submit" data-i18n="f.search">Search</button>
-    <button type="button" class="secondary" id="nearMe" data-i18n="f.near">📍 Near me</button>
-  </form>
+  <p><button type="button" class="best-go" id="nearMe">🌙 Who's open near me</button></p>
+  <p class="small muted best-gps">📍 Uses your phone's GPS location</p>
+  <form class="best-where" id="searchForm"><input type="search" id="q" placeholder="or type a ZIP, neighborhood or address" aria-label="ZIP, neighborhood or address" autocomplete="off"><button type="submit" data-i18n="f.search">Go</button></form>
   <label for="hood" class="sr-only">Neighborhood</label><select id="hood" class="hood-select"></select>
-    <div class="toggles"><label><input type="checkbox" id="showClosed"> Also show closed and unknown-hours shops</label></div>
-  <div class="split">
-    <div><div id="map" class="map" role="region" aria-label="Map of open shops"></div></div>
-    <div>
-      <div id="status" aria-live="polite"><p class="notice">Tap “Near me” or enter a ZIP to see who's open right now.</p></div>
-      <ul class="list" id="results"></ul>
-    </div>
-  </div>
+  <p class="small muted"><label><input type="checkbox" id="showClosed"> Also show closed and unknown-hours shops</label></p>
+  <div id="mapWrap" hidden><div id="map" class="map" role="region" aria-label="Map of open shops"></div></div>
+  <div id="status" aria-live="polite"></div>
+  <ul class="list" id="results"></ul>
+  </section>
   <p class="source">Shops and hours from OpenStreetMap (convenience stores and delis), may be out of date. Holiday hours are not known. Call ahead if it matters. “Now” is New York time.</p>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -39,6 +34,6 @@
 <script src="js/common.js?v=23"></script>
 <script src="js/hours.js?v=2"></script>
 <script src="js/cheese.js?v=25"></script>
-<script src="js/late.js?v=7"></script>
+<script src="js/late.js?v=8"></script>
 </body>
 </html>
