@@ -667,3 +667,5 @@ h2 img.ci, h3 img.ci { height: 1.3em; }
 .claim-form { display: grid; gap: 8px; margin-top: 8px; }
 .claim-form input[type=text], .claim-form input:not([type]) { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
 .og-claim { margin-top: 8px; }
+
+.note-merch { width: 100%; margin-top: 22px; transform: rotate(-1.2deg); background: linear-gradient(180deg, #fff3a8, #ffe873 85%, #f5d94a); }
