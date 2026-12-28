@@ -51,9 +51,10 @@
     el.innerHTML = `<button type="button" class="btn claim-btn">🏷️ Claim this bodega, $${price} a month</button>`;
     el.querySelector('.claim-btn').addEventListener('click', () => {
       el.innerHTML = `<form class="claim-form">
-        <p class="small"><b>Verified owner, $${price} a month:</b> a ✔ Verified badge, your hours and today's deal on your store's cards, and a gold pin on the map. Cancel anytime in PayPal.</p>
+        <p class="small"><b>Verified owner, $${price} a month:</b> a ✔ Verified badge and a gold map pin, plus an owner sign-in to post your news, menu, inventory, hours and today's deal on your store's own page. Cancel anytime in PayPal.</p>
         <input name="owner" required maxlength="60" placeholder="Your name" aria-label="Your name">
-        <input name="contact" required maxlength="100" placeholder="Phone or email" aria-label="Phone or email">
+        <input name="contact" type="email" required maxlength="100" placeholder="Your email (you'll sign in with it)" aria-label="Your email">
+        <input name="phone" maxlength="30" placeholder="Store phone (optional)" aria-label="Store phone">
         <input name="hours" maxlength="200" placeholder="Hours, like Open 24/7 or 6am to 1am" aria-label="Hours">
         <input name="deal" maxlength="160" placeholder="Today's deal (optional), like 2 coffees for $3" aria-label="Deal">
         <label class="small"><input type="checkbox" name="ok" required> I own or manage this store.</label>
@@ -63,15 +64,26 @@
         ev.preventDefault();
         const fd = new FormData(f), msg = f.querySelector('.claim-msg');
         msg.textContent = 'Saving…';
-        const q = new URLSearchParams({ claim: '1', ckey: key(store), store: store.name, addr: store.address, owner: fd.get('owner'), contact: fd.get('contact'), hours: fd.get('hours') || '', deal: fd.get('deal') || '', client: clientId() });
+        const q = new URLSearchParams({ claim: '1', ckey: key(store), store: store.name, addr: store.address, owner: fd.get('owner'), contact: fd.get('contact') + (fd.get('phone') ? ' · ' + fd.get('phone') : ''), hours: fd.get('hours') || '', deal: fd.get('deal') || '', client: clientId() });
         try {
           const d = await jsonp(C.CHEESE_API_URL + '?' + q.toString());
-          if (!d || !d.ok) { msg.textContent = 'Please fill in your name and a phone or email.'; return; }
+          if (!d || !d.ok) { msg.textContent = 'Please fill in your name and your email.'; return; }
           el.innerHTML = '<p class="small">Saved. Last step: start the monthly PayPal payment. Your badge goes live once we confirm it.</p>';
           el.appendChild(paypalForm(d.id, store, d.pp));
         } catch (e) { msg.textContent = 'The site could not save that. Try again in a minute.'; }
       });
     });
   }
-  window.Claims = { load, get, badgeHtml, decorate, claimUI, key };
+  /* Owner account API (POST JSON to the Apps Script; readable response, no preflight with text/plain). */
+  async function api(body) {
+    const r = await fetch(C.CHEESE_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ owner: 1 }, body)) });
+    return r.json();
+  }
+  /* Every bodega has its own page, built on the fly from its name + address. */
+  function pageUrl(name, address, coords) {
+    const q = new URLSearchParams({ n: name || '', a: address || '' });
+    if (coords && coords.length === 2) q.set('ll', (+coords[0]).toFixed(5) + ',' + (+coords[1]).toFixed(5));
+    return 'bodega.html?' + q.toString();
+  }
+  window.Claims = { load, get, badgeHtml, decorate, claimUI, key, jsonp, api, pageUrl };
 })();

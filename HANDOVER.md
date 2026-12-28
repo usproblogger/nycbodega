@@ -15,3 +15,8 @@ Everything runs from this repo plus one Google Sheet with a bound Apps Script. N
 
 ## Owner claims (how they work)
 Owner looks up the store on For owners > Claim this bodega > form saves a row in the Claims tab > PayPal monthly subscription (custom = claim id) > PayPal IPN marks `paid` > owner of the site sets `approved` = yes > Verified badge, hours, deal and a gold map pin appear.
+
+## Store pages + owner sign-in (2026-12-28)
+- Every bodega has a page, made on the fly: `bodega.html?n=<name>&a=<address>&ll=<lat,lng>` (the 🏪 Store page pill on every card). It shows the live grade, Cheese-o-Meter, directions and a Claim box; verified stores also show the owner's phone, hours, deal, about, news, menu and inventory.
+- Owners sign in at `account.html` with the email on their approved claim: the Apps Script emails a 6-digit code (15 min), then a 30-day sign-in. They edit their page there. Data lives in the sheet tabs `Pages` (one JSON row per store) and `OwnerAuth`. Saving also updates hours/deal in `Claims`.
+- Only claims with approved = yes can sign in. Codes are sent by MailApp from the sheet owner's Gmail (about 100 emails a day on a free Google account).

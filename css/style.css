@@ -669,3 +669,28 @@ h2 img.ci, h3 img.ci { height: 1.3em; }
 .og-claim { margin-top: 8px; }
 
 .note-merch { width: 100%; margin-top: 22px; transform: rotate(-1.2deg); background: linear-gradient(180deg, #fff3a8, #ffe873 85%, #f5d94a); }
+
+/* store pages (bodega.html) + owner account (account.html) */
+.sp-hero .sp-addr { margin: .3em 0 .6em; opacity: .92; }
+.sp-hero .badge.verified { background: #fff; color: #1a8f4c; font-size: .8rem; }
+.sp-hero .pill-row { margin-top: 6px; }
+.sp-news { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.sp-news:first-of-type { border-top: 0; margin-top: 0; }
+.sp-news h3 { margin: 2px 0; }
+.sp-table { width: 100%; border-collapse: collapse; }
+.sp-table td { padding: 6px 4px; border-bottom: 1px dashed var(--line); }
+.sp-table td.r { text-align: right; white-space: nowrap; }
+.badge.sp-low { background: var(--amber); color: #fff; }
+.sp-search { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; margin: 4px 0 8px; }
+.owner-acct .card { margin-bottom: 14px; }
+.owner-editor label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; margin: 8px 0; }
+.owner-editor input, .owner-editor textarea, .owner-editor select, .owner-acct select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 400; width: 100%; }
+.ed-row { display: flex; gap: 6px; align-items: flex-start; margin: 6px 0; }
+.ed-row > input, .ed-row > select { flex: 1 1 0; min-width: 0; }
+.ed-row .ed-price { flex: 0 0 70px; }
+.ed-row.ed-news { flex-wrap: wrap; }
+.ed-row.ed-news > input { flex: 1 1 calc(100% - 44px); }
+.ed-row.ed-news > textarea { flex: 1 1 100%; order: 3; }
+.ed-del { flex: 0 0 34px; height: 36px; border: 1px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; color: var(--red); }
+.btn.ghost { background: #fff; color: var(--awning-dark); border: 1px dashed var(--awning-dark); }
+.ed-save { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; display: flex; gap: 10px; align-items: center; }

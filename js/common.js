@@ -7,7 +7,7 @@
   const STRINGS = {
     en: {
       'nav.home': 'Home', 'nav.finder': 'Finder', 'nav.grades': 'Grades', 'nav.today': 'Bodega of the Day',
-      'nav.late': 'Open Late', 'nav.cheese': 'Cheese-o-Meter', 'nav.owners': 'For owners', 'nav.stock': 'What to Stock', 'nav.stories': '📖 Stories', 'nav.cats': '🐈 Cats',
+      'nav.late': 'Open Late', 'nav.cheese': 'Cheese-o-Meter', 'nav.owners': 'For owners', 'nav.account': '🔑 Owner sign-in', 'nav.stock': 'What to Stock', 'nav.stories': '📖 Stories', 'nav.cats': '🐈 Cats',
       'footer.sources': 'Data: NY State Dept. of Agriculture & Markets (Retail Food Stores; Food Safety Inspections) via data.ny.gov · Weather: Open-Meteo · Maps & hours: © OpenStreetMap contributors',
       'footer.indep': 'Independent site, not affiliated with NY State or any bodega group.',
       'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'Heart of the Block',
@@ -18,7 +18,7 @@
     },
     es: {
       'nav.home': 'Inicio', 'nav.finder': 'Buscador', 'nav.grades': 'Inspecciones', 'nav.today': 'Bodega del Día',
-      'nav.late': 'Abierto tarde', 'nav.cheese': 'Quesómetro', 'nav.owners': 'Para dueños', 'nav.stock': 'Qué vender', 'nav.stories': '📖 Historias', 'nav.cats': '🐈 Gatos',
+      'nav.late': 'Abierto tarde', 'nav.cheese': 'Quesómetro', 'nav.owners': 'Para dueños', 'nav.account': '🔑 Entrar', 'nav.stock': 'Qué vender', 'nav.stories': '📖 Historias', 'nav.cats': '🐈 Gatos',
       'footer.sources': 'Datos: Departamento de Agricultura y Mercados del Estado de NY (tiendas de alimentos; inspecciones) vía data.ny.gov · Clima: Open-Meteo · Mapas y horarios: © colaboradores de OpenStreetMap',
       'footer.indep': 'Sitio independiente, sin afiliación con el Estado de NY ni con ningún grupo de bodegas.',
       'footer.copy': '© 2026 NYC Bodega', 'brand.tag': 'El corazón de la cuadra', 'footer.about': 'Sobre NYC Bodega', 'home.queso': 'Hola, soy Queso 👋',
@@ -49,10 +49,10 @@
 
   /* ---------------- layout ---------------- */
   function renderChrome(active) {
-    const OWNER = ['owners', 'stock', 'grades'];
+    const OWNER = ['owners', 'stock', 'grades', 'account'];
     const owner = OWNER.includes(active);
     const nav = owner
-      ? [['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock'], ['grades.html', 'nav.grades', 'grades']]
+      ? [['owners.html', 'nav.owners', 'owners'], ['account.html', 'nav.account', 'account'], ['stock.html', 'nav.stock', 'stock'], ['grades.html', 'nav.grades', 'grades']]
       : [['index.html', 'nav.home', 'home']];
     const sw = owner
       ? '<a class="mode-switch" href="index.html">Back to personal mode</a>'

@@ -224,7 +224,7 @@
     return `${img}<div class="pill-row">
       <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">📍 Google Maps page</a>
       <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${enc(address)}">🧭 Directions</a>
-      <a class="pill" target="_blank" rel="noopener" href="${sv}">👀 Street View</a></div>`;
+      <a class="pill" target="_blank" rel="noopener" href="${sv}">👀 Street View</a>${window.Claims ? `<a class="pill" href="${Claims.pageUrl(name, address, coords)}">🏪 Store page</a>` : ''}</div>`;
   }
 
 
