@@ -615,3 +615,25 @@ body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 42px) / 4);
   body.home-page .window-wide { position: sticky; top: 0; z-index: 0; background-position: center top; }
   body.home-page .home .board { position: relative; z-index: 1; }
 }
+/* Phones look like desktop: full-width sticky skyline band, notes + stoplight side by side, stories 3 across, cats 4 across (Alex, 2026-12-27) */
+@media (max-width: 700px) {
+  body.home-page { overflow-x: hidden; }
+  body.home-page main.home { padding-top: 0; }
+  body.home-page .window-wide { display: block; position: sticky; top: 0; z-index: 0; width: 100vw; margin-left: calc(50% - 50vw); aspect-ratio: 1792 / 592; background: #0b1530 url("../images/brand/window-night-wide.jpg") center top / cover no-repeat; border-bottom: 6px solid #5a3a22; box-shadow: 0 6px 14px rgba(0,0,0,.5); }
+  body.home-page .home .board .window-view { display: none; }
+  body.home-page .home .board, body.home-page .home .board .sign-rig { overflow: visible; }
+  body.home-page .home .board { position: relative; z-index: 1; margin-top: 0; border-top-width: 0; margin-left: 1%; margin-right: 1%; padding: 8px 6px 18px; }
+  body.home-page .home .board .queso-sticker { width: 84px; height: 84px; margin-top: -60px; margin-bottom: -18px; }
+  body.home-page .home .board .board-row { grid-template-columns: 1fr auto; justify-items: stretch; gap: 6px; }
+  body.home-page .home .board .board-side { flex-direction: column; align-items: center; gap: 6px; }
+  body.home-page .home .board .stoplight { width: 78px; margin: 6px; gap: 6px; padding: 8px 0; }
+  body.home-page .home .board .lamp { width: 58px; height: 58px; border-width: 3px; }
+  body.home-page .home .board .lamp::before { inset: -6px; border-width: 3px; }
+  body.home-page .home .board .lamp-e { font-size: 1.05rem; } body.home-page .home .board .lamp-t { font-size: .55rem; }
+  body.home-page .home .board .say-box { max-width: 90px; } body.home-page .home .board .say-box .say { font-size: .62rem; padding: 5px 6px; }
+  body.home-page .home .board .plate .heart-title { font-size: 1.05rem; } body.home-page .home .board .plate-tag { font-size: .66rem; }
+  body.home-page .home .board .note { padding: 10px 8px; } body.home-page .home .board .note .intro-title { font-size: .82rem; } body.home-page .home .board .note .intro-text { font-size: .62rem; }
+  body.home-page .home .board .hs-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 6px; }
+  body.home-page .home .board .hs-note { min-height: 80px; font-size: .6rem; padding: 8px 5px; }
+  body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 21px) / 4); }
+}
