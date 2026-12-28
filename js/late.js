@@ -144,7 +144,11 @@
     $('hood').addEventListener('change', () => { const v = $('hood').value; if (!v) return; $('q').value = v.replace(/\b\w/g, m => m.toUpperCase()); $('searchForm').requestSubmit(); });
   }
   $('showClosed').addEventListener('change', () => { if (shops.length) render(); });
-  window.LateNow = { show() { if (map) setTimeout(() => map.invalidateSize(), 60); } };
+  const WALL_ST = [40.7069, -74.0113];
+  window.LateNow = {
+    show() { if (map) setTimeout(() => map.invalidateSize(), 60); if (!shops.length && !origin) { $('q').value = 'Wall Street'; run(WALL_ST, 'Wall Street (Financial District)'); } }
+  };
   const q0 = P ? null : new URLSearchParams(location.search).get('q');
   if (q0) { $('q').value = q0; $('searchForm').requestSubmit(); }
+  else if (!P) { $('q').value = 'Wall Street'; run(WALL_ST, 'Wall Street (Financial District)'); }
 })();

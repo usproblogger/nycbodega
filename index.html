@@ -163,7 +163,7 @@ NYCB.renderWeather(document.getElementById('weather'));
   const best = $('bestCard'), cat = $('catCard'), today = $('today'), cats = $('catsHome'), late = $('lateHome');
   function only(show) { [best, cat, today, cats, late].filter(Boolean).forEach(el => { el.hidden = !show.includes(el); }); show[0].scrollIntoView({ behavior: 'smooth' }); }
   $('lampLate').addEventListener('click', e => { e.preventDefault(); only([late]); if (window.LateNow) LateNow.show(); });
-  $('lampBest').addEventListener('click', e => { e.preventDefault(); only([best]); });
+  $('lampBest').addEventListener('click', e => { e.preventDefault(); only([best]); if (window.BestNow) BestNow.show(); });
   $('catUpOpen').addEventListener('click', () => { const f = $('catForm'); f.hidden = !f.hidden; if (!f.hidden) f.photo.focus(); });
   $('lampSpin').addEventListener('click', e => { e.preventDefault(); $('spinBtn').click(); only([today]); });
 })();
@@ -216,9 +216,9 @@ NYCB.renderWeather(document.getElementById('weather'));
 <script src="js/opennow.js?v=1"></script>
 <script src="js/tags.js?v=2"></script>
 <script src="js/today.js?v=19"></script>
-<script src="js/homebest.js?v=5"></script>
+<script src="js/homebest.js?v=6"></script>
 <script>window.LATE_PREFIX = 'L-';</script>
-<script src="js/late.js?v=8"></script>
+<script src="js/late.js?v=9"></script>
 <script src="js/homeheart.js?v=1"></script>
 <script src="js/cats.js?v=4"></script>
 </body>

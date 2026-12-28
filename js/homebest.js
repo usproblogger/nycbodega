@@ -24,7 +24,9 @@
     L.circleMarker(pos, { radius: 7, color: '#1d4ed8', fillColor: '#3b82f6', fillOpacity: 1 }).bindPopup('You / search point').addTo(blayer);
     bmap.fitBounds(pts, { padding: [24, 24], maxZoom: 16 });
   }
+  let ran = false;
   async function run(typed) {
+    ran = true;
     out.innerHTML = '<p class="notice">Finding your location…</p>';
     try {
       let pos;
@@ -62,6 +64,7 @@
     } catch (e) { N.msg(out, e.message || 'The NY State data service is not answering. Try again in a minute.', 'error'); }
   }
   $('bestGo').addEventListener('click', () => run(''));
+  window.BestNow = { show() { if (!ran) { $('bestQ').value = 'Wall Street'; run('11 Wall Street'); } } };
   if ($('bestHood')) { N.hoodSelect($('bestHood')); $('bestHood').addEventListener('change', () => { const v = $('bestHood').value; if (!v) return; $('bestQ').value = v.replace(/\b\w/g, m => m.toUpperCase()); run(v); }); }
   $('bestForm').addEventListener('submit', e => { e.preventDefault(); run($('bestQ').value.trim()); });
 })();
