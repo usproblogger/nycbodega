@@ -35,10 +35,10 @@
     root.querySelectorAll('[data-claim-slot]').forEach(sl => { const st = items[+sl.dataset.claimSlot]; if (st) sl.innerHTML = badgeHtml(get(st)); });
   }
   function clientId() { try { let c = localStorage.getItem('nycb.client'); if (!c) { c = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('nycb.client', c); } return c; } catch (e) { return 'anon' + Math.random().toString(36).slice(2, 10); } }
-  function paypalForm(id, store) {
+  function paypalForm(id, store, pp) {
     const f = document.createElement('form');
     f.method = 'post'; f.action = 'https://www.paypal.com/cgi-bin/webscr'; f.target = '_top';
-    const v = { cmd: '_xclick-subscriptions', business: C.PAYPAL_EMAIL, item_name: 'NYC Bodega Verified owner: ' + store.name, item_number: id, custom: id,
+    const v = { cmd: '_xclick-subscriptions', business: pp || C.PAYPAL_EMAIL, item_name: 'NYC Bodega Verified owner: ' + store.name, item_number: id, custom: id,
       a3: Number(C.CLAIM_PRICE || 5).toFixed(2), p3: '1', t3: 'M', src: '1', currency_code: 'USD', no_shipping: '1', no_note: '1',
       notify_url: C.CHEESE_API_URL, return: 'https://www.nycbodega.com/owners.html?claimed=1', cancel_return: 'https://www.nycbodega.com/owners.html' };
     for (const k in v) { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v[k]; f.appendChild(i); }
@@ -68,7 +68,7 @@
           const d = await jsonp(C.CHEESE_API_URL + '?' + q.toString());
           if (!d || !d.ok) { msg.textContent = 'Please fill in your name and a phone or email.'; return; }
           el.innerHTML = '<p class="small">Saved. Last step: start the monthly PayPal payment. Your badge goes live once we confirm it.</p>';
-          el.appendChild(paypalForm(d.id, store));
+          el.appendChild(paypalForm(d.id, store, d.pp));
         } catch (e) { msg.textContent = 'The site could not save that. Try again in a minute.'; }
       });
     });

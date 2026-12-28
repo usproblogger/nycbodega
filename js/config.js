@@ -24,7 +24,7 @@ const SITE_CONFIG = {
   ],
   // Free Cheese Meter votes (Google Apps Script web app on the NYC Bodega Cheese Votes sheet)
   CHEESE_API_URL: 'https://script.google.com/macros/s/AKfycbz3P3-eLkoimVzadqTv_tSo4ufa0dM4Dje60sdcMyTgpgC1qaa5p0wZlz82kOWTV0Z8Ng/exec',
-  // Owner claims: PayPal account that receives the $5/month Verified owner payments (buyer swaps at sale)
+  // Owner claims: the PayPal email now lives in the sheet's Settings tab (paypal_email); this is only a fallback
   PAYPAL_EMAIL: 'usproblogger1@gmail.com',
   CLAIM_PRICE: 5,
   PLACES_URL: 'https://places.googleapis.com/v1/places:searchText',
