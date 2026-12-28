@@ -57,10 +57,12 @@
         if (!map) map = N.makeMap($('map'), est.coords, 16); else map.setView(est.coords, 16);
         if (map) { if (marker) marker.remove(); marker = N.gradeMarker(est.coords, est).addTo(map).bindPopup(`<b>${esc(name)}</b><br>${esc(addr)}`); }
       } else $('map').hidden = true;
-      document.querySelectorAll('#featured .pill-row').forEach(x => x.remove());
+      document.querySelectorAll('#today .pill-row').forEach(x => x.remove());
       const cm = $('fCheese'); delete cm.dataset.loaded;
       CheeseMeter.render(cm, { name, address: addr, coords: est.coords, grade: est });
-      cm.insertAdjacentHTML('beforebegin', CheeseMeter.placeLinks(name, addr, est.coords));
+      const links = CheeseMeter.placeLinks(name, addr, est.coords);
+      if ($('today').classList.contains('slim')) $('map').insertAdjacentHTML('afterend', links.replace('class="pill-row"', 'class="pill-row below-map"'));
+      else cm.insertAdjacentHTML('beforebegin', links);
       curKey = N.normName(est.owner).replace(/\s/g, '_');
       votes(curKey);
     } catch (e) {

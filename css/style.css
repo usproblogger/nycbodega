@@ -656,3 +656,5 @@ h2 img.ci, h3 img.ci { height: 1.3em; }
 .best-card .map { margin: 10px 0; height: 300px; }
 .best-card .list { text-align: left; }
 .best-pin span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #d62828; color: #fff; font-weight: 900; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+
+#today.slim .pill-row.below-map { display: flex !important; justify-content: center; margin: 8px auto 4px; }
