@@ -8,12 +8,12 @@
 <meta property="og:title" content="NYC Bodega">
 <meta property="og:description" content="Bodega finder, inspection grades, Random Bodega, and open-late snack runs across the five boroughs.">
 <meta name="theme-color" content="#c8372d">
-<link rel="icon" type="image/png" href="images/brand/favicon-64.png">
-<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="images/brand/favicon-64.png?v=2">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png?v=2">
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=89">
+<link rel="stylesheet" href="css/style.css?v=90">
 </head>
 <body class="home-page">
 <main class="wrap home">
@@ -22,7 +22,7 @@
     <div class="sign-rig">
       <span class="wire wire-l" aria-hidden="true"></span><span class="wire wire-r" aria-hidden="true"></span>
       <div class="window-view" aria-hidden="true"></div>
-      <img class="queso-sticker" src="images/brand/queso-512.png" alt="Queso, the NYC Bodega cat" width="150" height="150">
+      <img class="queso-sticker" src="images/brand/queso-512.png?v=2" alt="Queso, the NYC Bodega cat" width="150" height="150">
       <div class="plate">
         <p class="queso-name" data-i18n="home.queso">Hi, I'm Queso 👋</p>
         <h2 class="heart-title" data-i18n="home.heart">Heart of the Block</h2>
@@ -36,8 +36,8 @@
         <a class="note note-cheese" href="cheese-o-meter.html">
           <span class="pin" aria-hidden="true"></span>
           <span class="intro-kicker">Introducing</span>
-          <span class="intro-title"><img src="images/brand/queso-128.png" alt="" width="30" height="30"> The Cheese-o-Meter</span>
-          <span class="intro-cheese" aria-hidden="true">🧀🧀🧀🧀🧀</span>
+          <span class="intro-title"><img src="images/brand/queso-128.png?v=2" alt="" width="30" height="30"> The Cheese-o-Meter</span>
+          <span class="intro-cheese" aria-hidden="true"><img class="ci" src="images/cheese/sad-rind.png?v=1" alt=""><img class="ci" src="images/cheese/small-piece.png?v=1" alt=""><img class="ci" src="images/cheese/half-piece.png?v=1" alt=""><img class="ci" src="images/cheese/big-wedge.png?v=1" alt=""><img class="ci" src="images/cheese/full-wedge.png?v=1" alt=""></span>
           <span class="intro-text">One score from 1 to 5 cheese that tells you, at a glance, if a bodega is worth the walk.</span>
           <span class="intro-go">See how it works →</span>
         </a>
@@ -143,7 +143,7 @@
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/config.js?v=10"></script>
-<script src="js/common.js?v=19"></script>
+<script src="js/common.js?v=20"></script>
 <script>
 NYCB.addStrings({
   en: {},
@@ -211,14 +211,14 @@ NYCB.renderWeather(document.getElementById('weather'));
   }).catch(() => { el.innerHTML = '<a class="note hs-note hs-more-note" href="stories.html"><span class="pin" aria-hidden="true"></span><span class="hs-h">Bodega Stories →</span></a>'; });
 })();
 </script>
-<script src="js/cheese.js?v=24"></script>
+<script src="js/cheese.js?v=25"></script>
 <script src="js/hours.js?v=2"></script>
 <script src="js/opennow.js?v=1"></script>
 <script src="js/tags.js?v=1"></script>
 <script src="js/today.js?v=19"></script>
 <script src="js/homebest.js?v=4"></script>
 <script>window.LATE_PREFIX = 'L-';</script>
-<script src="js/late.js?v=4"></script>
+<script src="js/late.js?v=5"></script>
 <script src="js/homeheart.js?v=1"></script>
 <script src="js/cats.js?v=4"></script>
 </body>

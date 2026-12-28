@@ -60,9 +60,12 @@
   }
 
 
+  const CI = ['sad-rind', 'small-piece', 'half-piece', 'big-wedge', 'full-wedge'];
+  const ci = (f, cls) => `<img class="ci${cls ? ' ' + cls : ''}" src="images/cheese/${f}.png?v=1" alt="" aria-hidden="true">`;
+  const lvlImg = v => ci(CI[Math.max(1, Math.min(5, Math.round(v))) - 1]);
   function cheeses(n) {
     let h = '<span class="cheese-icons" role="img" aria-label="' + n + ' of 4 cheese: ' + LABELS[n] + '">';
-    for (let i = 1; i <= 4; i++) h += `<span class="cheese ${i <= n ? 'on' : 'off'}" aria-hidden="true">🧀</span>`;
+    for (let i = 1; i <= 4; i++) h += i <= n ? ci('big-wedge', 'cheese on') : ci('grey', 'cheese off-g');
     return h + '</span>';
   }
 
@@ -109,11 +112,11 @@
   }
   function scoreChip(sc) {
     const cls = sc.total >= 4 ? 'hi' : sc.total >= 2.5 ? 'mid' : 'lo';
-    return `<span class="score-chip ${cls}" title="Cheese-o-Meter (secret recipe)">🧀 ${sc.total.toFixed(1)}<small>/5</small></span>`;
+    return `<span class="score-chip ${cls}" title="Cheese-o-Meter (secret recipe)">${lvlImg(sc.total)} ${sc.total.toFixed(1)}<small>/5</small></span>`;
   }
   function cheese5(v) {
     let h = `<span class="cheese-icons big" role="img" aria-label="${v.toFixed(1)} of 5 cheese">`;
-    for (let i = 1; i <= 5; i++) { const f = Math.max(0, Math.min(1, v - (i - 1))); h += `<span class="cheese5" aria-hidden="true"><span class="c-off">🧀</span><span class="c-on" style="width:${Math.round(f * 100)}%">🧀</span></span>`; }
+    h += ci('scale', 'ci-scale') + lvlImg(v);
     return h + '</span>';
   }
   function bar(v) { return `<span class="pbar"><span style="width:${Math.round((v - 1) / 4 * 100)}%"></span></span> <b>${v.toFixed(1)}</b>`; }
@@ -150,7 +153,7 @@
     const id = vkey(store);
     let mine = 0; try { mine = Number(localStorage.getItem('nycb.vote:' + id)) || 0; } catch (e) { /* ignore */ }
     const sc = score(store), cl = sc.cl, gr = store.grade && store.grade.latest && store.grade.latest.grade;
-    let h = `<div class="com-head">${cheese5(sc.total)} <span class="com-total">${sc.total.toFixed(1)}<small>/5</small></span></div><div class="cheese-title cheese-under"><img class="queso-mini" src="images/brand/queso-128.png" alt="" width="26" height="26"> Cheese-o-Meter</div>`;
+    let h = `<div class="com-head">${cheese5(sc.total)} <span class="com-total">${sc.total.toFixed(1)}<small>/5</small></span></div><div class="cheese-title cheese-under"><img class="queso-mini" src="images/brand/queso-128.png?v=2" alt="" width="26" height="26"> Cheese-o-Meter</div>`;
     const g = store.g, nrev = (g && g.userRatingCount) || 0, cm = store.complaints || [];
     const mark = v => v >= 4 ? ['✓', 'ok'] : v >= 2.5 ? ['~', 'mid'] : ['✗', 'bad'];
     const V = {
@@ -161,7 +164,7 @@
       complaints: [['Clean record', 'A few complaints', 'Complaint magnet'], cm.length ? `${cm.length} city complaint${cm.length === 1 ? '' : 's'} in 2 years: ${esc([...new Set(cm.map(c => c.code))].join(', '))}` : 'No city complaints in 2 years']
     };
     let ptxt = 'No price info yet';
-    if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); ptxt = `${'🧀'.repeat(l)} ${LABELS[l]}${cl.src === 'votes' ? ` · from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google'}`; }
+    if (cl) { const l = Math.min(4, Math.max(1, Math.round(cl.lvl))); ptxt = `${ci('big-wedge').repeat(l)} ${LABELS[l]}${cl.src === 'votes' ? ` · from ${cl.n} vote${cl.n === 1 ? '' : 's'}` : ' · Google'}`; }
     V.price[1] = ptxt;
     const T = [['grade', '🅰️', 'Grade'], ['quality', '⭐', 'Stars'], ['popular', '👥', 'Crowd'], ['price', '💲', 'Price'], ['complaints', '📋', 'Record']];
     el.innerHTML = h;

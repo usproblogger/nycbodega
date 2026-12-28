@@ -59,7 +59,7 @@
       : '<a class="mode-switch" href="owners.html">Bodega owner?</a>';
     const header = document.createElement('header');
     header.className = 'site-header' + (owner ? ' owner-mode' : '');
-    header.innerHTML = '<div class="wrap header-row"><a class="logo" href="' + (owner ? 'owners.html' : 'index.html') + '"><img class="logo-mark" src="images/brand/queso-128.png" alt="" width="40" height="40"> NYC Bodega<span class="logo-tag">' + (owner ? 'Owner mode' : '<span data-i18n="brand.tag">Heart of the Block</span>') + '</span></a>' + sw +
+    header.innerHTML = '<div class="wrap header-row"><a class="logo" href="' + (owner ? 'owners.html' : 'index.html') + '"><img class="logo-mark" src="images/brand/queso-128.png?v=2" alt="" width="40" height="40"> NYC Bodega<span class="logo-tag">' + (owner ? 'Owner mode' : '<span data-i18n="brand.tag">Heart of the Block</span>') + '</span></a>' + sw +
       '</div>' +
       '<nav class="wrap nav" aria-label="Main">' + nav.map(n => `<a href="${n[0]}" data-i18n="${n[1]}"${n[2] === active ? ' aria-current="page"' : ''}></a>`).join('') + '</nav>';
     document.body.prepend(header);

@@ -637,3 +637,14 @@ body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 42px) / 4);
   body.home-page .home .board .hs-note { min-height: 80px; font-size: .6rem; padding: 8px 5px; }
   body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 21px) / 4); }
 }
+/* Aya's custom cheese art (Fiverr, 2026-12-27): picture icons sized by font-size */
+img.ci { height: 1.25em; width: auto; vertical-align: -0.28em; margin: 0 1px; }
+.cheese-icons.big img.ci { height: 1.5em; }
+.cheese-icons.big img.ci-scale { height: 1.6em; margin-right: 6px; }
+img.ci.off-g { opacity: .45; }
+.score-chip img.ci { height: 1.3em; vertical-align: -0.32em; }
+.intro-cheese img.ci { height: 1.7em; margin: 0 3px; }
+.cm-hero img.ci { height: 1.1em; margin: 0 4px; }
+.cm-hero img.ci-hero { height: 2.4em; margin-bottom: 6px; }
+.cm-c img.ci { height: 1.6em; margin-right: 4px; }
+h2 img.ci, h3 img.ci { height: 1.3em; }

@@ -92,7 +92,7 @@
       }
       const sc = CheeseMeter.score(m);
       const el = listEl.querySelector(`.late-cheese[data-k="${CSS.escape(s.key)}"]`);
-      if (el) el.innerHTML = `<span class="lc-row">${CheeseMeter.cheese5(sc.total)} <b>${sc.total.toFixed(1)}</b><small>/5</small></span><span class="lc-label"><img src="images/brand/queso-128.png" alt="" width="18" height="18"> Cheese-o-Meter</span>`;
+      if (el) el.innerHTML = `<span class="lc-row">${CheeseMeter.cheese5(sc.total)} <b>${sc.total.toFixed(1)}</b><small>/5</small></span><span class="lc-label"><img src="images/brand/queso-128.png?v=2" alt="" width="18" height="18"> Cheese-o-Meter</span>`;
     }));
   }
 
