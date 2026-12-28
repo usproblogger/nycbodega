@@ -83,7 +83,7 @@
     <ul class="list" id="L-results"></ul>
     <p class="source">Shops and hours from OpenStreetMap, may be out of date. “Now” is New York time.</p>
   </section>
-  <section class="card featured best-card" hidden aria-labelledby="bTitle">
+  <section class="card featured best-card" id="bestCard" hidden aria-labelledby="bTitle">
     <h2 id="bTitle" class="botd-title"><span class="sign">NYC Best Bodega Near Me</span></h2>
     <p><button type="button" class="best-go" id="bestGo">🏆 Find the best near me</button></p>
     <p class="small muted best-gps">📍 Uses your phone's GPS location</p>
@@ -160,7 +160,7 @@ NYCB.renderChrome('home');
 NYCB.renderWeather(document.getElementById('weather'));
 (function () {
   const $ = id => document.getElementById(id);
-  const best = document.querySelector('.best-card'), cat = $('catCard'), today = $('today'), cats = $('catsHome'), late = $('lateHome');
+  const best = $('bestCard'), cat = $('catCard'), today = $('today'), cats = $('catsHome'), late = $('lateHome');
   function only(show) { [best, cat, today, cats, late].filter(Boolean).forEach(el => { el.hidden = !show.includes(el); }); show[0].scrollIntoView({ behavior: 'smooth' }); }
   $('lampLate').addEventListener('click', e => { e.preventDefault(); only([late]); if (window.LateNow) LateNow.show(); });
   $('lampBest').addEventListener('click', e => { e.preventDefault(); only([best]); });
