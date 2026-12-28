@@ -16,7 +16,7 @@
         '<ol class="best-list og-list">' + top.map((e, i) => {
           const nm = N.titleCase(e.trade || e.owner), addr = `${N.titleCase(e.street)}, ${N.titleCase(e.city)}, NY ${e.zip}`;
           return `<li><div class="name">${esc(nm)}</div><div class="small muted">${esc(addr)}</div>
-            <div>${N.gradeBadge(e)} <span class="small">Inspected ${esc(N.fmtDate(e.latest.date))}</span></div>
+            <div>${N.gradeBadge(e)}</div>
             <details class="small"><summary>What the inspector found</summary>${N.deficiencyList(e)}<p class="muted">Operator: ${esc(N.titleCase(e.owner))}</p></details>
             <div class="cheese-meter og-cheese" data-i="${i}"></div>${CheeseMeter.placeLinks(nm, addr, e.coords)}</li>`;
         }).join('') + '</ol>';
