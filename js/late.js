@@ -121,17 +121,26 @@
   });
   $('searchForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const a = N.parseQuery($('q').value);
+    const raw = $('q').value.trim();
+    const a = N.parseQuery(raw);
     if (!a) return;
-    if (!a.zip) { N.msg(statusEl, 'Enter a 5-digit NYC ZIP or a neighborhood name (like Astoria or East Village), or use “Near me”.'); return; }
-    statusEl.innerHTML = '<p class="notice">Locating that ZIP…</p>';
+    if (a.fixed) $('q').value = a.fixed.replace(/\b\w/g, m => m.toUpperCase());
+    statusEl.innerHTML = '<p class="notice">Finding that spot…</p>';
     try {
-      const c = await N.zipCenter(a.zip);
-      if (!c) { N.msg(statusEl, 'That ZIP was not found among NYC food stores. Try another.'); return; }
-      if (!P) history.replaceState(null, '', '?q=' + encodeURIComponent($('q').value));
-      run(c, a.label);
+      if (a.zip) {
+        const c = await N.zipCenter(a.zip);
+        if (c) { if (!P) history.replaceState(null, '', '?q=' + encodeURIComponent($('q').value)); run(c, a.label); return; }
+      }
+      const g = await N.geocodeNYC(raw);
+      if (!g) { N.msg(statusEl, 'Could not find that place in NYC. Try a neighborhood from the list, a ZIP, or a street corner like “W 57th St & 8th Ave”.'); return; }
+      if (!P) history.replaceState(null, '', '?q=' + encodeURIComponent(raw));
+      run(g.ll, g.label);
     } catch (err) { N.msg(statusEl, N.t('err.data'), 'error'); }
   });
+  if ($('hood')) {
+    N.hoodSelect($('hood'));
+    $('hood').addEventListener('change', () => { const v = $('hood').value; if (!v) return; $('q').value = v.replace(/\b\w/g, m => m.toUpperCase()); $('searchForm').requestSubmit(); });
+  }
   $('showClosed').addEventListener('change', () => { if (shops.length) render(); });
   window.LateNow = { show() { if (map) setTimeout(() => map.invalidateSize(), 60); } };
   const q0 = P ? null : new URLSearchParams(location.search).get('q');

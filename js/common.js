@@ -317,8 +317,43 @@
     'flushing': '11354', 'jamaica': '11432', 'ridgewood': '11385', 'sunnyside': '11104', 'woodside': '11377', 'forest hills': '11375',
     'mott haven': '10454', 'south bronx': '10455', 'hunts point': '10474', 'fordham': '10458', 'belmont': '10458', 'tremont': '10457',
     'concourse': '10451', 'highbridge': '10452', 'kingsbridge': '10463', 'riverdale': '10471', 'parkchester': '10462', 'soundview': '10473',
-    'st george': '10301', 'stapleton': '10304', 'port richmond': '10302', 'tottenville': '10307'
+    'st george': '10301', 'stapleton': '10304', 'port richmond': '10302', 'tottenville': '10307',
+    'columbus circle': '10019', 'times square': '10036', 'union square': '10003', 'herald square': '10001', 'penn station': '10001',
+    'grand central': '10017', 'flatiron': '10010', 'nolita': '10012', 'little italy': '10013', 'two bridges': '10002', 'battery park': '10280',
+    'morningside heights': '10027', 'hamilton heights': '10031', 'yorkville': '10128', 'lenox hill': '10065', 'dumbo': '11201',
+    'carroll gardens': '11231', 'boerum hill': '11217', 'gowanus': '11215', 'windsor terrace': '11218', 'kensington': '11218',
+    'ditmas park': '11226', 'midwood': '11230', 'sheepshead bay': '11235', 'brighton beach': '11235', 'canarsie': '11236',
+    'east flatbush': '11203', 'prospect lefferts gardens': '11225', 'bedford park': '10468', 'morris park': '10462', 'pelham bay': '10461',
+    'throgs neck': '10465', 'castle hill': '10462', 'melrose': '10451', 'morrisania': '10456', 'university heights': '10453',
+    'woodhaven': '11421', 'richmond hill': '11418', 'ozone park': '11416', 'rego park': '11374', 'kew gardens': '11415',
+    'bayside': '11361', 'maspeth': '11378', 'glendale': '11385', 'east elmhurst': '11369', 'far rockaway': '11691', 'rockaway': '11694',
+    'new brighton': '10301', 'great kills': '10308'
   };
+  function lev(a, b) {
+    const d = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } }
+    return d[b.length];
+  }
+  function fuzzyHood(q) {
+    q = q.toLowerCase().replace(/[^a-z' -]/g, '').replace(/\s+/g, ' ').trim();
+    if (q.length < 4) return null;
+    let best = null, bd = 99;
+    for (const k of Object.keys(NEIGHBORHOODS)) { const dd = lev(q, k); if (dd < bd) { bd = dd; best = k; } }
+    return bd <= (q.length >= 9 ? 2 : 1) ? best : null;
+  }
+  function boroughOf(zip) { const z = +zip; return z < 10300 ? 'Manhattan' : z < 10400 ? 'Staten Island' : z < 10500 ? 'Bronx' : (z >= 11200 && z < 11300) ? 'Brooklyn' : 'Queens'; }
+  /* Fill a <select> with neighborhoods grouped by borough. */
+  function hoodSelect(sel) {
+    const g = {};
+    Object.keys(NEIGHBORHOODS).filter(k => !/^(lic|bed stuy|hells kitchen|el barrio)$/.test(k)).sort().forEach(k => { (g[boroughOf(NEIGHBORHOODS[k])] = g[boroughOf(NEIGHBORHOODS[k])] || []).push(k); });
+    sel.innerHTML = '<option value="">Pick a neighborhood…</option>' + ['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island'].map(b => `<optgroup label="${b}">${(g[b] || []).map(k => `<option value="${esc(k)}">${esc(titleCase(k))}</option>`).join('')}</optgroup>`).join('');
+  }
+  /* Free-text place in NYC (landmark, street, address) via OpenStreetMap Nominatim. */
+  async function geocodeNYC(q) {
+    const u = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&bounded=1&viewbox=-74.26,40.92,-73.70,40.49&q=' + encodeURIComponent(q);
+    const d = await fetchJSON(u, {}, 12000);
+    return d && d[0] ? { ll: [+d[0].lat, +d[0].lon], label: String(d[0].display_name || q).split(',').slice(0, 2).join(',') } : null;
+  }
   /* Parse a search box: zip -> {zip}, known neighborhood -> {zip, label}, else {name}. */
   function parseQuery(q) {
     q = (q || '').trim();
@@ -328,6 +363,8 @@
     if (B[q.toLowerCase()]) return { county: B[q.toLowerCase()], label: titleCase(q) + ' (whole borough)' };
     const n = NEIGHBORHOODS[q.toLowerCase()];
     if (n) return { zip: n, label: titleCase(q) + ' (ZIP ' + n + ')' };
+    const f = fuzzyHood(q);
+    if (f) return { zip: NEIGHBORHOODS[f], label: titleCase(f) + ' (ZIP ' + NEIGHBORHOODS[f] + ')', fixed: f };
     return { name: q, label: '“' + q + '”' };
   }
   function geolocate() {
@@ -361,6 +398,6 @@
 
   window.NYCB = { lightbox, t, addStrings, applyI18n, setLang, getLang: () => lang, renderChrome, esc, titleCase, sqlStr, fmtDate, distM, fmtDist, nyNow, msg,
     fetchJSON, soql, fetchStores, fetchInspections, groupInspections, buildGradeIndex, matchGrade, storesWithGrades, storeCoords, storeName,
-    storeAddress, isBodegaish, gradeBadge, deficiencyList, GRADE_SOURCE, renderWeather, getWeather, WMO, parseQuery, geolocate, zipCenter,
+    storeAddress, isBodegaish, gradeBadge, deficiencyList, GRADE_SOURCE, renderWeather, getWeather, WMO, parseQuery, geolocate, zipCenter, hoodSelect, geocodeNYC,
     makeMap, gradeMarker, GRADE_COLORS, inspCounties, normName, normStreet };
 })();

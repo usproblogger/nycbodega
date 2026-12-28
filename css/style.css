@@ -648,3 +648,5 @@ img.ci.off-g { opacity: .45; }
 .cm-hero img.ci-hero { height: 2.4em; margin-bottom: 6px; }
 .cm-c img.ci { height: 1.6em; margin-right: 4px; }
 h2 img.ci, h3 img.ci { height: 1.3em; }
+/* Open Late: neighborhood picker (Alex, 2026-12-27) */
+.hood-select { display: block; width: 100%; margin: 8px 0 4px; padding: 10px 12px; font-size: 1rem; border: 1px solid var(--line, #ddd); border-radius: 10px; background: #fff; color: inherit; }

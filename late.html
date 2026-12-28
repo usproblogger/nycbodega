@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=90">
+<link rel="stylesheet" href="css/style.css?v=91">
 </head>
 <body>
 <main class="wrap">
@@ -19,11 +19,12 @@
   <div class="weather-line" id="weather" aria-live="polite">Loading weather…</div>
   <form class="searchbar" id="searchForm">
     <label for="q" class="sr-only">ZIP or neighborhood</label>
-    <input type="search" id="q" placeholder="ZIP or neighborhood" autocomplete="off">
+    <input type="search" id="q" placeholder="ZIP, neighborhood or place" autocomplete="off">
     <button type="submit" data-i18n="f.search">Search</button>
     <button type="button" class="secondary" id="nearMe" data-i18n="f.near">📍 Near me</button>
   </form>
-  <div class="toggles"><label><input type="checkbox" id="showClosed"> Also show closed and unknown-hours shops</label></div>
+  <label for="hood" class="sr-only">Neighborhood</label><select id="hood" class="hood-select"></select>
+    <div class="toggles"><label><input type="checkbox" id="showClosed"> Also show closed and unknown-hours shops</label></div>
   <div class="split">
     <div><div id="map" class="map" role="region" aria-label="Map of open shops"></div></div>
     <div>
@@ -35,9 +36,9 @@
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/config.js?v=10"></script>
-<script src="js/common.js?v=21"></script>
+<script src="js/common.js?v=22"></script>
 <script src="js/hours.js?v=2"></script>
 <script src="js/cheese.js?v=25"></script>
-<script src="js/late.js?v=5"></script>
+<script src="js/late.js?v=6"></script>
 </body>
 </html>
