@@ -49,7 +49,7 @@
       li.innerHTML = `<div style="padding:12px 14px"><div class="name">${esc(s.name)}</div><div class="small muted">${esc(s.addr || s.kind)} · ${N.fmtDist(r.d)}</div>
         <div>${badge}</div>${s.hours ? `<div class="small muted">Hours on OSM: ${esc(s.hours)}</div>` : ''}
         <div class="late-cheese" data-k="${esc(s.key)}"></div>
-        <a class="small" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?from=${origin[0]},${origin[1]}&to=${s.ll[0]},${s.ll[1]}">Walking directions</a></div>`;
+        ${window.CheeseMeter ? CheeseMeter.placeLinks(s.name, s.addr ? s.addr + ', New York, NY' : s.ll[0].toFixed(5) + ',' + s.ll[1].toFixed(5), s.ll) : `<a class="small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}">Directions</a>`}</div>`;
       listEl.appendChild(li);
       if (layer) { L.circleMarker(s.ll, { radius: 8, weight: 2, color: '#fff', fillColor: st && st.open ? '#1a8f4c' : '#888', fillOpacity: .95 }).bindPopup(`<b>${esc(s.name)}</b><br>${badge}`).addTo(layer); pts.push(s.ll); }
     });
