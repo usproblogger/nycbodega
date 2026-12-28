@@ -20,3 +20,5 @@ Owner looks up the store on For owners > Claim this bodega > form saves a row in
 - Every bodega has a page, made on the fly: `bodega.html?n=<name>&a=<address>&ll=<lat,lng>` (the 🏪 Store page pill on every card). It shows the live grade, Cheese-o-Meter, directions and a Claim box; verified stores also show the owner's phone, hours, deal, about, news, menu and inventory.
 - Owners sign in at `account.html` with the email on their approved claim: the Apps Script emails a 6-digit code (15 min), then a 30-day sign-in. They edit their page there. Data lives in the sheet tabs `Pages` (one JSON row per store) and `OwnerAuth`. Saving also updates hours/deal in `Claims`.
 - Only claims with approved = yes can sign in. Codes are sent by MailApp from the sheet owner's Gmail (about 100 emails a day on a free Google account).
+
+- Owner sign-in is free for everyone (2026-12-28): any email gets a code; on a store page the owner taps 'I own this bodega' and the store is added (Claims row, paid = free). One owner per store; the page goes live at once labeled 'Owner page'. To block one, type no in its approved column. The $5 claim adds the ✔ Verified badge and gold pin.

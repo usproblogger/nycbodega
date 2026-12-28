@@ -49,15 +49,23 @@
     let d = null;
     try { d = await Claims.jsonp(C.CHEESE_API_URL + '?page=1&pk=' + encodeURIComponent(Claims.key(store))); } catch (e) { }
     const own = document.getElementById('spOwner'), claim = document.getElementById('spClaim');
-    if (!d || !d.ok || !d.verified) {
+    const live = d && d.ok && (d.live || (d.live === undefined && d.verified));
+    const mgr = `account.html?n=${encodeURIComponent(name)}&a=${encodeURIComponent(address)}`;
+    if (!live) {
       claim.innerHTML = `<section class="card sp-claim"><h2>🏷️ Is this your bodega?</h2>
-        <p class="small">This page was made automatically from NY State license and inspection records. Claim it to get a ✔ Verified badge and your own owner sign-in, where you post news, your menu, what's in stock, your hours and today's deal.</p>
-        <div id="spClaimUI"></div><p class="small muted">Already verified? <a href="account.html">Owner sign-in</a></p></section>`;
+        <p class="small">This page was made automatically from NY State license and inspection records. Owners run it for free: post news, your menu, what's in stock, your hours and today's deal.</p>
+        <p><a class="btn" href="${mgr}">🔑 I own this bodega</a></p>
+        <details class="small"><summary>Want the ✔ Verified badge and a gold pin on the map? $5 a month</summary><div id="spClaimUI"></div></details></section>`;
       Claims.claimUI(document.getElementById('spClaimUI'), store);
       return;
     }
+    if (!d.verified) {
+      claim.innerHTML = `<section class="card sp-claim"><p class="small" style="margin:0">Run by the owner, not verified yet. Owner? <a href="account.html">Sign in</a> to edit.</p>
+        <details class="small"><summary>Get the ✔ Verified badge and a gold pin: $5 a month</summary><div id="spClaimUI"></div></details></section>`;
+      Claims.claimUI(document.getElementById('spClaimUI'), store);
+    }
     const c = d.content || {};
-    document.getElementById('spBadge').innerHTML = '<span class="badge verified">✔ Verified owner</span>';
+    document.getElementById('spBadge').innerHTML = d.verified ? '<span class="badge verified">✔ Verified owner</span>' : '<span class="badge">🏪 Owner page</span>';
     document.getElementById('spContact').innerHTML = c.phone ? `<p><a class="btn" href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">📞 ${esc(c.phone)}</a></p>` : '';
     let html = '';
     if (c.deal) html += `<section class="deals"><h2 style="color:#fff">📣 Today's deal</h2><p style="margin:0">${esc(c.deal)}</p></section>`;

@@ -16,7 +16,8 @@
 <main class="wrap owner-acct">
   <section class="card" id="signin">
     <h1>🔑 Owner sign-in</h1>
-    <p class="small">For verified owners. Type the email you used when you claimed your bodega and we'll email you a 6-digit code. No password.</p>
+    <p class="small">Free for every bodega owner. Type your email and we'll send a 6-digit code. No password.</p>
+    <p class="small" id="wantNote"></p>
     <form id="emailForm" class="claim-form">
       <input id="em" type="email" required maxlength="100" placeholder="Your email" aria-label="Your email" autocomplete="email">
       <button class="btn" type="submit">Email me a code</button>
@@ -26,13 +27,13 @@
       <button class="btn" type="submit">Sign in</button>
     </form>
     <div id="siMsg" class="small" aria-live="polite"></div>
-    <p class="small muted">Not verified yet? <a href="owners.html#mygrade">Look up your bodega and claim it</a>.</p>
+    <p class="small muted">New here? Sign in, then open your bodega's 🏪 Store page and tap <b>I own this bodega</b>.</p>
   </section>
   <section id="dash" hidden></section>
 </main>
 <script src="js/config.js?v=11"></script>
 <script src="js/common.js?v=24"></script>
 <script src="js/claims.js?v=3"></script>
-<script src="js/account.js?v=1"></script>
+<script src="js/account.js?v=2"></script>
 </body>
 </html>
