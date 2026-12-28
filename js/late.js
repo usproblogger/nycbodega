@@ -125,6 +125,7 @@
     const a = N.parseQuery(raw);
     if (!a) return;
     if (a.fixed) $('q').value = a.fixed.replace(/\b\w/g, m => m.toUpperCase());
+    if ($('hood')) { const hk = a.fixed || raw.toLowerCase(); $('hood').value = [...$('hood').options].some(o => o.value === hk) ? hk : ''; }
     statusEl.innerHTML = '<p class="notice">Finding that spot…</p>';
     try {
       if (a.zip) {
