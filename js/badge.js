@@ -9,6 +9,11 @@
   const ll = (q.get('ll') || '').split(',').map(Number);
   const coords = ll.length === 2 && ll.every(isFinite) && ll[0] ? ll : null;
   const a = document.getElementById('bb');
+  if (q.get('demo')) {   // sample for the owners' preview: what a good store's badge looks like
+    a.href = 'https://nycbodega.com/owners.html#mygrade';
+    a.querySelector('.t').innerHTML = '<span class="n">Your Bodega</span><span class="s">4.5<small>/5</small> <span class="g">Grade A</span></span><span class="m">🧀 Cheese-o-Meter · NYC Bodega</span>';
+    return;
+  }
   if (!name) return;
   const page = 'https://nycbodega.com/' + Claims.pageUrl(name, address, coords);
   a.href = page;

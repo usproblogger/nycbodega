@@ -704,3 +704,6 @@ details.embed { margin-top: 8px; }
 .header-row .mode-stack .mode-switch { grid-column: auto; justify-self: auto; max-width: none; }
 .header-row .mode-signin { display: block; text-align: center; color: #fff; background: #1f2a5a; border: 2px solid var(--mustard); text-decoration: none; font-weight: 800; font-size: .8rem; padding: 5px 10px; border-radius: 14px; line-height: 1.15; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
 @media (max-width: 420px) { .header-row .mode-signin { font-size: .7rem; padding: 4px 8px; } }
+.embed-preview { margin: 6px 0; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 10px; background: #fffdf7; }
+.embed-preview > div { margin-top: 4px; }
+.embed-preview iframe { display: block; max-width: 100%; }
