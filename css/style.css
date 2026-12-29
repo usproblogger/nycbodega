@@ -723,3 +723,6 @@ details.embed { margin-top: 8px; }
 .owner-embed h2 { justify-content: center; }
 .embed-row { justify-content: center; }
 details.embed .embed-row { justify-content: center; }
+/* Result cards (Open Late, Random, Cats, Today) ride above the skyline band, and once a result is open the band scrolls away (Alex, 2026-12-29) */
+body.home-page main.home > .card { position: relative; z-index: 2; }
+body.home-page.results-open .window-wide { position: relative !important; }
