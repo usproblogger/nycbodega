@@ -795,3 +795,7 @@ body.home-page .home .board .card.pinned .map-note::after { content: ""; positio
 body.home-page .home .board .card.pinned .map-note .map { border: 0; box-shadow: none; transform: none; margin: 0 0 10px; }
 body.home-page .home .board .card.pinned .map-note form { margin: 0 0 8px; }
 body.home-page .home .board .card.pinned .map-note .hood-select { margin: 0; max-width: none; }
+/* Title + "find near me" button also live on the map note (Alex, 2026-12-29) */
+body.home-page .home .board .card.pinned .map-note .botd-title { margin: 0 0 8px; }
+body.home-page .home .board .card.pinned .map-note > p { margin: 0 0 6px; text-align: center; }
+body.home-page .home .board .card.pinned .map-note .best-gps { display: block; background: none; box-shadow: none; padding: 0; margin: 0 0 10px; }
