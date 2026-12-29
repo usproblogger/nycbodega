@@ -718,3 +718,8 @@ details.embed { margin-top: 8px; }
 .embed-prev iframe { display: block; }
 .embed-lbl { font-size: .72rem; font-weight: 700; color: #555; }
 .embed-tile .embed-copy { font-size: .72rem; padding: 2px 10px; border-radius: 8px; border: 0; background: var(--red, #c8102e); color: #fff; font-weight: 700; cursor: pointer; }
+/* center the badge box (12-28) */
+.owner-embed { text-align: center; }
+.owner-embed h2 { justify-content: center; }
+.embed-row { justify-content: center; }
+details.embed .embed-row { justify-content: center; }

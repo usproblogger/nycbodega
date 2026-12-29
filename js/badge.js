@@ -12,7 +12,7 @@
   const CM = !!q.get('cm');   // Cheese-o-Meter only: cheese scale icon, score, no grade
   if (CM) { a.querySelector('img.q').src = 'images/cheese/scale.png?v=1'; a.querySelector('.n').textContent = 'Cheese-o-Meter'; a.querySelector('.m').textContent = 'on NYC Bodega'; }
   const scoreHtml = (nm, sc, gr) => CM
-    ? `<span class="n">${esc(nm)}</span><span class="s">${sc}<small>/5</small> 🧀</span><span class="m">Cheese-o-Meter · NYC Bodega</span>`
+    ? `<span class="n">${esc(nm)}</span><span class="s">${sc}<small>/5</small> 🧀</span><span class="m">NYC Bodega</span>`
     : `<span class="n">${esc(nm)}</span><span class="s">${sc}<small>/5</small> <span class="g">Grade ${esc(gr)}</span></span><span class="m">🧀 Cheese-o-Meter · NYC Bodega</span>`;
   if (q.get('demo')) {   // sample for the owners' preview: what a good store's badge looks like
     a.href = 'https://nycbodega.com/owners.html#mygrade';
