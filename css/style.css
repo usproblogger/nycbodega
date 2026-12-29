@@ -861,3 +861,13 @@ html.bg-morning .home .wall-light::before, html.bg-day .home .wall-light::before
 @media (max-width: 760px) { .home .wall-light::before { width: 62px; margin-left: 4px; font-size: 1rem; padding: 5px 0 4px; border-width: 2px; border-radius: 9px; } }
 /* Phones: slide the picture so the window skyline shows behind the header and Queso (Alex, 2026-12-29 17:01) */
 @media (max-width: 760px) { html[class*="bg-"] body.home-page::before { background-position: 55% top !important; } }
+/* Phones: cat polaroids 2 per row, bigger photo, short caption, photo credit only in the pop-up; notes straight-ish (Alex, 2026-12-29 17:09) */
+@media (max-width: 760px) {
+  body.home-page .home .board .mb-wall .mb-photo { width: calc((100% - 18px) / 2) !important; }
+  body.home-page .home .board .mb-wall .mb-photo .mb-cap { font-size: .62rem !important; line-height: 1.2; overflow-wrap: anywhere; }
+  body.home-page .home .board .mb-wall .mb-photo .mb-cap b { font-size: .72rem; }
+  body.home-page .home .board .mb-wall .mb-photo .mb-credit { display: none !important; }
+  body.home-page .home .board .mb-wall .mb-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  body.home-page .home .board [style*="rotate"] { transform: rotate(0deg) !important; }
+  body.home-page .home .board .hs-tag { font-size: 1.05rem; }
+}
