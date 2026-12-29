@@ -814,3 +814,13 @@ html.bg-morning body.home-page::before { background-image: url("../images/brand/
 html.bg-evening body.home-page::before { background-image: url("../images/brand/bg-evening2.jpg") !important; }
 /* Evening picture cropped at the top so the far skyline sits above the board (Alex, 2026-12-29) */
 html.bg-evening body.home-page::before { background-image: url("../images/brand/bg-evening3.jpg") !important; }
+/* Awning on one line and about half as tall: logo, name, tagline and Home button in a row (Alex, 2026-12-29) */
+.site-header { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 14px; padding: 4px 130px 4px 12px; position: sticky; }
+.site-header .header-row { display: flex !important; align-items: center; gap: 12px; padding: 0; margin: 0; width: auto; max-width: none; }
+.site-header .header-row .logo { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; white-space: nowrap; text-align: left; }
+.site-header img.logo-mark { width: 30px; height: 30px; margin: 0; }
+.site-header .logo-tag { display: inline-block; font-size: .62rem; margin: 2px 0 0 4px; }
+.site-header .nav { padding: 0; margin: 0; width: auto; max-width: none; overflow: visible; }
+.site-header .nav a { padding: 3px 12px; font-size: .85rem; }
+.site-header .header-row .mode-switch, .site-header .header-row .mode-stack { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 560px) { .site-header { padding-right: 96px; } .site-header .logo-tag { display: none; } .site-header .header-row .mode-switch { max-width: 80px; } }
