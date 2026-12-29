@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=106">
+<link rel="stylesheet" href="css/style.css?v=107">
 </head>
 <body class="home-page">
 <main class="wrap home">
@@ -168,7 +168,8 @@ NYCB.renderWeather(document.getElementById('weather'));
 (function () {
   const $ = id => document.getElementById(id);
   const best = $('bestCard'), cat = $('catCard'), today = $('today'), cats = $('catsHome'), late = $('lateHome');
-  function only(show) { [best, cat, today, cats, late].filter(Boolean).forEach(el => { el.hidden = !show.includes(el); }); document.body.classList.add('results-open'); show[0].scrollIntoView({ behavior: 'smooth' }); }
+  const slot = document.createElement('div'); slot.className = 'board-results'; const row = document.querySelector('.board .board-row'); if (row) row.after(slot);
+  function only(show) { [best, cat, today, cats, late].filter(Boolean).forEach(el => { el.hidden = !show.includes(el); }); show.forEach(el => { if (el && el.parentNode !== slot) { el.classList.add('pinned'); slot.appendChild(el); } }); document.body.classList.add('results-open'); setTimeout(() => { window.dispatchEvent(new Event('resize')); show[0].scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
   $('lampLate').addEventListener('click', e => { e.preventDefault(); only([late]); if (window.LateNow) LateNow.show(); });
   $('lampBest').addEventListener('click', e => { e.preventDefault(); only([best]); if (window.BestNow) BestNow.show(); });
   $('catUpOpen').addEventListener('click', () => { const f = $('catForm'); f.hidden = !f.hidden; if (!f.hidden) f.photo.focus(); });
