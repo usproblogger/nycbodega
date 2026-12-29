@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NYC Bodega</title>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px 16px;color:#1f2a5a;background:#fffaf0}img{width:90px;height:90px}</style>
+<script src="js/config.js?v=11"></script>
+</head>
+<body>
+<img src="images/brand/queso-128.png?v=2" alt="">
+<p>Taking you to the store page…</p>
+<p><a id="go" href="index.html">Tap here if nothing happens</a></p>
+<script>
+/* Dynamic QR target for bodega register signs: counts the scan, then forwards to the store page.
+   The printed code always points here, so the destination can change without reprinting. */
+(function () {
+  var q = new URLSearchParams(location.search), n = (q.get('n') || '').slice(0, 100), a = (q.get('a') || '').slice(0, 160);
+  var dest = n ? 'bodega.html?' + new URLSearchParams({ n: n, a: a }).toString() + '&from=qr' : 'index.html';
+  document.getElementById('go').href = dest;
+  var done = false; function go() { if (done) return; done = true; location.replace(dest); }
+  if (!n || !SITE_CONFIG.CHEESE_API_URL) return go();
+  var key = (n + ' ' + a).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
+  var c = ''; try { c = localStorage.getItem('nycb.client') || ''; if (!c) { c = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('nycb.client', c); } } catch (e) {}
+  window.nycbScan = go;
+  var s = document.createElement('script'); s.onerror = go;
+  s.src = SITE_CONFIG.CHEESE_API_URL + '?scan=1&skey=' + encodeURIComponent(key) + '&store=' + encodeURIComponent(n) + '&addr=' + encodeURIComponent(a) + '&client=' + encodeURIComponent(c) + '&callback=nycbScan';
+  document.head.appendChild(s); setTimeout(go, 1800);
+})();
+</script>
+</body>
+</html>

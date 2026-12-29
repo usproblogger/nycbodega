@@ -29,7 +29,9 @@
     ];
     return `<details class="small embed"><summary>🔗 Put this on your own website (free, copy and paste)</summary>
       <p class="muted">Shows your score only while it's good (3.0+ and grade A or B). If it dips, it turns into a plain "See our page" link by itself.</p>
-      <div class="embed-row">${tiles.map(([l, code]) => `<div class="embed-tile"><div class="embed-prev">${code}</div><div class="embed-lbl">${esc(l)}</div><textarea class="embed-code" hidden readonly>${esc(code)}</textarea><button type="button" class="embed-copy">Copy</button></div>`).join('')}</div></details>`;
+      <div class="embed-row">${tiles.map(([l, code]) => `<div class="embed-tile"><div class="embed-prev">${code}</div><div class="embed-lbl">${esc(l)}</div><textarea class="embed-code" hidden readonly>${esc(code)}</textarea><button type="button" class="embed-copy">Copy</button></div>`).join('')}
+        <div class="embed-tile"><div class="embed-prev" style="font-size:30px">🖨️</div><div class="embed-lbl">QR sign for your register</div><a class="embed-copy" style="text-decoration:none" href="qr.html?${qs.replace(/&ll=[^&]*/, '')}" target="_blank" rel="noopener">Open</a></div></div>
+      <p class="muted">🎁 Put the QR sign by your register: once customers scan it, your store joins the 🎲 Random Bodega spin on our Home page, free.</p></details>`;
   }
   /* Generic link back (any page). */
   function generic() {

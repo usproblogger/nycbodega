@@ -14,11 +14,25 @@
   const poolWhere = N.inspCounties + " AND inspection_grade='A' AND (" +
     NAME_WORDS.map(w => `upper(trade_name) like '%${w}%' OR upper(owner_name) like '%${w}%'`).join(' OR ') + ')';
 
-  let poolN = 0;
+  let poolN = 0, qrPool = null;
   async function pick() {
     if (!poolN) {
       const cnt = await N.soql(C.INSPECTIONS_URL, { $select: 'count(*) as n', $where: poolWhere });
       poolN = parseInt(cnt[0].n, 10);
+    }
+    // Free perk: stores whose register QR sign got scanned in the last 60 days get a 1-in-3 shot at each spin.
+    if (C.CHEESE_API_URL && Math.random() < 1 / 3) {
+      try {
+        if (!qrPool) qrPool = await new Promise((ok, bad) => { const cb = 'nycbQP' + Date.now(), s = document.createElement('script'); const tm = setTimeout(() => bad(new Error('t')), 6000);
+          window[cb] = d => { clearTimeout(tm); ok((d && d.pool) || []); }; s.onerror = () => bad(new Error('n')); s.src = C.CHEESE_API_URL + '?qrpool=1&callback=' + cb; document.head.appendChild(s); });
+        if (qrPool.length) {
+          const p = qrPool[Math.floor(Math.random() * qrPool.length)], zip = (p.a.match(/\b(1[01]\d{3})\b/) || [])[1] || '';
+          const area = { name: p.n.split(/\s+/).slice(0, 3).join(' ') }; if (zip) area.zip = zip;
+          const ests = N.groupInspections(await N.fetchInspections(area, 300)), street = N.normStreet(p.a.split(',')[0]);
+          const est = ests.find(e => N.normStreet(e.street) === street) || (ests.length === 1 ? ests[0] : null);
+          if (est && (est.latest.grade === 'A' || est.latest.grade === 'B')) return { est };
+        }
+      } catch (e) { /* fall through to the regular pool */ }
     }
     if (!poolN) throw new Error('empty pool');
     for (let k = 0; k < 8; k++) {

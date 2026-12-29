@@ -49,7 +49,7 @@
 
   /* ---------------- layout ---------------- */
   function renderChrome(active) {
-    const OWNER = ['owners', 'stock', 'grades', 'account'];
+    const OWNER = ['owners', 'stock', 'grades', 'account', 'qr'];
     const owner = OWNER.includes(active);
     const nav = owner
       ? [['owners.html', 'nav.owners', 'owners'], ['stock.html', 'nav.stock', 'stock'], ['grades.html', 'nav.grades', 'grades']]
@@ -87,6 +87,7 @@
     sec.id = 'ownerEmbed'; sec.className = 'card owner-embed'; sec.style.marginTop = '18px';
     sec.innerHTML = `<h2><img src="images/brand/queso-128.png?v=2" alt="" width="30" height="30" style="vertical-align:-7px"> Put it on your site</h2>
       <p class="small muted">Free. Tap Copy, then paste into your site's HTML or a Blogger, Wix or Squarespace "Embed" block. For your own store's Cheese-o-Meter score, <a href="owners.html#mygrade">look up your bodega</a>; it only shows while your score is good.</p>
+      <p class="small qr-perk-line">🖨️ <b>Free QR sign for your register:</b> <a href="owners.html#mygrade">look up your bodega</a> and tap QR sign. Once customers scan it, your store joins the 🎲 Random Bodega spin on our Home page, free.</p>
       <div class="embed-row">${tiles.map(([l, code, prev]) => `<div class="embed-tile"><div class="embed-prev">${prev || code}</div><div class="embed-lbl">${esc(l)}</div><textarea class="embed-code" hidden readonly>${esc(code)}</textarea><button type="button" class="embed-copy">Copy</button></div>`).join('')}</div>`;
     main.appendChild(sec);
     wireCopy(sec);
