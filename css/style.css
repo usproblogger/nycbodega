@@ -804,7 +804,7 @@ body.home-page::before { background: #1a120d url("../images/brand/bodega-one-nig
 body.home-page .window-wide, body.home-page.results-open .window-wide { display: none !important; }
 body.home-page main.home { padding-top: min(26vw, 38vh) !important; }
 @media (max-width: 700px) { body.home-page::before { background-position: 30% top !important; } body.home-page main.home { padding-top: 34vw !important; } }
-/* Background follows New York time: morning 5 AM-4 PM inside the bodega at sunrise, evening 4-8 PM outskirts street at sunset, night 8 PM-5 AM downtown Manhattan (Alex, 2026-12-29). ?tod=morning|evening|night previews. */
+/* Background follows New York time (changed 15:45 to morning 5-11 AM, evening 11 AM-11 PM, night 11 PM-5 AM; was: morning 5 AM-4 PM inside the bodega at sunrise, evening 4-8 PM outskirts street at sunset, night 8 PM-5 AM downtown Manhattan (Alex, 2026-12-29). ?tod=morning|evening|night previews. */
 html.bg-morning body.home-page::before { background-image: url("../images/brand/bg-morning.jpg") !important; }
 html.bg-evening body.home-page::before { background-image: url("../images/brand/bg-evening.jpg") !important; background-position: left top !important; }
 html.bg-night body.home-page::before { background-image: url("../images/brand/bg-night.jpg") !important; background-position: left top !important; }
