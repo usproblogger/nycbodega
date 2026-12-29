@@ -38,7 +38,7 @@
         } catch (e) { $('addMsg').textContent = 'The site could not reach the server. Try again.'; } });
       return;
     }
-    if (!stores.length) { box.innerHTML = `<section class="card"><p class="small" style="margin:0">Signed in as <b>${esc(sess.email)}</b></p><h2>Add your bodega</h2><p class="small">Find your store (search by name on the <a href="owners.html#mygrade">For owners</a> page, or from Open Late or Near Me on Home), open its 🏪 Store page and tap <b>I own this bodega</b>.</p></section>`; return; }
+    if (!stores.length) { box.innerHTML = `<section class="card"><p class="small" style="margin:0">Signed in as <b>${esc(sess.email)}</b> · <a href="#" id="so">Sign out</a></p><h2>Add your bodega</h2><p class="small">Find your store (search by name on the <a href="owners.html#mygrade">For owners</a> page, or from Open Late or Near Me on Home), open its 🏪 Store page and tap <b>I own this bodega</b>.</p></section>`; $('so').addEventListener('click', async e => { e.preventDefault(); try { await Claims.api({ op: 'signout', token: sess.token }); } catch (x) { } localStorage.removeItem(LS); location.reload(); }); return; }
     box.innerHTML = `<section class="card"><p class="small" style="margin:0">Signed in as <b>${esc(sess.email)}</b> · <a href="#" id="so">Sign out</a></p>
       ${stores.length > 1 ? `<label class="small">Store <select id="pick">${stores.map((s, i) => `<option value="${i}">${esc(s.store)}, ${esc(s.address)}${s.verified ? ' ✔' : ''}</option>`).join('')}</select></label>` : ''}</section><div id="ed"></div>`;
     $('so').addEventListener('click', async e => { e.preventDefault(); try { await Claims.api({ op: 'signout', token: sess.token }); } catch (x) { } localStorage.removeItem(LS); location.reload(); });
