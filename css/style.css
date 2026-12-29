@@ -786,3 +786,12 @@ body.home-page .home .board .card.pinned .best-list > li::after, body.home-page 
   content: ""; position: absolute; top: -27px; left: 50%; width: 32px; height: 18px; margin-left: -16px; z-index: 2; border: 3px solid #b9bec4; border-bottom: 0; border-radius: 16px 16px 0 0; box-sizing: border-box; }
 body.home-page .home .board .card.pinned li .muted, body.home-page .home .board .card.pinned #featured .muted { color: #4a4a4a; }
 @media (max-width: 700px) { body.home-page .home .board .card.pinned .best-list, body.home-page .home .board .card.pinned ul.list { grid-template-columns: 1fr; } }
+/* Map + search box + neighborhood picker share one clipped note (Alex, 2026-12-29) */
+body.home-page .home .board .card.pinned .map-note { position: relative; margin: 30px auto 6px; padding: 22px 12px 12px; max-width: 760px; border-radius: 2px 2px 12px 2px; transform: rotate(-.6deg);
+  background: linear-gradient(180deg, #fffef8, #f6f0dc); box-shadow: 0 1px 1px rgba(0,0,0,.15), 0 12px 18px -6px rgba(0,0,0,.5); }
+body.home-page .home .board .card.pinned .map-note::before { content: ""; position: absolute; top: -16px; left: 50%; width: 56px; height: 26px; margin-left: -28px; z-index: 3; border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #3b3b3b, #111 70%); box-shadow: 0 3px 5px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.2); }
+body.home-page .home .board .card.pinned .map-note::after { content: ""; position: absolute; top: -31px; left: 50%; width: 38px; height: 20px; margin-left: -19px; z-index: 2; border: 3px solid #b9bec4; border-bottom: 0; border-radius: 19px 19px 0 0; box-sizing: border-box; }
+body.home-page .home .board .card.pinned .map-note .map { border: 0; box-shadow: none; transform: none; margin: 0 0 10px; }
+body.home-page .home .board .card.pinned .map-note form { margin: 0 0 8px; }
+body.home-page .home .board .card.pinned .map-note .hood-select { margin: 0; max-width: none; }
