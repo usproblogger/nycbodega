@@ -836,3 +836,8 @@ html.bg-morning body.home-page::before { background-image: url("../images/brand/
 html.bg-day body.home-page::before { background-image: url("../images/brand/bg-morning2.jpg") !important; background-position: left top !important; }
 /* Day = downtown Manhattan in daylight, same street as night (Alex, 2026-12-29 15:54) */
 html.bg-day body.home-page::before { background-image: url("../images/brand/bg-day.jpg") !important; background-position: left top !important; }
+/* All four looks seen from inside the bodega through the big window, extra brick on the left for the stoplight (Alex, 2026-12-29 16:01) */
+html.bg-morning body.home-page::before { background-image: url("../images/brand/in-morning.jpg") !important; background-position: left top !important; }
+html.bg-day body.home-page::before { background-image: url("../images/brand/in-day.jpg") !important; background-position: left top !important; }
+html.bg-evening body.home-page::before { background-image: url("../images/brand/in-evening.jpg") !important; background-position: left top !important; }
+html.bg-night body.home-page::before { background-image: url("../images/brand/in-night.jpg") !important; background-position: left top !important; }
