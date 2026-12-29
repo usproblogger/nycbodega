@@ -726,3 +726,30 @@ details.embed .embed-row { justify-content: center; }
 /* Result cards (Open Late, Random, Cats, Today) ride above the skyline band, and once a result is open the band scrolls away (Alex, 2026-12-29) */
 body.home-page main.home > .card { position: relative; z-index: 2; }
 body.home-page.results-open .window-wide { position: relative !important; }
+/* Stoplight mounted on the bodega wall, fixed in place while the board scrolls (Alex, 2026-12-29) */
+body.home-page .home .board .board-row { grid-template-columns: 1fr; }
+.wall-light { position: fixed; z-index: 5; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.wall-light .wall-bracket { position: absolute; left: -14px; top: 50%; width: 30px; height: 18px; margin-top: -9px; z-index: 0; border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #4a4a4a, #1b1b1b); box-shadow: 0 3px 6px rgba(0,0,0,.5); }
+.wall-light .wall-bracket::before { content: ""; position: absolute; left: 0; top: -14px; width: 10px; height: 46px; border-radius: 2px; background: linear-gradient(90deg, #2a2a2a, #555, #2a2a2a); box-shadow: 0 3px 6px rgba(0,0,0,.5); }
+.home .wall-light .stoplight { position: relative; z-index: 1; width: 118px; margin: 0 0 0 10px; padding: 12px 0; gap: 10px; }
+.home .wall-light .lamp { width: 90px; height: 90px; border-width: 5px; }
+.home .wall-light .lamp::before { inset: -9px; border-width: 5px; }
+.home .wall-light .lamp-e { font-size: 1.6rem; }
+.home .wall-light .lamp-t { font-size: .78rem; line-height: 1.05; }
+.home .wall-light .say-box { width: 140px; margin-left: 10px; }
+.home .wall-light .say-box .say { font-size: .85rem; padding: 7px 8px; }
+@media (min-width: 701px) {
+  body.home-page .home .board { max-width: min(1100px, calc(100vw - 340px)); }
+}
+@media (max-width: 700px) {
+  .wall-light { left: 6px; gap: 6px; }
+  .wall-light .wall-bracket { left: -6px; width: 16px; height: 12px; margin-top: -6px; }
+  .wall-light .wall-bracket::before { top: -10px; width: 6px; height: 32px; }
+  .home .wall-light .stoplight { width: 62px; margin-left: 4px; padding: 7px 0; gap: 6px; border-width: 2px; }
+  .home .wall-light .lamp { width: 48px; height: 48px; border-width: 3px; }
+  .home .wall-light .lamp::before { inset: -5px; border-width: 3px; }
+  .home .wall-light .lamp-e { font-size: .95rem; margin-bottom: 1px; } .home .wall-light .lamp-t { font-size: .48rem; }
+  .home .wall-light .say-box { width: 66px; margin-left: 4px; padding: 3px; } .home .wall-light .say-box .say { font-size: .52rem; padding: 4px; }
+  body.home-page .home .board { margin-left: 74px; margin-right: 1%; }
+}

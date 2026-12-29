@@ -13,11 +13,20 @@
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=104">
+<link rel="stylesheet" href="css/style.css?v=105">
 </head>
 <body class="home-page">
 <main class="wrap home">
   <div class="window-wide" aria-hidden="true"></div>
+  <div class="wall-light">
+    <span class="wall-bracket" aria-hidden="true"></span>
+    <nav class="stoplight" aria-label="Jump to">
+            <a class="lamp red" href="#lTitle" id="lampLate"><span class="lamp-e">🌙</span><span class="lamp-t">Open Late</span></a>
+            <a class="lamp yellow" href="#bTitle" id="lampBest"><span class="lamp-e">🏆</span><span class="lamp-t">Near Me</span></a>
+            <a class="lamp green" href="#today" id="lampSpin"><span class="lamp-e">🎲</span><span class="lamp-t">Random</span></a>
+          </nav>
+    <div class="say-box"><p class="say" id="say" aria-live="polite" data-i18n="home.say0">Pick a light, boss.</p></div>
+  </div>
   <section class="street board" aria-label="Heart of the Block">
     <div class="sign-rig">
       <span class="wire wire-l" aria-hidden="true"></span><span class="wire wire-r" aria-hidden="true"></span>
@@ -55,16 +64,6 @@
           <span class="intro-text">Stickers, tees, hoodies, mugs and totes with Queso and the Cheese-o-Meter.</span>
           <span class="intro-go">Shop Queso merch →</span>
         </a>
-      </div>
-      <div class="board-col board-side">
-        <div class="shop-window">
-          <nav class="stoplight" aria-label="Jump to">
-            <a class="lamp red" href="#lTitle" id="lampLate"><span class="lamp-e">🌙</span><span class="lamp-t">Open Late</span></a>
-            <a class="lamp yellow" href="#bTitle" id="lampBest"><span class="lamp-e">🏆</span><span class="lamp-t">Near Me</span></a>
-            <a class="lamp green" href="#today" id="lampSpin"><span class="lamp-e">🎲</span><span class="lamp-t">Random</span></a>
-          </nav>
-        </div>
-        <div class="say-box"><p class="say" id="say" aria-live="polite" data-i18n="home.say0">Pick a light, boss.</p></div>
       </div>
     </div>
     <section class="stories-notes" aria-labelledby="hsTitle">
