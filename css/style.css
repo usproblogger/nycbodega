@@ -694,3 +694,8 @@ h2 img.ci, h3 img.ci { height: 1.3em; }
 .ed-del { flex: 0 0 34px; height: 36px; border: 1px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; color: var(--red); }
 .btn.ghost { background: #fff; color: var(--awning-dark); border: 1px dashed var(--awning-dark); }
 .ed-save { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; display: flex; gap: 10px; align-items: center; }
+/* copy-paste website code (embed.js) */
+.embed-box { margin: 8px 0; }
+.embed-code { width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; resize: vertical; }
+.embed-copy { margin-top: 4px; padding: 4px 12px; font-size: .85rem; }
+details.embed { margin-top: 8px; }

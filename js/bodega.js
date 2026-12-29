@@ -54,9 +54,10 @@
     if (!live) {
       claim.innerHTML = `<section class="card sp-claim"><h2>🏷️ Is this your bodega?</h2>
         <p class="small">This page was made automatically from NY State license and inspection records. Owners run it for free: post news, your menu, what's in stock, your hours and today's deal.</p>
-        <p><a class="btn" href="${mgr}">🔑 I own this bodega</a></p>
+        <p><a class="btn" href="${mgr}">🔑 I own this bodega</a></p>${window.Embed ? Embed.html(name, address, coords) : ''}
         <details class="small"><summary>Want the ✔ Verified badge and a gold pin on the map? $5 a month</summary><div id="spClaimUI"></div></details></section>`;
       Claims.claimUI(document.getElementById('spClaimUI'), store);
+      if (window.Embed) Embed.wire(claim);
       return;
     }
     if (!d.verified) {
@@ -82,7 +83,9 @@
     }
     if (!html) html = '<p class="notice small">The owner hasn\'t posted anything yet.</p>';
     if (d.updated) html += `<p class="small muted">Updated by the owner ${esc(d.updated)}.</p>`;
+    if (window.Embed) html += `<section class="card" style="margin-top:14px">${Embed.html(name, address, coords)}</section>`;
     own.innerHTML = html;
+    if (window.Embed) Embed.wire(own);
     const iq = document.getElementById('invQ');
     if (iq) iq.addEventListener('input', () => { const v = iq.value.trim().toLowerCase(); document.querySelectorAll('#invT tr').forEach(tr => { tr.hidden = v && !tr.dataset.n.includes(v); }); });
   })();

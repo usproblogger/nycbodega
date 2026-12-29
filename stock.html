@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png?v=2">
 <meta property="og:image" content="https://www.nycbodega.com/images/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/style.css?v=96">
+<link rel="stylesheet" href="css/style.css?v=97">
 </head>
 <body>
 <main class="wrap stock">
@@ -114,8 +114,9 @@
 
   <section class="cta" style="margin-top:18px">
     <h2 data-i18n="s.ctaTitle">Put it on your own website</h2>
-    <p data-i18n="s.ctaText">Show off your deli menu, deals and fresh fruit online, in English and Spanish.</p>
-    <a class="btn" href="owners.html" data-i18n="s.ctaBtn">See the sample store site</a>
+    <p data-i18n="s.ctaText">Copy and paste a link back to NYC Bodega, or your own Cheese-o-Meter badge. It's free. The badge shows your score only while it's good; if it dips, it turns into a plain "See our page" button.</p>
+    <div id="embedGeneric"></div>
+    <a class="btn" href="owners.html#mygrade" data-i18n="s.ctaBtn">Get your store's badge code</a>
   </section>
 
   <!-- 5. Sources -->
@@ -146,6 +147,8 @@
 </main>
 <script src="js/config.js?v=11"></script>
 <script src="js/common.js?v=24"></script>
-<script src="js/stock.js?v=2"></script>
+<script src="js/stock.js?v=3"></script>
+<script src="js/embed.js?v=1"></script>
+<script>(function(){var el=document.getElementById("embedGeneric");if(el&&window.Embed){el.innerHTML=Embed.generic();Embed.wire(el);}})();</script>
 </body>
 </html>

@@ -12,8 +12,8 @@
     's.topTitle': '🔥 Más vendidos: lo que los clientes compran de verdad',
     's.missingTitle': '🔎 Lo que más buscan y no encuentran',
     's.checkTitle': '✅ Lista para surtir su bodega', 's.checkNote': 'Marque lo que vaya haciendo. Las marcas se guardan solo en este navegador.',
-    's.ctaTitle': 'Póngalo en su propio sitio web', 's.ctaText': 'Muestre su menú del deli, sus ofertas y su fruta fresca en línea, en inglés y español.',
-    's.ctaBtn': 'Ver el sitio de muestra',
+    's.ctaTitle': 'Póngalo en su propio sitio web', 's.ctaText': 'Copie y pegue un enlace a NYC Bodega o su propia insignia del Cheese-o-Meter. Es gratis. La insignia muestra su puntaje solo mientras sea bueno; si baja, se convierte en un simple botón "Vea nuestra página".',
+    's.ctaBtn': 'Obtener el código de su tienda',
     's.sourcesTitle': '📚 Fuentes',
     's.disclaimer': 'Esta guía es información general, no asesoría legal ni de negocios. Las reglas de SNAP y WIC cambian; revise las páginas oficiales antes de solicitar. Revisado en diciembre de 2026.'
   } });

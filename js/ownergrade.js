@@ -18,8 +18,9 @@
           return `<li><div class="name">${esc(nm)}</div><div class="small muted">${esc(addr)}</div>
             <div>${N.gradeBadge(e)}</div>
             <details class="small"><summary>What the inspector found</summary>${N.deficiencyList(e)}<p class="muted">Operator: ${esc(N.titleCase(e.owner))}</p></details>
-            <div data-claim-slot="${i}"></div><div class="cheese-meter og-cheese" data-i="${i}"></div>${CheeseMeter.placeLinks(nm, addr, e.coords)}<div class="og-claim" data-i="${i}"></div></li>`;
+            <div data-claim-slot="${i}"></div><div class="cheese-meter og-cheese" data-i="${i}"></div>${CheeseMeter.placeLinks(nm, addr, e.coords)}<div class="og-claim" data-i="${i}"></div>${window.Embed ? Embed.html(nm, addr, e.coords) : ''}</li>`;
         }).join('') + '</ol>';
+      if (window.Embed) Embed.wire(out);
       out.querySelectorAll('.og-cheese').forEach(el => {
         const e = top[+el.dataset.i];
         CheeseMeter.render(el, { name: N.titleCase(e.trade || e.owner), address: `${N.titleCase(e.street)}, ${N.titleCase(e.city)}, NY ${e.zip}`, coords: e.coords, grade: e });
