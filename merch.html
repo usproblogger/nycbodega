@@ -12,9 +12,10 @@
 <link rel="stylesheet" href="css/style.css?v=104">
 <style>
 .merch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:12px}
-.merch-grid a{display:block;background:#fff;border-radius:12px;padding:10px;text-align:center;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.merch-grid .tile{display:block;background:#fff;border-radius:12px;padding:10px;text-align:center;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .merch-grid img{width:100%;height:auto;border-radius:8px}
 .merch-grid b{display:block;margin-top:6px;font-size:.95rem}
+.merch-grid .soon{display:inline-block;margin-top:6px;font-size:.75rem;background:#ffe08a;border-radius:999px;padding:2px 10px}
 .merch-soon{background:#fff6d6;border:2px dashed #e0a800;border-radius:12px;padding:10px 14px;margin-top:10px}
 </style>
 </head>
@@ -23,17 +24,17 @@
   <section class="hero">
     <h1 class="botd-title"><span class="sign">Take Queso Home</span></h1>
     <p class="muted">Stickers, tees, hoodies, mugs and totes with Queso and the Cheese-o-Meter, printed on demand by Redbubble.</p>
-    <p class="merch-soon small">🛍️ Our Redbubble shop is opening soon. If a design link says "not found", check back in a few days.</p>
+    <p class="merch-soon small">🛍️ Our Redbubble shop is opening soon. Designs go on sale here within a few days.</p>
   </section>
   <section class="card featured">
     <div class="merch-grid">
-      <a href="https://www.redbubble.com/shop/ap/187379238" target="_blank" rel="noopener"><img src="images/merch/queso-nycbodega.jpg" alt="Queso the Bodega Cat - NYC Bodega design" loading="lazy"><b>Queso the Bodega Cat - NYC Bodega</b></a>
-      <a href="https://www.redbubble.com/shop/ap/187379279" target="_blank" rel="noopener"><img src="images/merch/queso-trim.jpg" alt="Queso the Bodega Cat design" loading="lazy"><b>Queso the Bodega Cat</b></a>
-      <a href="https://www.redbubble.com/shop/ap/187379312" target="_blank" rel="noopener"><img src="images/merch/d3-cheese-o-meter.jpg" alt="Cheese-o-Meter design" loading="lazy"><b>Cheese-o-Meter</b></a>
-      <a href="https://www.redbubble.com/shop/ap/187379360" target="_blank" rel="noopener"><img src="images/merch/d4-full-cheese.jpg" alt="Full Cheese 5 out of 5 design" loading="lazy"><b>Full Cheese - 5 out of 5</b></a>
-      <a href="https://www.redbubble.com/shop/ap/187379397" target="_blank" rel="noopener"><img src="images/merch/d5-sad-bare-rind.jpg" alt="Sad Bare Rind 1 out of 5 design" loading="lazy"><b>Sad Bare Rind - 1 out of 5</b></a>
+      <div class="tile" data-rb="187379238"><img src="images/merch/queso-nycbodega.jpg" alt="Queso the Bodega Cat - NYC Bodega design" loading="lazy"><b>Queso the Bodega Cat - NYC Bodega</b><span class="soon">Coming soon</span></div>
+      <div class="tile" data-rb="187379279"><img src="images/merch/queso-trim.jpg" alt="Queso the Bodega Cat design" loading="lazy"><b>Queso the Bodega Cat</b><span class="soon">Coming soon</span></div>
+      <div class="tile" data-rb="187379312"><img src="images/merch/d3-cheese-o-meter.jpg" alt="Cheese-o-Meter design" loading="lazy"><b>Cheese-o-Meter</b><span class="soon">Coming soon</span></div>
+      <div class="tile" data-rb="187379360"><img src="images/merch/d4-full-cheese.jpg" alt="Full Cheese 5 out of 5 design" loading="lazy"><b>Full Cheese - 5 out of 5</b><span class="soon">Coming soon</span></div>
+      <div class="tile" data-rb="187379397"><img src="images/merch/d5-sad-bare-rind.jpg" alt="Sad Bare Rind 1 out of 5 design" loading="lazy"><b>Sad Bare Rind - 1 out of 5</b><span class="soon">Coming soon</span></div>
     </div>
-    <p class="small muted" style="margin-top:12px"><a href="https://www.redbubble.com/people/NYCBodegaShop/shop" target="_blank" rel="noopener">See the whole NYCBodegaShop on Redbubble →</a></p>
+    
   </section>
 </main>
 <script src="js/config.js?v=11"></script>
