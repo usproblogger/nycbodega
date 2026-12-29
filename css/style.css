@@ -824,3 +824,9 @@ html.bg-evening body.home-page::before { background-image: url("../images/brand/
 .site-header .nav a { padding: 3px 12px; font-size: .85rem; }
 .site-header .header-row .mode-switch, .site-header .header-row .mode-stack { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 560px) { .site-header { padding-right: 96px; } .site-header .logo-tag { display: none; } .site-header .header-row .mode-switch { max-width: 80px; } }
+/* Owner mode: its two buttons sit side by side inside the short awning */
+.site-header .header-row .mode-stack { flex-direction: row; align-items: center; gap: 6px; max-width: none; }
+.site-header .header-row .mode-stack .mode-switch { position: static; transform: none; max-width: 150px; padding: 4px 10px; }
+.site-header .header-row .mode-stack .mode-signin { padding: 4px 10px; white-space: nowrap; }
+.site-header.owner-mode { padding-right: 330px; }
+@media (max-width: 760px) { .site-header.owner-mode { padding-right: 12px; padding-bottom: 44px; } .site-header.owner-mode .header-row .mode-stack { top: auto; bottom: 6px; transform: none; } }
