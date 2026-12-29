@@ -707,3 +707,7 @@ details.embed { margin-top: 8px; }
 .embed-preview { margin: 6px 0; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 10px; background: #fffdf7; }
 .embed-preview > div { margin-top: 4px; }
 .embed-preview iframe { display: block; max-width: 100%; }
+.safe-shift { text-align: center; margin: 4px auto 8px; }
+.safe-try:disabled { opacity: .5; cursor: not-allowed; }
+.safe.alarm .safe-door { animation: alarmflash .25s steps(2) 12; }
+@keyframes alarmflash { 0% { box-shadow: 0 0 0 6px #e0262b, 0 8px 0 #1d2127; } 100% { box-shadow: 0 0 0 6px #ffd400, 0 8px 0 #1d2127; } }

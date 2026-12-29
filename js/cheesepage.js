@@ -25,7 +25,39 @@
     } catch (e) { /* fall back */ }
   })();
   function code() { return combo == null ? fallback() : combo; }
-  function show() { v.forEach((n, i) => { $('d' + i).textContent = n; }); $('safeMsg').textContent = '';  if (v[0] * 100 + v[1] * 10 + v[2] === code()) setTimeout(open, 250); }
+  /* Night (8 PM to 6 AM NYC): unlimited pulls. Day: 3 wrong pulls, then alarm + locked out for 24 hours (this device). */
+  const LK = 'nycb.safe.lock', TK = 'nycb.safe.tries';
+  const isNight = () => { const m = NYCB.nyNow().minutes; return m >= 20 * 60 || m < 6 * 60; };
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
+  function tries() { const t = JSON.parse(ls(TK) || 'null'); return t && t.d === NYCB.nyNow().dateStr ? t.n : 0; }
+  function locked() { const u = +(ls(LK) || 0); if (u && Date.now() < u) return u; if (u) ls(LK, null); return 0; }
+  function shift() {
+    const el = $('safeShift'), pull = $('safePull'), u = locked();
+    if (u) { const h = Math.max(1, Math.ceil((u - Date.now()) / 36e5)); el.innerHTML = `🚨 <b>Flagged.</b> The block's got your number. Come back in about ${h} hour${h === 1 ? '' : 's'}.`; pull.disabled = true; return; }
+    pull.disabled = false;
+    el.innerHTML = isNight() ? '🌙 <b>Night shift:</b> the block is asleep. Unlimited tries.' : `☀️ <b>Day shift:</b> ${3 - tries()} wrong pull${3 - tries() === 1 ? '' : 's'} left before the alarm.`;
+  }
+  function alarm() {
+    try {
+      const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain();
+      o.type = 'sawtooth'; o.connect(g); g.connect(A.destination); g.gain.value = 0.12;
+      const t0 = A.currentTime; for (let i = 0; i < 6; i++) { o.frequency.setValueAtTime(660, t0 + i * 0.5); o.frequency.linearRampToValueAtTime(1100, t0 + i * 0.5 + 0.25); o.frequency.linearRampToValueAtTime(660, t0 + i * 0.5 + 0.5); }
+      o.start(t0); o.stop(t0 + 3);
+    } catch (e) { /* no audio */ }
+    const s = $('safe'); s.classList.add('alarm'); setTimeout(() => s.classList.remove('alarm'), 3000);
+  }
+  function show() { v.forEach((n, i) => { $('d' + i).textContent = n; }); $('safeMsg').textContent = ''; }
+  $('safePull').addEventListener('click', () => {
+    if (locked()) { shift(); return; }
+    if (v[0] * 100 + v[1] * 10 + v[2] === code()) { ls(TK, null); setTimeout(open, 150); return; }
+    const s = $('safe'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
+    if (isNight()) { $('safeMsg').textContent = 'Click. Nothing. The block is asleep, try again.'; return; }
+    const n = tries() + 1; ls(TK, JSON.stringify({ d: NYCB.nyNow().dateStr, n }));
+    if (n >= 3) { ls(LK, String(Date.now() + 24 * 36e5)); ls(TK, null); alarm(); $('safeMsg').textContent = '🚨 WEE-OOO! Alarm tripped. Your IP just got flagged.'; }
+    else $('safeMsg').textContent = `Wrong. ${3 - n} more and the alarm goes off.`;
+    shift();
+  });
+  shift(); setInterval(shift, 60000);
   document.querySelectorAll('.dup,.ddn').forEach(b => b.addEventListener('click', () => {
     const i = +b.dataset.i; v[i] = (v[i] + (b.classList.contains('dup') ? 1 : 9)) % 10; show();
   }));
