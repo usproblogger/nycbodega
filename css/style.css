@@ -808,3 +808,5 @@ body.home-page main.home { padding-top: min(26vw, 38vh) !important; }
 html.bg-morning body.home-page::before { background-image: url("../images/brand/bg-morning.jpg") !important; }
 html.bg-evening body.home-page::before { background-image: url("../images/brand/bg-evening.jpg") !important; background-position: left top !important; }
 html.bg-night body.home-page::before { background-image: url("../images/brand/bg-night.jpg") !important; background-position: left top !important; }
+/* Morning picture widened with more brick on the left so the stoplight hangs on the wall, not the chip rack (2026-12-29) */
+html.bg-morning body.home-page::before { background-image: url("../images/brand/bg-morning2.jpg") !important; background-position: left top !important; }
