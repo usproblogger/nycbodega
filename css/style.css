@@ -753,3 +753,7 @@ body.home-page .home .board .board-row { grid-template-columns: 1fr; }
   .home .wall-light .say-box { width: 66px; margin-left: 4px; padding: 3px; } .home .wall-light .say-box .say { font-size: .52rem; padding: 4px; }
   body.home-page .home .board { margin-left: 74px; margin-right: 1%; }
 }
+/* Skyline band fixed at the top: it never scrolls; board and result cards slide over it (Alex, 2026-12-29 14:25, replaces sticky + results-open scroll-away) */
+body.home-page .window-wide, body.home-page.results-open .window-wide { display: block; position: fixed !important; top: 0; left: 0; width: 100vw; margin-left: 0; z-index: 0; }
+body.home-page main.home { padding-top: min(33.04vw, 62vh) !important; }
+@media (max-width: 700px) { body.home-page main.home { padding-top: 33.04vw !important; } }
