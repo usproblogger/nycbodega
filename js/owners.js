@@ -28,7 +28,7 @@
     'o.reviewsTitle': '⭐ Reseñas', 'o.reviewsNote': 'Reseñas de muestra. Un sitio real puede mostrar aquí las reseñas de Google de la tienda.',
     'o.reviewBtn': 'Déjenos una reseña en Google (de muestra)',
     'o.ctaTitle': '¿Quiere esto para su bodega?',
-    'o.ctaText': 'Menú, tablero de ofertas, horario, insignia de inspección, tarjeta de lealtad, pedidos de catering, en inglés y español, en su propia dirección web. Los datos de contacto para inscribirse se publicarán aquí pronto.',
+    'o.ctaText': 'Menú, tablero de ofertas, horario, insignia de inspección, tarjeta de lealtad, en inglés y español, en su propia dirección web. Los datos de contacto para inscribirse se publicarán aquí pronto.',
     'o.ctaPh': '[Espacio reservado: aquí va el formulario o correo de contacto]',
     'o.stockTitle': '📦 ¿Qué debería vender?', 'o.stockText': 'Nuestra guía gratuita muestra qué tienen las bodegas de NYC, qué compran más los clientes, qué no encuentran y una lista con las reglas de surtido de SNAP y WIC.', 'o.stockBtn': 'Leer la guía Qué vender',
     // dynamic
@@ -106,9 +106,8 @@
     $('jobsList').innerHTML = JOBS.map(j => `<li>${esc(L2(j))}</li>`).join('');
     $('reviewsList').innerHTML = REVIEWS.map(([s, txt, who]) => `<blockquote class="small"><b>${s}</b> ${esc(L2(txt))} <span class="muted">— ${esc(who)}</span></blockquote>`).join('');
     const trays = { en: ['Hero platter', 'Breakfast tray', 'Wraps tray', 'Fruit platter'], es: ['Bandeja de sándwiches', 'Bandeja de desayuno', 'Bandeja de wraps', 'Bandeja de frutas'] };
-    const sel = $('traySelect'), cur = sel.selectedIndex;
-    sel.innerHTML = trays[N.getLang()].map(t => `<option>${esc(t)}</option>`).join('');
-    if (cur >= 0) sel.selectedIndex = cur;
+    const sel = $('traySelect');
+    if (sel) { const cur = sel.selectedIndex; sel.innerHTML = trays[N.getLang()].map(t => `<option>${esc(t)}</option>`).join(''); if (cur >= 0) sel.selectedIndex = cur; }
     renderHours(); renderPunch();
   }
 
@@ -140,7 +139,7 @@
   $('punchReset').addEventListener('click', () => { localStorage.removeItem(PKEY); renderPunch(); });
 
   // Catering form -> mailto placeholder
-  $('cateringForm').addEventListener('submit', e => {
+  if ($('cateringForm')) $('cateringForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target);
     const body = `Name: ${f.get('name')}\nPhone: ${f.get('phone')}\nDate: ${f.get('date')}\nPeople: ${f.get('people')}\nTray: ${f.get('tray')}\nNotes: ${f.get('notes')}`;
