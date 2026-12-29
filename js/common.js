@@ -63,6 +63,11 @@
       '</div>' +
       '<nav class="wrap nav" aria-label="Main">' + nav.map(n => `<a href="${n[0]}" data-i18n="${n[1]}"${n[2] === active ? ' aria-current="page"' : ''}></a>`).join('') + '</nav>';
     document.body.prepend(header);
+    /* Signed-in owners see "Owner sign-out" instead of "Owner sign-in" (Alex, 2026-12-29) */
+    (function () { let ss = null; try { ss = JSON.parse(localStorage.getItem('nycb.owner') || 'null'); } catch (e) { }
+      const si = header.querySelector('.mode-signin'); if (!si || !ss || !ss.token) return;
+      si.textContent = '🔑 Owner sign-out'; si.href = '#';
+      si.addEventListener('click', async e => { e.preventDefault(); try { if (window.Claims) await Claims.api({ op: 'signout', token: ss.token }); } catch (x) { } localStorage.removeItem('nycb.owner'); location.href = 'owners.html'; }); })();
     const footer = document.createElement('footer');
     footer.className = 'site-footer';
     footer.innerHTML = '<div class="wrap"><p data-i18n="footer.sources"></p><p data-i18n="footer.indep"></p><p data-i18n="footer.copy"></p><p><a href="about.html" data-i18n="footer.about">About NYC Bodega</a></p></div>';
