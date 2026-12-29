@@ -843,3 +843,8 @@ html.bg-evening body.home-page::before { background-image: url("../images/brand/
 html.bg-night body.home-page::before { background-image: url("../images/brand/in-night.jpg") !important; background-position: left top !important; }
 /* Laptops/desktops open at 75% scale, phones untouched (Alex, 2026-12-29 16:43) */
 @media (min-width: 1024px) { html { zoom: 0.75; } }
+/* Window view cropped from the top so the skyline sits above/behind the board (Alex, 2026-12-29 16:47) */
+html.bg-morning body.home-page::before { background-image: url("../images/brand/in2-morning.jpg") !important; }
+html.bg-day body.home-page::before { background-image: url("../images/brand/in2-day.jpg") !important; }
+html.bg-evening body.home-page::before { background-image: url("../images/brand/in2-evening.jpg") !important; }
+html.bg-night body.home-page::before { background-image: url("../images/brand/in2-night.jpg") !important; }
