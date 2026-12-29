@@ -830,3 +830,5 @@ html.bg-evening body.home-page::before { background-image: url("../images/brand/
 .site-header .header-row .mode-stack .mode-signin { padding: 4px 10px; white-space: nowrap; }
 .site-header.owner-mode { padding-right: 330px; }
 @media (max-width: 760px) { .site-header.owner-mode { padding-right: 12px; padding-bottom: 44px; } .site-header.owner-mode .header-row .mode-stack { top: auto; bottom: 6px; transform: none; } }
+/* Morning = sunny Brooklyn street (top-cropped). NYC time: morning 5 AM-5 PM, evening 5-11 PM, night 11 PM-5 AM (Alex, 2026-12-29 15:49) */
+html.bg-morning body.home-page::before { background-image: url("../images/brand/bg-morning3.jpg") !important; background-position: left top !important; }
