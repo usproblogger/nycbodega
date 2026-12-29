@@ -54,7 +54,7 @@
     if (!live) {
       claim.innerHTML = `<section class="card sp-claim"><h2>🏷️ Is this your bodega?</h2>
         <p class="small">This page was made automatically from NY State license and inspection records. Owners run it for free: post news, your menu, what's in stock, your hours and today's deal.</p>
-        <p><a class="btn" href="${mgr}">🔑 I own this bodega</a></p>${window.Embed ? Embed.html(name, address, coords) : ''}
+        <p><a class="btn" href="${mgr}">🔑 I own this bodega</a> <a class="btn" href="qr.html?n=${encodeURIComponent(name)}&a=${encodeURIComponent(address)}" target="_blank" rel="noopener">🖨️ QR sign</a></p>${window.Embed ? Embed.html(name, address, coords) : ''}
         <details class="small"><summary>Want the ✔ Verified badge and a gold pin on the map? $5 a month</summary><div id="spClaimUI"></div></details></section>`;
       Claims.claimUI(document.getElementById('spClaimUI'), store);
       if (window.Embed) Embed.wire(claim);

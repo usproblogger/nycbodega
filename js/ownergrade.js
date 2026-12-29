@@ -18,7 +18,7 @@
           return `<li><div class="name">${esc(nm)}</div><div class="small muted">${esc(addr)}</div>
             <div>${N.gradeBadge(e)}</div>
             <details class="small"><summary>What the inspector found</summary>${N.deficiencyList(e)}<p class="muted">Operator: ${esc(N.titleCase(e.owner))}</p></details>
-            <div data-claim-slot="${i}"></div><div class="cheese-meter og-cheese" data-i="${i}"></div>${CheeseMeter.placeLinks(nm, addr, e.coords)}<div class="og-claim" data-i="${i}"></div>${window.Embed ? Embed.html(nm, addr, e.coords) : ''}</li>`;
+            <div data-claim-slot="${i}"></div><div class="cheese-meter og-cheese" data-i="${i}"></div>${CheeseMeter.placeLinks(nm, addr, e.coords)}<div class="og-claim" data-i="${i}"></div><p><a class="btn" href="qr.html?n=${encodeURIComponent(nm)}&a=${encodeURIComponent(addr)}" target="_blank" rel="noopener">🖨️ QR sign for your register</a></p>${window.Embed ? Embed.html(nm, addr, e.coords) : ''}</li>`;
         }).join('') + '</ol>';
       if (window.Embed) Embed.wire(out);
       out.querySelectorAll('.og-cheese').forEach(el => {
