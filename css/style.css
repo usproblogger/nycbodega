@@ -841,3 +841,5 @@ html.bg-morning body.home-page::before { background-image: url("../images/brand/
 html.bg-day body.home-page::before { background-image: url("../images/brand/in-day.jpg") !important; background-position: left top !important; }
 html.bg-evening body.home-page::before { background-image: url("../images/brand/in-evening.jpg") !important; background-position: left top !important; }
 html.bg-night body.home-page::before { background-image: url("../images/brand/in-night.jpg") !important; background-position: left top !important; }
+/* Laptops/desktops open at 75% scale, phones untouched (Alex, 2026-12-29 16:43) */
+@media (min-width: 1024px) { html { zoom: 0.75; } }
