@@ -832,3 +832,5 @@ html.bg-evening body.home-page::before { background-image: url("../images/brand/
 @media (max-width: 760px) { .site-header.owner-mode { padding-right: 12px; padding-bottom: 44px; } .site-header.owner-mode .header-row .mode-stack { top: auto; bottom: 6px; transform: none; } }
 /* Morning = sunny Brooklyn street (top-cropped). NYC time: morning 5 AM-5 PM, evening 5-11 PM, night 11 PM-5 AM (Alex, 2026-12-29 15:49) */
 html.bg-morning body.home-page::before { background-image: url("../images/brand/bg-morning3.jpg") !important; background-position: left top !important; }
+/* Four looks by NYC time: morning 5-11 sunny street, day 11 AM-5 PM inside the bodega, evening 5-11 PM, night 11 PM-5 AM (Alex, 2026-12-29 15:52) */
+html.bg-day body.home-page::before { background-image: url("../images/brand/bg-morning2.jpg") !important; background-position: left top !important; }
