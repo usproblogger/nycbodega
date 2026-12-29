@@ -812,3 +812,5 @@ html.bg-night body.home-page::before { background-image: url("../images/brand/bg
 html.bg-morning body.home-page::before { background-image: url("../images/brand/bg-morning2.jpg") !important; background-position: left top !important; }
 /* Evening from further out: skyline small on the horizon (Alex, 2026-12-29) */
 html.bg-evening body.home-page::before { background-image: url("../images/brand/bg-evening2.jpg") !important; }
+/* Evening picture cropped at the top so the far skyline sits above the board (Alex, 2026-12-29) */
+html.bg-evening body.home-page::before { background-image: url("../images/brand/bg-evening3.jpg") !important; }
