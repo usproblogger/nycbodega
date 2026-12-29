@@ -66,8 +66,40 @@
     const footer = document.createElement('footer');
     footer.className = 'site-footer';
     footer.innerHTML = '<div class="wrap"><p data-i18n="footer.sources"></p><p data-i18n="footer.indep"></p><p data-i18n="footer.copy"></p><p><a href="about.html" data-i18n="footer.about">About NYC Bodega</a></p></div>';
+    if (owner) ownerEmbed();
     document.body.append(footer);
     applyI18n();
+  }
+
+
+  /* Owner pages: "Put it on your site" copy-paste snippets with Queso and the Cheese-o-Meter. */
+  function ownerEmbed() {
+    const main = document.querySelector('main'); if (!main || document.getElementById('ownerEmbed')) return;
+    const S = 'https://nycbodega.com/';
+    const es = lang === 'es';
+    const snips = [
+      [es ? 'Insignia de Queso (enlace a NYC Bodega)' : 'Queso badge (links to NYC Bodega)',
+        `<iframe src="${S}badge.html" title="NYC Bodega" width="300" height="100" style="border:0;overflow:hidden" scrolling="no" loading="lazy"></iframe>`],
+      [es ? 'Queso con texto (imagen + enlace)' : 'Queso picture + text link',
+        `<a href="${S}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:#1f2a5a"><img src="${S}images/brand/queso-128.png" alt="Queso, the NYC Bodega cat" width="48" height="48">Find us on NYC Bodega</a>`],
+      [es ? 'Enlace de texto simple' : 'Simple text link',
+        `<a href="${S}" target="_blank" rel="noopener">NYC Bodega: grades, prices and late-night spots for every NYC bodega</a>`]
+    ];
+    const sec = document.createElement('section');
+    sec.id = 'ownerEmbed'; sec.className = 'card owner-embed'; sec.style.marginTop = '18px';
+    sec.innerHTML = `<h2><img src="images/brand/queso-128.png?v=2" alt="" width="34" height="34" style="vertical-align:-8px"> ${es ? 'Póngalo en su sitio' : 'Put it on your site'}</h2>
+      <p class="small muted">${es ? 'Gratis. Copie y pegue en el HTML de su sitio o en un bloque "Embed"/"HTML" de Blogger, Wix o Squarespace.' : 'Free. Copy and paste into your site\'s HTML, or a Blogger, Wix or Squarespace "Embed"/"HTML" block.'}</p>
+      <iframe src="badge.html" title="Badge preview" width="300" height="100" style="border:0;overflow:hidden" scrolling="no" loading="lazy"></iframe>
+      ${snips.map(([l, code]) => `<div class="embed-box"><div class="small"><b>${esc(l)}</b></div><textarea readonly rows="3" class="embed-code">${esc(code)}</textarea><button type="button" class="btn embed-copy">${es ? 'Copiar' : 'Copy'}</button></div>`).join('')}
+      <p class="small"><b>🧀 ${es ? 'Su propio Cheese-o-Meter' : 'Your own Cheese-o-Meter badge'}:</b> ${es ? 'busque su bodega y abra "Put this on your own website". Muestra su puntaje solo mientras sea bueno (3.0+ y grado A o B); si baja, se vuelve un simple botón "See our page".' : 'look up your bodega and open "Put this on your own website". It shows your score only while it\'s good (3.0+ and grade A or B); if it dips, it turns into a plain "See our page" button.'}
+      <a class="btn" href="owners.html#mygrade">${es ? 'Obtener mi insignia' : 'Get my badge code'}</a></p>`;
+    main.appendChild(sec);
+    sec.querySelectorAll('.embed-code').forEach(t => t.addEventListener('click', () => t.select()));
+    sec.querySelectorAll('.embed-copy').forEach(b => b.addEventListener('click', async () => {
+      const t = b.previousElementSibling; t.select();
+      try { await navigator.clipboard.writeText(t.value); } catch (e) { try { document.execCommand('copy'); } catch (e2) { } }
+      const o = b.textContent; b.textContent = '✓'; setTimeout(() => { b.textContent = o; }, 1800);
+    }));
   }
 
   /* ---------------- photo pop-up (close-up) ---------------- */
