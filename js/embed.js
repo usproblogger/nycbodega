@@ -17,20 +17,19 @@
       <textarea readonly rows="3" class="embed-code" onclick="this.select()">${esc(code)}</textarea>
       <button type="button" class="btn embed-copy">Copy</button></div>`;
   }
-  function wire(el) {
-    el.querySelectorAll('.embed-copy').forEach(b => b.addEventListener('click', async () => {
-      const t = b.previousElementSibling; t.select();
-      try { await navigator.clipboard.writeText(t.value); } catch (e) { try { document.execCommand('copy'); } catch (e2) { } }
-      b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy'; }, 1800);
-    }));
-  }
-  /* Store-specific code (owner lookup, store page). */
+  function wire(el) { NYCB.wireCopy(el); }
+  /* Store-specific code (owner lookup, store page): tiny tiles in one row, each with a Copy button. */
   function html(name, address, coords) {
-    const c = codes(name, address, coords);
+    const qs = Claims.pageUrl(name, address, coords).split('?')[1], page = SITE + 'bodega.html?' + qs, nm = name.replace(/[<>"]/g, '');
+    const ifr = (q, t) => `<iframe src="${SITE}badge.html?${qs}${q}" title="${t}" width="172" height="46" style="border:0;overflow:hidden" scrolling="no" loading="lazy"></iframe>`;
+    const tiles = [
+      ['🧀 Cheese-o-Meter', ifr('&cm=1&mini=1', nm + ' Cheese-o-Meter')],
+      ['Score + grade', ifr('&mini=1', nm + ' on NYC Bodega')],
+      ['Text link', `<a href="${page}" target="_blank" rel="noopener">Find ${nm} on NYC Bodega</a>`]
+    ];
     return `<details class="small embed"><summary>🔗 Put this on your own website (free, copy and paste)</summary>
-      <p class="muted">Paste into your site's HTML, Blogger/Wix/Squarespace "Embed" or "HTML" block. The badge shows your Cheese-o-Meter score and grade while they're good (3.0+ and grade A or B). If your rating dips, it switches by itself to a plain "See our page on NYC Bodega" button, so it never shows a bad score.</p>
-      <iframe src="${esc(c.badgeUrl)}" title="Badge preview" width="300" height="100" style="border:0;overflow:hidden" scrolling="no" loading="lazy"></iframe>
-      ${box('Cheese-o-Meter badge', c.badge)}${box('Simple text link', c.link)}</details>`;
+      <p class="muted">Shows your score only while it's good (3.0+ and grade A or B). If it dips, it turns into a plain "See our page" link by itself.</p>
+      <div class="embed-row">${tiles.map(([l, code]) => `<div class="embed-tile"><div class="embed-prev">${code}</div><div class="embed-lbl">${esc(l)}</div><textarea class="embed-code" hidden readonly>${esc(code)}</textarea><button type="button" class="embed-copy">Copy</button></div>`).join('')}</div></details>`;
   }
   /* Generic link back (any page). */
   function generic() {

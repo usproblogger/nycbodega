@@ -19,17 +19,26 @@
   .bb .s img{height:24px;vertical-align:-5px}
   .bb .m{font-size:12px;opacity:.85}
   .bb .g{display:inline-block;background:#11612f;color:#fff;border-radius:6px;padding:0 5px;font-size:11px;font-weight:800;margin-left:4px;vertical-align:2px}
+  /* mini: tiny badge */
+  body.mini a.bb{height:44px;max-width:170px;padding:4px 8px;gap:6px;border-width:1.5px;border-radius:10px}
+  body.mini .bb img.q{width:30px;height:30px}
+  body.mini .bb .n{font-size:11px}
+  body.mini .bb .s{font-size:13px}
+  body.mini .bb .s img{height:14px;vertical-align:-3px}
+  body.mini .bb .m{font-size:9px}
+  body.mini .bb .g{font-size:9px;padding:0 3px}
 </style>
 <script src="js/config.js?v=11"></script>
-<script src="js/common.js?v=28"></script>
+<script src="js/common.js?v=29"></script>
 <script src="js/cheese.js?v=26"></script>
 <script src="js/claims.js?v=3"></script>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).get('mini'))document.body.classList.add('mini');</script>
 <a class="bb" id="bb" href="https://nycbodega.com/" target="_top" rel="noopener">
   <img class="q" src="images/brand/queso-128.png?v=2" alt="">
   <span class="t"><span class="n">NYC Bodega</span><span class="m">Find us on nycbodega.com</span></span>
 </a>
-<script src="js/badge.js?v=2"></script>
+<script src="js/badge.js?v=3"></script>
 </body>
 </html>

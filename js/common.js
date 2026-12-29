@@ -76,29 +76,26 @@
   function ownerEmbed() {
     const main = document.querySelector('main'); if (!main || document.getElementById('ownerEmbed')) return;
     const S = 'https://nycbodega.com/';
-    const es = lang === 'es';
-    const snips = [
-      [es ? 'Insignia de Queso (enlace a NYC Bodega)' : 'Queso badge (links to NYC Bodega)',
-        `<iframe src="${S}badge.html" title="NYC Bodega" width="300" height="100" style="border:0;overflow:hidden" scrolling="no" loading="lazy"></iframe>`],
-      [es ? 'Queso con texto (imagen + enlace)' : 'Queso picture + text link',
-        `<a href="${S}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:#1f2a5a"><img src="${S}images/brand/queso-128.png" alt="Queso, the NYC Bodega cat" width="48" height="48">Find us on NYC Bodega</a>`],
-      [es ? 'Enlace de texto simple' : 'Simple text link',
-        `<a href="${S}" target="_blank" rel="noopener">NYC Bodega: grades, prices and late-night spots for every NYC bodega</a>`]
+    const ifr = (q, t, w, h) => `<iframe src="${S}badge.html${q}" title="${t}" width="${w}" height="${h}" style="border:0;overflow:hidden" scrolling="no" loading="lazy"></iframe>`;
+    const tiles = [
+      ['🧀 Cheese-o-Meter', ifr('?cm=1&mini=1', 'Cheese-o-Meter on NYC Bodega', 172, 46), ifr('?cm=1&demo=1&mini=1', 'Cheese-o-Meter sample', 172, 46)],
+      ['Queso badge', ifr('?mini=1', 'NYC Bodega', 172, 46)],
+      ['Queso + link', `<a href="${S}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;text-decoration:none;font:700 12px sans-serif;color:#1f2a5a"><img src="${S}images/brand/queso-128.png" alt="Queso, the NYC Bodega cat" width="24" height="24">Find us on NYC Bodega</a>`],
+      ['Text link', `<a href="${S}" target="_blank" rel="noopener">NYC Bodega</a>`]
     ];
     const sec = document.createElement('section');
     sec.id = 'ownerEmbed'; sec.className = 'card owner-embed'; sec.style.marginTop = '18px';
-    sec.innerHTML = `<h2><img src="images/brand/queso-128.png?v=2" alt="" width="34" height="34" style="vertical-align:-8px"> ${es ? 'Póngalo en su sitio' : 'Put it on your site'}</h2>
-      <p class="small muted">${es ? 'Gratis. Copie y pegue en el HTML de su sitio o en un bloque "Embed"/"HTML" de Blogger, Wix o Squarespace.' : 'Free. Copy and paste into your site\'s HTML, or a Blogger, Wix or Squarespace "Embed"/"HTML" block.'}</p>
-      ${snips.map(([l, code]) => `<div class="embed-box"><div class="small"><b>${esc(l)}</b></div><div class="embed-preview"><span class="small muted">Looks like:</span><div>${code}</div></div><textarea readonly rows="3" class="embed-code">${esc(code)}</textarea><button type="button" class="btn embed-copy">${es ? 'Copiar' : 'Copy'}</button></div>`).join('')}
-      <div class="embed-box"><div class="small"><b>🧀 Cheese-o-Meter badge (your store's own score)</b></div><div class="embed-preview"><span class="small muted">Looks like (sample):</span><div><iframe src="badge.html?demo=1" title="Cheese-o-Meter badge sample" width="300" height="100" style="border:0;overflow:hidden" scrolling="no" loading="lazy"></iframe></div></div></div>
-      <p class="small"><b>${es ? 'Su propio Cheese-o-Meter' : 'Get yours'}:</b> ${es ? 'busque su bodega y abra "Put this on your own website". Muestra su puntaje solo mientras sea bueno (3.0+ y grado A o B); si baja, se vuelve un simple botón "See our page".' : 'look up your bodega and open "Put this on your own website". It shows your score only while it\'s good (3.0+ and grade A or B); if it dips, it turns into a plain "See our page" button.'}
-      <a class="btn" href="owners.html#mygrade">${es ? 'Obtener mi insignia' : 'Get my badge code'}</a></p>`;
+    sec.innerHTML = `<h2><img src="images/brand/queso-128.png?v=2" alt="" width="30" height="30" style="vertical-align:-7px"> Put it on your site</h2>
+      <p class="small muted">Free. Tap Copy, then paste into your site's HTML or a Blogger, Wix or Squarespace "Embed" block. For your own store's Cheese-o-Meter score, <a href="owners.html#mygrade">look up your bodega</a>; it only shows while your score is good.</p>
+      <div class="embed-row">${tiles.map(([l, code, prev]) => `<div class="embed-tile"><div class="embed-prev">${prev || code}</div><div class="embed-lbl">${esc(l)}</div><textarea class="embed-code" hidden readonly>${esc(code)}</textarea><button type="button" class="embed-copy">Copy</button></div>`).join('')}</div>`;
     main.appendChild(sec);
-    sec.querySelectorAll('.embed-code').forEach(t => t.addEventListener('click', () => t.select()));
-    sec.querySelectorAll('.embed-copy').forEach(b => b.addEventListener('click', async () => {
-      const t = b.previousElementSibling; t.select();
-      try { await navigator.clipboard.writeText(t.value); } catch (e) { try { document.execCommand('copy'); } catch (e2) { } }
-      const o = b.textContent; b.textContent = '✓'; setTimeout(() => { b.textContent = o; }, 1800);
+    wireCopy(sec);
+  }
+  function wireCopy(root) {
+    root.querySelectorAll('.embed-copy').forEach(b => b.addEventListener('click', async () => {
+      const t = b.parentNode.querySelector('.embed-code'); let ok = false;
+      try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.hidden = false; t.select(); try { ok = document.execCommand('copy'); } catch (e2) { } t.hidden = true; }
+      const o = b.textContent; b.textContent = ok ? 'Copied ✓' : 'Copy failed'; setTimeout(() => { b.textContent = o; }, 1600);
     }));
   }
 
@@ -428,7 +425,7 @@
     return L.circleMarker(latlng, { radius: 8, weight: 2, color: '#fff', fillColor: GRADE_COLORS[g] || '#7a7a7a', fillOpacity: 0.95 });
   }
 
-  window.NYCB = { lightbox, t, addStrings, applyI18n, setLang, getLang: () => lang, renderChrome, esc, titleCase, sqlStr, fmtDate, distM, fmtDist, nyNow, msg,
+  window.NYCB = { wireCopy, lightbox, t, addStrings, applyI18n, setLang, getLang: () => lang, renderChrome, esc, titleCase, sqlStr, fmtDate, distM, fmtDist, nyNow, msg,
     fetchJSON, soql, fetchStores, fetchInspections, groupInspections, buildGradeIndex, matchGrade, storesWithGrades, storeCoords, storeName,
     storeAddress, isBodegaish, gradeBadge, deficiencyList, GRADE_SOURCE, renderWeather, getWeather, WMO, parseQuery, geolocate, zipCenter, hoodSelect, geocodeNYC,
     makeMap, gradeMarker, GRADE_COLORS, inspCounties, normName, normStreet };
