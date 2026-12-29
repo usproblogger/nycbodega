@@ -24,6 +24,6 @@ Owner looks up the store on For owners > Claim this bodega > form saves a row in
 - Owner sign-in is free for everyone (2026-12-28): any email gets a code; on a store page the owner taps 'I own this bodega' and the store is added (Claims row, paid = free). One owner per store; the page goes live at once labeled 'Owner page'. To block one, type no in its approved column. The $5 claim adds the ✔ Verified badge and gold pin.
 
 ## Merch (Redbubble) - tell the buyer
-- Redbubble shop "NYCBodega" (account nycbodegacom@gmail.com, included in the sale) has 5 Queso / Cheese-o-Meter designs.
-- The store is still PRIVATE: Redbubble keeps it hidden until the 4 "Get paid" steps are done (payout method, tax info, phone and email confirmation). Until then some visitors get a 404 on the home page "Queso merch" button (links to https://www.redbubble.com/shop/ap/187307775).
+- Redbubble shop "NYCBodegaShop" (https://www.redbubble.com/people/NYCBodegaShop/shop, account usproblogger@gmail.com, created 2026-12-29) has 5 Queso / Cheese-o-Meter designs (works 187379238, 187379279, 187379312, 187379360, 187379397). At sale, Alex changes the account email to the buyer's (or the buyer re-uploads designs to their own shop). The older shop "NYCBodega" on nycbodegacom@gmail.com is stuck (that inbox is inaccessible) and is not used.
+- The store is still PRIVATE: Redbubble keeps it hidden until the 4 "Get paid" steps are done (payout method, tax info, phone and email confirmation). Until then some visitors get a 404 on the home page "Queso merch" button (links to https://www.redbubble.com/shop/ap/187379238).
 - The new owner should complete those steps with their own details so the shop goes public and payouts go to them.
