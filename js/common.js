@@ -55,7 +55,7 @@
       ? [['owners.html', 'nav.owners', 'owners'], ['account.html', 'nav.account', 'account'], ['stock.html', 'nav.stock', 'stock'], ['grades.html', 'nav.grades', 'grades']]
       : [['index.html', 'nav.home', 'home']];
     const sw = owner
-      ? '<a class="mode-switch" href="index.html">Back to personal mode</a>'
+      ? '<div class="mode-stack"><a class="mode-switch" href="index.html">Back to personal mode</a><a class="mode-signin" href="account.html">🔑 Owner sign-in</a></div>'
       : '<a class="mode-switch" href="owners.html">Bodega owner?</a>';
     const header = document.createElement('header');
     header.className = 'site-header' + (owner ? ' owner-mode' : '');
