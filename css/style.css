@@ -799,3 +799,8 @@ body.home-page .home .board .card.pinned .map-note .hood-select { margin: 0; max
 body.home-page .home .board .card.pinned .map-note .botd-title { margin: 0 0 8px; }
 body.home-page .home .board .card.pinned .map-note > p { margin: 0 0 6px; text-align: center; }
 body.home-page .home .board .card.pinned .map-note .best-gps { display: block; background: none; box-shadow: none; padding: 0; margin: 0 0 10px; }
+/* One background picture: chip rack + brick column on the left (stoplight wall), skyline window on top, brick below; fixed, never scrolls (Alex, 2026-12-29 15:17) */
+body.home-page::before { background: #1a120d url("../images/brand/bodega-one-night.jpg") center top / cover no-repeat !important; }
+body.home-page .window-wide, body.home-page.results-open .window-wide { display: none !important; }
+body.home-page main.home { padding-top: min(26vw, 38vh) !important; }
+@media (max-width: 700px) { body.home-page::before { background-position: 30% top !important; } body.home-page main.home { padding-top: 34vw !important; } }
