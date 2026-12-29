@@ -859,3 +859,5 @@ html[class*="bg-"] body.home-page::before { background-size: cover !important; b
 html.bg-morning .home .wall-light::before, html.bg-day .home .wall-light::before { color: #ffd6ea; text-shadow: 0 0 3px #ff3d9a; box-shadow: 0 0 6px rgba(255,61,154,.5); animation: none; }
 @keyframes neon-flick { 0%, 91%, 95%, 100% { opacity: 1; } 92%, 94% { opacity: .45; } }
 @media (max-width: 760px) { .home .wall-light::before { width: 62px; margin-left: 4px; font-size: 1rem; padding: 5px 0 4px; border-width: 2px; border-radius: 9px; } }
+/* Phones: slide the picture so the window skyline shows behind the header and Queso (Alex, 2026-12-29 17:01) */
+@media (max-width: 760px) { html[class*="bg-"] body.home-page::before { background-position: 55% top !important; } }
